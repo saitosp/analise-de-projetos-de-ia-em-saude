@@ -134,6 +134,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 .confirm-box{background:var(--warn-soft);border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.94rem}
 .confirm-box[hidden]{display:none}
 .confirm-box .btn{margin-top:10px}
+.confirm-box label{margin-top:10px}
+.confirm-box textarea{margin:4px 0 8px;background:var(--surface)}
+.level-tag{background:var(--accent-soft);color:var(--ink)}
+.neighbor-box{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.neighbor-box[hidden]{display:none}
+#sem-nota{display:none}
+.levels-line{margin-top:8px}
 .premises{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .premises h3{font-size:1rem;margin-bottom:8px}
 .premise-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -239,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
       <button class="btn" type="submit" id="btn-analisar">Analisar com evidências atuais</button>
       <p class="status" id="status-analise" role="status" aria-live="polite"></p>
       <div class="confirm-box" id="confirm-analise" hidden></div>
-      <p class="hint">A análise consulta Europe PMC, PubMed e ClinicalTrials.gov em tempo real; se uma base falhar ou não retornar resultados, OpenAlex, Semantic Scholar e Crossref entram como fontes alternativas, e cada referência da ficha indica de qual fonte veio. Se nenhuma base responder ao vivo no seu navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha — e o mesmo filtro de pertinência é aplicado à captura. Como essas bases indexam a literatura em inglês, o texto do seu problema é traduzido para o inglês antes da busca por um glossário técnico embutido nesta página, sem nenhum serviço externo de tradução. Siglas, nomes próprios (ex.: Hodgkin) e termos já em inglês (chatbot, burnout, neonatal) são mantidos; palavra em português sem tradução no glossário nunca é enviada como se fosse inglês — se um termo aparentemente central se perder, você é avisado e só busca após confirmar, e a consulta em inglês usada fica registrada na ficha. Depois da busca, um filtro de pertinência exige no título ou resumo toda palavra de conteúdo traduzida do problema (salvo palavras genéricas de ação/cenário, com sinônimos por conceito) e descarta resultados de outro tema — retinopatia sem prematuridade, por exemplo, não entra numa ficha de retinopatia da prematuridade. Nas fontes alternativas (OpenAlex, Semantic Scholar, Crossref e PubMed), artigo sem relação com IA ou anterior a 2015 também não entra. Com 1 ou 2 artigos pertinentes (limiar: menos de 3), a ficha é gerada com selo visível de “evidência escassa”; com zero evidência específica, nenhuma ficha é gerada. O veredito é uma faixa — Incubação, Potencial moderado ou Promissor — com motivo em texto, a partir só de força da evidência e maturidade técnica; os números ficam abaixo como detalhe auditável e não comparam temas diferentes entre si. Impacto e viabilidade de dados aparecem à parte, como premissas. Os escores são uma leitura transparente dessa literatura — não substituem revisão sistemática nem avaliação de comitê.</p>
+      <p class="hint">A análise consulta Europe PMC, PubMed e ClinicalTrials.gov em tempo real; se uma base falhar ou não retornar resultados, OpenAlex, Semantic Scholar e Crossref entram como fontes alternativas, e cada referência da ficha indica de qual fonte veio. Se nenhuma base responder ao vivo no seu navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha — e o mesmo filtro de pertinência é aplicado à captura. Como essas bases indexam a literatura em inglês, o texto do seu problema é traduzido para o inglês antes da busca por um glossário técnico embutido nesta página, sem nenhum serviço externo de tradução. Siglas, nomes próprios (ex.: Hodgkin) e termos já em inglês (chatbot, burnout, neonatal) são mantidos; palavra em português sem tradução no glossário nunca é enviada como se fosse inglês — se um termo aparentemente central se perder, nenhuma busca incompleta é feita nem ficha é gerada: você reescreve o problema em inglês num campo pré-preenchido com a consulta parcial, busca a partir da versão em inglês (qualificadores opcionais valem também em EN) e o episódio fica registrado na ficha. Depois da busca, um filtro de pertinência exige no título ou resumo toda palavra de conteúdo traduzida do problema (salvo palavras genéricas de ação/cenário, com sinônimos por conceito) e descarta resultados de outro tema — retinopatia sem prematuridade, por exemplo, não entra numa ficha de retinopatia da prematuridade. Qualificadores secundários de tarefa/modo/população — orientar (guide), previsão (forecasting/prediction), detecção, sérico (serum), domiciliar (home), idosos (older adults), automática, classificação e rastreamento como tarefa — podem entrar na consulta, mas não são exigidos pelo filtro quando já há um conceito definidor (doença/problema/modalidade essencial), para a versão em português não perder para a versão em inglês do mesmo problema. A nota usa só artigos com o termo definidor do problema (doença/problema, não modalidade/local) ou sinônimo dele no título: a ficha mostra X de Y mantidos com definidor no título, e os mantidos que citam o tema só no resumo ficam numa lista à parte do campo vizinho, fora da nota (abertura registrada). Ensaios seguem o mesmo princípio para maturidade e selo clínico. Nas fontes alternativas (OpenAlex, Semantic Scholar, Crossref e PubMed), artigo sem relação com IA ou anterior a 2015 também não entra. Com 1 ou 2 artigos da nota (limiar: menos de 3), a ficha é gerada com selo visível de “evidência escassa”; com 0 artigos da nota, nenhuma ficha com faixa é gerada — só a mensagem de evidência específica insuficiente no título e a lista vizinha sem nota; com zero evidência específica, nenhuma ficha é gerada. Cada artigo traz o nível de eficácia estimado por título/resumo (7 níveis: Fryback &amp; Thornbury + nível 7 local RADAR) e a ficha mostra a distribuição sobre os artigos da nota, sem que os níveis mudem a nota. O veredito é uma faixa — Incubação, Potencial moderado ou Promissor — com motivo em texto, a partir só de força da evidência e maturidade técnica; os números ficam abaixo como detalhe auditável e não comparam temas diferentes entre si. Impacto e viabilidade de dados aparecem à parte, como premissas. Os escores são uma leitura transparente dessa literatura — não substituem revisão sistemática nem avaliação de comitê.</p>
     </form>
 
     <!-- RESULTADO -->
@@ -250,6 +257,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
           Rascunho de trabalho para priorização, gerado automaticamente a partir da literatura encontrada. Antes de apresentar a um cliente ou a uma instituição, exige revisão humana nomeada. Não é recomendação clínica, regulatória ou de investimento, e não autoriza uso em paciente.
         </div>
         <div class="scarce-banner" id="r-escassa" role="note" hidden></div>
+        <div class="scarce-banner" id="r-incompleta" role="note" hidden></div>
+        <p class="hint" id="r-diluicao" role="note" hidden></p>
         <div class="verdict">
           <div style="flex:1;min-width:240px">
             <h2 style="font-size:1.4rem" id="r-titulo">Ficha do projeto</h2>
@@ -259,6 +268,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
           <span class="verdict-tag" id="r-veredito"></span>
         </div>
         <p class="count-line" id="r-base"></p>
+        <p class="hint levels-line" id="r-niveis" role="note"></p>
         <h3 class="score-detail-head">Detalhe auditável dos escores</h3>
         <p class="hint score-warning"><strong>Aviso fixo:</strong> a nota resume como esta busca se comportou neste tema; ela <strong>não compara temas diferentes entre si</strong> — uma faixa maior num tema não significa que ele seja mais maduro ou mais importante que outro tema com faixa menor. Use a faixa para priorizar a revisão desta ficha, não para ranquear assuntos.</p>
         <div class="scores" id="r-scores"></div>
@@ -307,8 +317,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
       </div>
 
       <div class="card pad refs" style="margin-top:16px">
-        <h3>Evidências que sustentam esta ficha</h3>
-        <p class="hint">Artigos e ensaios retornados pela busca ao vivo. Confira sempre o texto completo antes de citar.</p>
+        <h3>Evidências que sustentam esta ficha — artigos da nota</h3>
+        <p class="hint">Só artigos com o termo definidor do problema (doença/problema, não modalidade/local) ou sinônimo dele no título entram na nota, na faixa e na distribuição de níveis. Junto a cada artigo vai o nível de eficácia estimado por título/resumo (Fryback &amp; Thornbury + nível 7 local RADAR) — estimativa declarada, que não muda a nota. Confira sempre o texto completo antes de citar.</p>
         <div class="sort-bar">
           <label for="sort-analise">Ordenar referências por</label>
           <select id="sort-analise">
@@ -321,6 +331,35 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
         </div>
         <p class="hint sort-note" id="sort-note-analise" role="status" aria-live="polite"></p>
         <div id="r-refs"></div>
+        <div style="margin-top:14px">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-vizinhos" hidden></button>
+        </div>
+        <div class="neighbor-box" id="r-vizinhos" hidden>
+          <h3 style="font-size:1rem">Artigos do campo vizinho — fora da nota</h3>
+          <p class="hint">Mantidos pelo filtro de pertinência, mas citam o tema só no resumo (sem o termo definidor no título). Esta lista é só para exploração: não altera nota, faixa, selo de evidência escassa, selo clínico nem a distribuição de níveis. O nível estimado junto a cada artigo também é estimativa por título/resumo.</p>
+          <div id="r-vizinhos-refs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEM NOTA: zero artigos com definidor no titulo -->
+    <div id="sem-nota" style="margin-top:20px">
+      <div class="card pad">
+        <div class="limit-banner" role="note">
+          <strong>Limite desta leitura</strong>
+          Sem artigos da nota, não há faixa nem média para apresentar. A lista do campo vizinho, se aberta, é só exploração da literatura mantida — não é ficha, não sustenta decisão clínica ou de investimento e exige revisão humana nomeada antes de qualquer uso com cliente ou instituição.
+        </div>
+        <h2 style="font-size:1.4rem">Evidência específica insuficiente no título</h2>
+        <p style="color:var(--muted);margin:8px 0 0" id="sem-nota-texto"></p>
+        <p class="hint" id="sem-nota-registro" role="status" aria-live="polite"></p>
+        <div style="margin-top:12px">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-vizinhos-sem-nota"></button>
+        </div>
+        <div class="neighbor-box" id="sem-nota-vizinhos" hidden>
+          <h3 style="font-size:1rem">Campo vizinho — sem nota</h3>
+          <p class="hint">Artigos mantidos que citam o tema só no resumo e ensaios mantidos, sem nota, faixa, selo ou distribuição de níveis. O nível estimado junto a cada artigo é estimativa por título/resumo.</p>
+          <div id="sem-nota-refs"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -338,7 +377,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   <section id="evidencias">
     <div class="sec-head">
       <h2>Buscar evidências</h2>
-      <p>Busca livre e ao vivo em artigos (Europe PMC e PubMed, com OpenAlex, Semantic Scholar e Crossref como alternativas se a fonte principal falhar ou vier vazia) e ensaios clínicos (ClinicalTrials.gov). Cada resultado indica a fonte. Pode buscar em português: o texto é traduzido para o inglês técnico das bases pelo glossário embutido nesta página, sem nenhum serviço externo de tradução — siglas, nomes próprios e termos já em inglês são mantidos, e termo central sem tradução gera aviso antes da busca. Um filtro de pertinência exige no título ou resumo toda palavra de conteúdo traduzida do tema (salvo palavras genéricas, com sinônimos por conceito) e descarta resultados de outro tema; nas fontes alternativas, artigo sem relação com IA ou anterior a 2015 também não entra. A contagem de ensaios mostrada é só a dos pertinentes após o filtro, nunca o total bruto retornado.</p>
+      <p>Busca livre e ao vivo em artigos (Europe PMC e PubMed, com OpenAlex, Semantic Scholar e Crossref como alternativas se a fonte principal falhar ou vier vazia) e ensaios clínicos (ClinicalTrials.gov). Cada resultado indica a fonte. Pode buscar em português: o texto é traduzido para o inglês técnico das bases pelo glossário embutido nesta página, sem nenhum serviço externo de tradução — siglas, nomes próprios e termos já em inglês são mantidos, e termo central sem tradução não gera busca incompleta: você reescreve o tema em inglês num campo pré-preenchido com a consulta parcial. Um filtro de pertinência exige no título ou resumo toda palavra de conteúdo traduzida do tema (salvo palavras genéricas, com sinônimos por conceito) e descarta resultados de outro tema; nas fontes alternativas, artigo sem relação com IA ou anterior a 2015 também não entra. A contagem principal é a dos artigos/ensaios da nota (definidor no título; X de Y mantidos), com o campo vizinho à parte, fora da nota; o total bruto retornado nunca é usado. Cada artigo traz o nível de eficácia estimado por título/resumo (7 níveis), sem mudar nota ou selo.</p>
     </div>
     <div class="card pad">
       <form id="form-busca" class="search-row">
@@ -366,13 +405,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   <section id="criterios">
     <div class="sec-head">
       <h2>Como cada projeto é avaliado</h2>
-      <p>Duas dimensões pontuadas a partir da literatura encontrada — força da evidência e maturidade técnica — formam a faixa do veredito (Incubação, Potencial moderado ou Promissor), sempre com motivo em texto e números como detalhe auditável abaixo. A nota resume esta busca neste tema e não compara temas diferentes entre si. Com menos de 3 artigos pertinentes, a ficha traz selo de “evidência escassa”; com zero evidência específica, nenhuma ficha é gerada. Impacto e viabilidade de dados são premissas do projeto, mostradas à parte: contexto e dados afetam prontidão, riscos e próximos passos, não a força da evidência. Pesquisa e uso clínico são sempre lidos separadamente.</p>
+      <p>Duas dimensões pontuadas a partir da literatura encontrada — força da evidência e maturidade técnica — formam a faixa do veredito (Incubação, Potencial moderado ou Promissor), sempre com motivo em texto e números como detalhe auditável abaixo. A nota resume esta busca neste tema e não compara temas diferentes entre si. Evidência, maturidade, faixa/média, selo e distribuição de níveis usam só artigos da nota (definidor no título). Com 1 ou 2 artigos da nota, a ficha traz selo de “evidência escassa”; com 0 artigos da nota, nenhuma ficha com faixa é gerada (só mensagem e campo vizinho sem nota); com zero evidência específica, nenhuma ficha é gerada. Impacto e viabilidade de dados são premissas do projeto, mostradas à parte: contexto e dados afetam prontidão, riscos e próximos passos, não a força da evidência. Pesquisa e uso clínico são sempre lidos separadamente.</p>
     </div>
     <div class="grid2">
-      <div class="card pad crit"><span class="num">01</span><h3>Força da evidência</h3><p>Peso de revisões sistemáticas, meta-análises e ensaios randomizados sobre o tema, em relação ao total de publicações. Muitos estudos observacionais pequenos valem menos que poucos estudos bem desenhados.</p></div>
-      <div class="card pad crit"><span class="num">02</span><h3>Maturidade técnica</h3><p>Recência e volume da literatura pertinente e ensaios clínicos pertinentes após o filtro de pertinência — nunca o total bruto retornado pela base, que inclui ensaios de outros temas.</p></div>
+      <div class="card pad crit"><span class="num">01</span><h3>Força da evidência</h3><p>Peso de revisões sistemáticas, meta-análises e ensaios randomizados sobre o tema, em relação ao total de publicações. Muitos estudos observacionais pequenos valem menos que poucos estudos bem desenhados. Só artigos da nota (definidor no título) entram; campo vizinho fica fora.</p></div>
+      <div class="card pad crit"><span class="num">02</span><h3>Maturidade técnica</h3><p>Recência e volume dos artigos da nota e ensaios da nota (definidor no título) — nunca o campo vizinho nem o total bruto retornado pela base, que inclui ensaios de outros temas.</p></div>
       <div class="card pad crit"><span class="num">03</span><h3>Impacto potencial (premissa)</h3><p>O problema muda uma decisão, um tempo de espera ou um desfecho? Isso depende do contexto e do fluxo local, não da literatura: aparece na ficha como premissa, fora da média do veredito — sem número fixo por contexto.</p></div>
       <div class="card pad crit"><span class="num">04</span><h3>Viabilidade de dados (premissa)</h3><p>Volume, qualidade e rotulagem dos dados disponíveis, interoperabilidade (DICOM, HL7/FHIR) e custo de montar o conjunto de validação. Os dados que você marca orientam prontidão e próximos passos; contar botões marcados não vira nota nem entra no veredito.</p></div>
+      <div class="card pad crit"><span class="num">05</span><h3>Nota só com título e campo vizinho</h3><p>A nota usa só artigos com o termo definidor do problema (doença/problema, não modalidade/local) ou sinônimo dele no título — X de Y mantidos. Quem cita o tema só no resumo vai para a lista do campo vizinho, fora da nota, com abertura registrada. Ensaios seguem o mesmo princípio. Termo central sem tradução não gera busca incompleta: o problema é reescrito em inglês antes de buscar.</p></div>
+      <div class="card pad crit"><span class="num">06</span><h3>Níveis de eficácia estimados</h3><p>Cada artigo é classificado por título/resumo, como estimativa declarada, em 7 níveis — 1 Técnica, 2 Acurácia diagnóstica, 3 Raciocínio diagnóstico, 4 Terapêutica, 5 Desfecho do paciente, 6 Sociedade/custo-efetividade (Fryback &amp; Thornbury) e 7 Local/valor no serviço (RADAR). A ficha mostra a distribuição sobre os artigos da nota; os níveis não substituem o filtro de pertinência e não mudam a fórmula dos escores nesta rodada.</p></div>
     </div>
   </section>
 
@@ -392,7 +433,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 
   <footer>
     <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde”. Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
-    <p>Cada ficha é um rascunho para priorização, com faixa e motivo, selo de evidência escassa quando há menos de 3 artigos pertinentes, e registro de data, versão, consulta em inglês, fontes que falharam ou ficaram limitadas e resultados descartados pelo filtro de pertinência/IA/ano; antes de ir a um cliente, exige revisão humana nomeada. Conteúdo informativo e de apoio à pesquisa. Não é recomendação clínica, regulatória ou de investimento. Confira sempre as fontes primárias.</p>
+    <p>Cada ficha é um rascunho para priorização, com faixa e motivo a partir só dos artigos da nota (definidor no título; X de Y mantidos, campo vizinho à parte e abertura registrada), selo de evidência escassa com 1 ou 2 artigos da nota, distribuição dos 7 níveis de eficácia estimados por título/resumo sobre os artigos da nota (sem mudar a nota), episódio de termo central perdido com reescrita em inglês quando houver, e registro de data, versão, consulta em inglês, conceitos obrigatórios, qualificadores opcionais, termos mantidos por já serem inglês, termos compostos aplicados, fontes que falharam ou ficaram limitadas e resultados descartados pelo filtro de pertinência/IA/ano; antes de ir a um cliente, exige revisão humana nomeada. Conteúdo informativo e de apoio à pesquisa. Não é recomendação clínica, regulatória ou de investimento. Confira sempre as fontes primárias.</p>
   </footer>
 </div>
 
@@ -406,11 +447,13 @@ var CONTEXTO_LABEL = {
 };
 /* Versão registrada em cada ficha (governança): muda quando a lógica de
    tradução, filtro de pertinência ou escores muda. */
-var APP_VERSION = "pública v2026.12.18.2";
-/* Limiar do selo de evidência escassa (decisão de 18/12/2026): ficha é
-   gerada mesmo com poucos artigos; com menos de 3 artigos pertinentes
-   ela traz selo visível, motivo e limite. Zero evidência específica
-   continua sem ficha. Ano mínimo das fontes alternativas (e da busca
+var APP_VERSION = "pública v2026.12.18.4";
+/* Limiar do selo de evidência escassa (decisões de 18/12/2026, rodada
+   4): ficha é gerada mesmo com poucos artigos DA NOTA (definidor no
+   título); com 1 ou 2 artigos da nota (menos de 3) ela traz selo
+   visível, motivo e limite. Zero artigos da nota: sem ficha com
+   faixa/média, mensagem honesta e lista vizinha sem nota. Zero
+   evidência específica continua sem ficha. Ano mínimo das fontes alternativas (e da busca
    primária): literatura de IA anterior a 2015 não sustenta a ficha. */
 var SCARCE_THRESHOLD = 3;
 var MIN_YEAR = 2015;
@@ -421,26 +464,60 @@ var MIN_YEAR = 2015;
    1. busca só do texto do problema, traduzido para inglês técnico
       (pública: glossário local, sem serviço externo);
    2. palavra PT sem tradução nunca vai como inglês; termo central
-      perdido gera aviso/confirmação, nunca perda silenciosa;
-   3. filtro de pertinência exigindo toda palavra de conteúdo
-      traduzida no título/resumo, salvo genéricas, com sinônimos;
+      perdido não gera busca incompleta nem ficha — reescrita em
+      inglês antes de buscar, nunca perda silenciosa (item 10);
+   3. filtro de pertinência exigindo todo conceito definidor
+      (doença/problema/modalidade essencial) no título/resumo, com
+      sinônimos; qualificador secundário de tarefa/modo/população
+      (guide/orientar, forecasting/previsão, detection/detecção,
+      serum/sérico, home/domiciliar, older adults/idosos quando já há
+      conceito definidor, automated/automática, classification/
+      classificação, screening/rastreamento como tarefa) pode entrar
+      na consulta, mas não é conceito obrigatório — paridade PT/EN;
+      palavra que já é inglês ou cognata segura idêntica não é
+      descartada como português sem tradução, e fica registrada;
+      termo composto conhecido é traduzido como unidade antes das
+      palavras soltas (lesão renal aguda, violência doméstica,
+      demanda no pronto-socorro, extração de diagnósticos de
+      evoluções clínicas em texto livre);
    4. filtro de IA e ano mínimo (MIN_YEAR) nas fontes alternativas
       (OpenAlex, Semantic Scholar, Crossref, PubMed) e na primária;
       HTTP 429 do Semantic Scholar sai do fallback sem martelar e
       fica registrado como fonte limitada;
-   5. selo de evidência escassa com menos de SCARCE_THRESHOLD (3)
-      artigos pertinentes; zero evidência específica sem ficha;
+   5. selo de evidência escassa com 1–2 artigos da nota (menos de
+      SCARCE_THRESHOLD); zero evidência específica sem ficha;
    6. escores em faixas (Incubação / Potencial moderado / Promissor)
       com motivo, números como detalhe auditável e aviso fixo de
       não comparabilidade entre temas; Impacto/Viabilidade fora da
-      média, como premissas; selo clínico só com ensaios filtrados;
+      média, como premissas; selo clínico só com ensaios da nota;
    7. governança e limite fixo da ficha, aviso de confidencialidade;
    8. links só https escapados e títulos limpos (sem marcação, sem
-      comer desigualdades como p<0.05).
+      comer desigualdades como p<0.05);
+   9. nota só com título (rodada 4): evidência, maturidade,
+      faixa/média, selo de evidência escassa (1–2 artigos da nota) e
+      distribuição de níveis usam SÓ artigos com o termo definidor do
+      problema (doença/problema, não modalidade/local) ou sinônimo
+      dele no título; mantidos que citam o tema só no resumo vão à
+      lista do campo vizinho (botão próprio, fora da nota, abertura
+      registrada na ficha); 0 artigos da nota = sem ficha com faixa,
+      mensagem de evidência específica insuficiente no título e
+      lista vizinha sem nota; ensaios seguem o mesmo princípio para
+      maturidade/selo clínico; X de Y continua exibido (X = nota);
+  10. termo central perdido (rodada 4): NÃO busca com consulta
+      incompleta nem gera ficha; mostra os termos perdidos e campo
+      para reescrever o problema em inglês, pré-preenchido com a
+      consulta parcial; ao reenviar em inglês busca normalmente
+      (qualificadores opcionais valem também em EN) e o episódio
+      fica registrado na ficha resultante;
+  11. 7 níveis de eficácia (Fryback & Thornbury + nível 7 local
+      RADAR), estimativa declarada por título/resumo junto a cada
+      referência e distribuição sobre os artigos da nota; níveis não
+      substituem o filtro de pertinência e não mudam a fórmula dos
+      escores nesta rodada (medir primeiro).
    Diferenças intencionais da pública: página estática, não salva
    projetos, não atualiza o Radar, sem NICE/Cochrane, capturas
    datadas só quando nenhuma base responde ao vivo. */
-var CORE_VERSION = "núcleo compartilhado v2026.12.18.2";
+var CORE_VERSION = "núcleo compartilhado v2026.12.18.4";
 
 /* ---------- Tradução PT -> termos técnicos em inglês (100% local) ----------
    As bases (Europe PMC, ClinicalTrials.gov) indexam quase tudo em inglês:
@@ -464,9 +541,11 @@ var CORE_VERSION = "núcleo compartilhado v2026.12.18.2";
    - Siglas (PET/CT, TMTV), nomes próprios (Hodgkin) e termos já em
      inglês (chatbot, burnout, neonatal, fraud, no-show) são MANTIDOS
      como estão — não somem da consulta.
-   - Termo aparentemente central sem tradução não some em silêncio:
-     gera aviso e a busca só prossegue após confirmação de quem pediu.
-     Sem perda central, a consulta em inglês aparece auditável no
+   - Termo aparentemente central sem tradução não some em silêncio
+     nem gera busca incompleta/ficha: quem pediu reescreve o problema
+     em inglês (campo pré-preenchido com a consulta parcial) e só
+     então a busca é feita, com o episódio registrado na ficha. Sem
+     perda central, a consulta em inglês aparece auditável no
      registro da ficha.
    - Se nenhum termo central do problema for traduzido, nenhuma busca é
      feita e nenhuma ficha é gerada: quem pediu é avisado. */
@@ -711,6 +790,31 @@ var PHRASES_EN = [
  ["no shows","no-show"],["no show","no-show"],
  ["dias uteis","weekdays"],["atencao primaria a saude","primary care"]
 ].forEach(function(pair){ PHRASES_EN.push(pair); });
+/* Frases compostas da rodada 3 (18/12/2026): termo composto de tema
+   já conhecido/painel/reavaliação anterior é traduzido como unidade
+   ANTES das palavras soltas — "lesão renal aguda" é acute kidney
+   injury, nunca "lesion renal acute". Mecanismo geral e reutilizável:
+   PHRASES_EN é tentado da frase mais longa para a mais curta em
+   analyzeTerms, e cada composto aplicado fica registrado na ficha.
+   Nenhum termo de tema inédito entra aqui. */
+[["lesao renal aguda","acute kidney injury"],["lesoes renais agudas","acute kidney injury"],
+ ["injuria renal aguda","acute kidney injury"],["insuficiencia renal aguda","acute kidney injury"],
+ ["violencia domestica","domestic violence"],
+ ["demanda no pronto socorro","emergency department demand"],
+ ["demanda do pronto socorro","emergency department demand"],
+ ["demanda em pronto socorro","emergency department demand"],
+ ["superlotacao do pronto socorro","emergency department crowding"],
+ ["superlotacao no pronto socorro","emergency department crowding"],
+ ["superlotacao em pronto socorro","emergency department crowding"],
+ ["extracao de diagnosticos de evolucoes clinicas em texto livre","diagnosis information extraction from free-text clinical notes"],
+ ["extracao de diagnosticos de evolucoes clinicas","diagnosis information extraction from clinical notes"],
+ ["extracao de diagnosticos em texto livre","diagnosis information extraction from free-text clinical notes"],
+ ["evolucoes clinicas em texto livre","free-text clinical notes"],
+ ["evolucoes clinicas","clinical notes"],
+ ["texto livre","free text"],
+ ["acido urico serico","serum uric acid"],
+ ["sensores domiciliares","home sensors"],["sensor domiciliar","home sensor"]
+].forEach(function(pair){ PHRASES_EN.push(pair); });
 var PHRASE_MAP = {}, MAXPH = 2;
 PHRASES_EN.forEach(function(pair){
   PHRASE_MAP[pair[0]] = pair[1];
@@ -756,6 +860,22 @@ Object.assign(WORD_EN, {
   "crise":"crisis","crises":"crises","aumento":"increase","melhora":"improvement",
   "recem":"newborn","nascido":"newborn","nascidos":"newborns","nascida":"newborn","nascidas":"newborns"
 });
+/* Palavras da rodada 3: qualificadores secundários e partes dos
+   compostos conhecidos acima ganham tradução para entrar na consulta
+   como qualificador opcional (orientar->guide, sérico->serum,
+   domiciliar->home já existia), em vez de se perderem ou derrubarem
+   o filtro. Intracraniana é do caso de paridade já conhecido
+   (hemorragia intracraniana). Nenhum termo de tema inédito. */
+Object.assign(WORD_EN, {
+  "orientar":"guide","orientacao":"guidance","orientacoes":"guidance","guiar":"guide","guia":"guide",
+  "serico":"serum","serica":"serum","sericos":"serum","sericas":"serum","soro":"serum",
+  "intracraniano":"intracranial","intracraniana":"intracranial","intracranianos":"intracranial","intracranianas":"intracranial",
+  "domestico":"domestic","domestica":"domestic","domesticos":"domestic","domesticas":"domestic",
+  "demanda":"demand","demandas":"demand","superlotacao":"crowding",
+  "extracao":"extraction","extracoes":"extraction","informacao":"information","informacoes":"information",
+  "evolucoes":"clinical notes","livre":"free","idosa":"elderly","idosas":"elderly",
+  "adulta":"adult","adultas":"adults","previsoes":"prediction"
+});
 /* Termos já em inglês que podem aparecer misturados num texto em
    português (ex.: "deep learning para câncer de pele", "chatbot",
    "burnout"): são mantidos como estão, porque já são inglês — não são
@@ -764,7 +884,7 @@ Object.assign(WORD_EN, {
    transcription, electrocardiogram, prenatal, outbreak, climate,
    falls, accounts, neonatal, hodgkin…) também é mantida. */
 var EN_KEEP = {};
-["skin","cancer","cancers","melanoma","lymphoma","leukemia","sepsis","pneumonia","diabetes","hypertension","stroke","dementia","tumor","tumour","lesion","lesions","detection","diagnosis","diagnostic","imaging","screening","deep","learning","machine","neural","network","networks","artificial","intelligence","smartphone","camera","sensor","sensors","wearable","wearables","device","devices","software","application","applications","mobile","digital","clinical","patient","patients","treatment","disease","diseases","syndrome","chronic","acute","severe","blood","heart","lung","lungs","liver","kidney","brain","bone","cell","cells","data","model","models","prediction","classification","segmentation","analysis","health","medicine","medical","surgery","therapy","vaccine","virus","bacteria","gene","genes","protein","proteins","covid","hodgkin","neonatal","chatbot","chatbots","burnout","fraud","billing","accounts","transcription","electrocardiogram","prenatal","outbreak","climate","falls","staffing","nurse","nurses","appointment","appointments","scheduled","consultation","consultations","pulmonary","nodules","nodule","lymphoma","burden","pet","ct","mri","ecg","tmtv","suv","dicom","pacs","nlp","app","apps","online","virtual","assistant","speech","recognition","dictation","gout","uric","acid","septic","newborn","pregnant","pregnancy","maternal","antenatal","pediatric","paediatric","elderly","children","childhood","physicians","doctors","workers","professionals","waiting","queue","beds","occupancy","readmission","scheduling","cancellation","absenteeism","turnover","smoking","suicide","violence","anemia","delirium","retinopathy","dermoscopy","mammography","colonoscopy","echocardiogram","ultrasound","tomography","resonance","foundation","workflow","triage","prioritization","management","quality","safety","risk","cost","effectiveness","outcome","outcomes","survival","mortality","prevalence","incidence","validation","external","prospective","retrospective","multicenter","randomized","cohort","systematic","review","meta-analysis"].forEach(function(w){ EN_KEEP[w]=1; });
+["skin","cancer","cancers","melanoma","lymphoma","leukemia","sepsis","pneumonia","diabetes","hypertension","stroke","dementia","tumor","tumour","lesion","lesions","detection","diagnosis","diagnostic","imaging","screening","deep","learning","machine","neural","network","networks","artificial","intelligence","smartphone","camera","sensor","sensors","wearable","wearables","device","devices","software","application","applications","mobile","digital","clinical","patient","patients","treatment","disease","diseases","syndrome","chronic","acute","severe","blood","heart","lung","lungs","liver","kidney","brain","bone","cell","cells","data","model","models","prediction","classification","segmentation","analysis","health","medicine","medical","surgery","therapy","vaccine","virus","bacteria","gene","genes","protein","proteins","covid","hodgkin","neonatal","chatbot","chatbots","burnout","fraud","billing","accounts","transcription","electrocardiogram","prenatal","outbreak","climate","falls","staffing","nurse","nurses","appointment","appointments","scheduled","consultation","consultations","pulmonary","nodules","nodule","lymphoma","burden","pet","ct","mri","ecg","tmtv","suv","dicom","pacs","nlp","app","apps","online","virtual","assistant","speech","recognition","dictation","gout","uric","acid","septic","newborn","pregnant","pregnancy","maternal","antenatal","pediatric","paediatric","elderly","children","childhood","physicians","doctors","workers","professionals","waiting","queue","beds","occupancy","readmission","scheduling","cancellation","absenteeism","turnover","smoking","suicide","violence","anemia","delirium","retinopathy","dermoscopy","mammography","colonoscopy","echocardiogram","ultrasound","tomography","resonance","foundation","workflow","triage","prioritization","management","quality","safety","risk","cost","effectiveness","outcome","outcomes","survival","mortality","prevalence","incidence","validation","external","prospective","retrospective","multicenter","randomized","cohort","systematic","review","meta-analysis","guide","guidance","forecast","forecasting","serum","home","older","adults","adult","elderly","aged","seniors","sensor","sensors","intracranial","intracerebral","domestic","demand","crowding","overcrowding","extraction","information","notes","note","free","automated","automatic","classification","orientation"].forEach(function(w){ EN_KEEP[w]=1; });
 var EN_VOCAB = {};
 Object.keys(WORD_EN).forEach(function(k){
   String(WORD_EN[k]).toLowerCase().split(/[^a-z0-9-]+/).forEach(function(w){ if(w) EN_VOCAB[w]=1; });
@@ -780,6 +900,16 @@ function isEnglishTerm(w){
   if(!w) return false;
   if(EN_KEEP[w] || EN_VOCAB[w] || EN_COMPOUND[w]) return true;
   if(w.length>3 && w.charAt(w.length-1)==="s" && (EN_KEEP[w.slice(0,-1)] || EN_VOCAB[w.slice(0,-1)])) return true;
+  /* Cognata segura por morfologia que o português não usa: palavra
+     que já é inglês (forecasting, extraction, management, elderly,
+     domestic) não é descartada como se fosse português sem tradução.
+     Sufixos ambíguos entre os idiomas (-al, -or, -a) ficam fora:
+     "atual"/"melhor" continuam sendo tratados como português. */
+  if(w.length>5 && /ing$/.test(w)) return true;
+  if(w.length>5 && /(tion|sion)$/.test(w)) return true;
+  if(w.length>6 && /(ness|ship|hood|ment)$/.test(w)) return true;
+  if(w.length>4 && /ly$/.test(w)) return true;
+  if(w.length>5 && /ic$/.test(w)) return true;
   return false;
 }
 function lookupWord(w){
@@ -811,13 +941,15 @@ function isCentralLost(w){
   if(/mente$/.test(w)) return false;              /* advérbio */
   /* Sem isenção ampla para palavras terminadas em -ar/-er/-ir: ela
      tratava adjetivo central como verbo e fazia "lombar" sumir sem
-     aviso. Verbo desconhecido gera aviso (a perda é real e quem pediu
-     confirma), em vez de perda silenciosa. */
+     aviso. Verbo desconhecido conta como perda central (a perda é
+     real e quem pediu reescreve em inglês), em vez de perda
+     silenciosa. */
   return true;
 }
 /* Traduz o texto em português SOMENTE pelo glossário embutido e devolve
    também o que se perdeu: termo central sem tradução nunca some em
-   silêncio (gera aviso/confirmação) e nunca vai como se fosse inglês. */
+   silêncio (gera reescrita em inglês, sem busca incompleta) e nunca
+   vai como se fosse inglês. */
 function analyzeTerms(text){
   var raw = text || "";
   var origTokens = raw.match(/[A-Za-zÀ-ÿ0-9]+(?:[\/-][A-Za-zÀ-ÿ0-9]+)*/g) || [];
@@ -832,7 +964,7 @@ function analyzeTerms(text){
       origWords.push(part); normWords.push(normPT(part));
     });
   });
-  var out = [], lost = [], lostCentral = [], keptProper = [], overflow = [];
+  var out = [], lost = [], lostCentral = [], keptProper = [], keptEnglish = [], compounds = [], overflow = [];
   function pushChecked(term){
     String(term).toLowerCase().split(/\s+/).forEach(function(w){
       if(!w || out.indexOf(w)>-1) return;
@@ -847,14 +979,14 @@ function analyzeTerms(text){
       var gram = normWords.slice(i, i+L).join(" ");
       if(PHRASE_MAP[gram]){ matched = PHRASE_MAP[gram]; mlen = L; break; }
     }
-    if(matched){ pushChecked(matched); i += mlen; continue; }
+    if(matched){ var composto = normWords.slice(i, i+mlen).join(" ")+" \u2192 "+matched; if(compounds.indexOf(composto)===-1) compounds.push(composto); pushChecked(matched); i += mlen; continue; }
     var w = normWords[i], orig = origWords[i] || w;
     if(PT_IGNORE[w]){ i++; continue; }
     if(/^[0-9]+$/.test(w)){ i++; continue; }
     if(EN_COMPOUND[w]){ pushChecked(w); i++; continue; }
     var m = lookupWord(w);
     if(m){ pushChecked(m); i++; continue; }
-    if(isEnglishTerm(w)){ pushChecked(w); i++; continue; }
+    if(isEnglishTerm(w)){ if(keptEnglish.indexOf(orig)===-1) keptEnglish.push(orig); pushChecked(w); i++; continue; }
     if(/^[A-Z0-9]{2,}$/.test(orig)){
       if(orig !== "IA" && orig !== "AI") pushChecked(w);
       i++; continue;
@@ -868,7 +1000,7 @@ function analyzeTerms(text){
     i++;
   }
   overflow.forEach(function(w){ lostCentral.push(w); });
-  return { terms:out, query:out.join(" "), lost:lost, lostCentral:lostCentral, keptProper:keptProper };
+  return { terms:out, query:out.join(" "), lost:lost, lostCentral:lostCentral, keptProper:keptProper, keptEnglish:keptEnglish, compounds:compounds };
 }
 function englishTerms(text){
   return analyzeTerms(text).query;
@@ -878,10 +1010,12 @@ function englishTerms(text){
       mantendo siglas e compostos como "no-show".
    2) Texto em português é traduzido SOMENTE pelo glossário embutido
       acima (analyzeTerms). Não há serviço externo de tradução.
-   3) Se um termo aparentemente central não for traduzido, a busca só
-      prossegue após aviso e confirmação de quem pediu — nunca há
-      perda central em silêncio. Sem perda central, a consulta em
-      inglês aparece auditável no registro da ficha.
+   3) Se um termo aparentemente central não for traduzido, a busca
+      NÃO prossegue incompleta nem gera ficha: quem pediu reescreve o
+      problema em inglês (campo pré-preenchido com a consulta parcial)
+      e só então a busca é feita, com o episódio registrado na ficha.
+      Sem perda central, a consulta em inglês aparece auditável no
+      registro da ficha.
    4) Se nenhum conceito central for traduzido, nenhuma busca é feita
       e nenhuma ficha é gerada: quem pediu é avisado. */
 var PT_FUNC = {};
@@ -945,32 +1079,68 @@ function querySufficient(query){
 function resolveQuery(text){
   if(!looksPortuguese(text)){
     var qEn = queryFromEnglish(text, text);
+    /* Texto já em inglês: os termos são mantidos como digitados e os
+       compostos conhecidos presentes ficam registrados, reusando os
+       valores em inglês do glossário de frases. */
+    var normEn = " " + normPT(text).replace(/[^a-z0-9]+/g," ") + " ";
+    var compostosEn = [];
+    PHRASES_EN.forEach(function(pair){
+      var v = pair[1].toLowerCase();
+      if(v.indexOf(" ")>-1 && normEn.indexOf(" "+v.replace(/-/g," ")+" ")>-1 && compostosEn.indexOf(v)===-1) compostosEn.push(v);
+    });
     if(!querySufficient(qEn)){
-      return Promise.resolve({ query:"", mode:"failed", note:"", lost:[], lostCentral:[], needsConfirm:false });
+      return Promise.resolve({ query:"", mode:"failed", note:"", lost:[], lostCentral:[], needsConfirm:false, keptEnglish:[], compounds:compostosEn });
     }
-    return Promise.resolve({ query:qEn, mode:"direct", note:"", lost:[], lostCentral:[], needsConfirm:false });
+    return Promise.resolve({ query:qEn, mode:"direct", note:"", lost:[], lostCentral:[], needsConfirm:false,
+      keptEnglish:qEn.split(/\s+/).filter(Boolean), compounds:compostosEn });
   }
   var a = analyzeTerms(text);
   if(!querySufficient(a.query)){
-    return Promise.resolve({ query:"", mode:"failed", note:"", lost:a.lost, lostCentral:a.lostCentral, needsConfirm:false, attemptedQuery:a.query });
+    return Promise.resolve({ query:"", mode:"failed", note:"", lost:a.lost, lostCentral:a.lostCentral, needsConfirm:false, attemptedQuery:a.query, keptEnglish:a.keptEnglish, compounds:a.compounds });
   }
   return Promise.resolve({
     query:a.query, mode:"dict", note:"",
     lost:a.lost, lostCentral:a.lostCentral,
+    keptEnglish:a.keptEnglish, compounds:a.compounds, keptProper:a.keptProper,
     needsConfirm:a.lostCentral.length > 0
   });
 }
-/* Aviso/confirmação só quando há perda central: mostra os termos que
-   não serão buscados e a consulta em inglês que seria usada. */
-function showLostTermConfirm(el, rq, onConfirm){
-  if(!el){ onConfirm(); return; }
+/* Termo central perdido (rodada 4): NÃO seguir com busca incompleta
+   nem gerar ficha com faixa/média. Mostra quais termos se perderam e
+   um campo para a pessoa reescrever o problema em inglês,
+   pré-preenchido com a consulta parcial em inglês para completar.
+   Ao reenviar em inglês, a busca segue normalmente (qualificadores
+   opcionais valem também em EN, via coreTerms) e o episódio fica
+   registrado na ficha resultante. Não há botão de "buscar mesmo
+   assim" sem os termos. */
+function showLostTermRewrite(el, rq, opts, onSubmit){
+  opts = opts || {};
+  if(!el) return;
   el.hidden = false;
-  el.innerHTML = "<strong>Atenção: termo(s) aparentemente central(is) sem tradução no glossário:</strong> "+
-    esc(rq.lostCentral.join(", "))+
-    ". Eles não serão enviados como português nem entrarão na consulta em inglês (“"+esc(rq.query)+"”), então a busca pode ficar mais ampla ou de outro tema. Reformule o problema, escreva o termo principal em inglês — ou confirme para buscar mesmo assim sem esses termos."+
-    '<br><button type="button" class="btn btn-sm">Buscar mesmo assim sem esses termos</button>';
+  var intro = opts.intro || ("<strong>A busca ainda não foi feita — termo(s) aparentemente central(is) sem tradução no glossário:</strong> "+
+    esc((rq.lostCentral || []).join(", "))+
+    ". Nenhuma busca incompleta será feita e nenhuma ficha será gerada sem esses termos, porque a consulta em inglês parcial (“"+esc(rq.query || rq.attemptedQuery || "")+"”) pode ficar mais ampla ou de outro tema. Reescreva o problema em inglês no campo abaixo — ele já vem pré-preenchido com a consulta parcial para você completar com o termo que falta — e busque a partir da versão em inglês.");
+  el.innerHTML = intro+
+    '<label for="rewrite-en">Problema reescrito em inglês <span>— complete a consulta parcial</span></label>'+
+    '<textarea id="rewrite-en" rows="2"></textarea>'+
+    '<p class="hint">Escreva em inglês técnico, com população, exame ou desfecho. Qualificadores secundários (guide, forecasting, detection, serum, home, older adults, automated, classification, screening como tarefa) podem entrar, mas não são exigidos pelo filtro quando já há conceito definidor — igual à versão em português.</p>'+
+    '<button type="button" class="btn btn-sm">'+esc(opts.buttonLabel || "Buscar com o problema reescrito em inglês")+'</button>'+
+    '<p class="hint" role="status" aria-live="polite" data-rewrite-msg></p>';
+  var ta = el.querySelector("textarea");
+  if(ta) ta.value = (opts.prefill !== undefined && opts.prefill !== null) ? opts.prefill : (rq.query || rq.attemptedQuery || "");
   var b = el.querySelector("button");
-  if(b) b.addEventListener("click", function(){ el.hidden = true; el.innerHTML = ""; onConfirm(); });
+  if(b) b.addEventListener("click", function(){
+    var v = ta ? ta.value.trim() : "";
+    if(v.length < 3){
+      var msg = el.querySelector("[data-rewrite-msg]");
+      if(msg) msg.textContent = "Complete o problema em inglês antes de buscar — sem isso, nenhuma busca é feita.";
+      if(ta) ta.focus();
+      return;
+    }
+    el.hidden = true; el.innerHTML = "";
+    onSubmit(v);
+  });
+  if(ta) ta.focus();
 }
 function hideConfirm(el){ if(el){ el.hidden = true; el.innerHTML = ""; } }
 
@@ -988,10 +1158,22 @@ function hideConfirm(el){ if(el){ el.hidden = true; el.innerHTML = ""; } }
    Se nada for pertinente, o resultado é "sem evidência específica",
    nunca uma ficha montada com literatura de outro tema. */
 var GENERIC_EN = {};
-["detection","diagnosis","diagnostic","diagnostics","prediction","predicting","classification","segmentation","treatment","treatments","therapy","clinical","patient","patients","health","healthcare","disease","diseases","disorder","syndrome","automated","automatic","analysis","evaluation","assessment","management","early","model","models","system","systems","method","methods","approach","total","medical","medicine","care","study","studies","based","using","risk","interpretation","identification","recognition","quantification","estimation","monitoring","screening","triage","prioritization","support","decision","assistance","tool","platform","service","services","process","workflow","quality","performance","efficiency","productivity","access","time","cost","costs","new","current","recent","large","greater","smaller","better","fast","slow","difficult","easy","important","necessary","scheduled","reading","rate","rates","day","days","weekday","weekdays","type","types","optimization","optimisation","significant","significantly","reduction","reductions","useful","photo","photos","photograph","photographs","picture","pictures","high","low","increase","improvement","implement","implementation","test","tests","volume","imaging","image","images","machine","learning","deep","neural","network","networks","artificial","intelligence","algorithm","algorithms","data","technology","technologies","digital","online","virtual","remote","manual","assisted","guided","public","private","supplementary","community","primary","secondary","tertiary","problem","project","solution","area","sector","unit","center","institution","company","client","user","person","people","case","cases","situation","scenario","objective","goal","evaluate","assess","monitor","detect","diagnose","predict","classify","segment","quantify","estimate","identify","recognize","prioritize","refer","treat","help","text","texts","message","messages","department","calculation","effectiveness","efficacy","safety","outcome","outcomes"].forEach(function(w){ GENERIC_EN[w]=1; });
+["detection","diagnosis","diagnostic","diagnostics","prediction","predicting","classification","segmentation","treatment","treatments","therapy","clinical","patient","patients","health","healthcare","disease","diseases","disorder","syndrome","automated","automatic","analysis","evaluation","assessment","management","early","model","models","system","systems","method","methods","approach","total","medical","medicine","care","study","studies","based","using","risk","interpretation","identification","recognition","quantification","estimation","monitoring","screening","triage","prioritization","support","decision","assistance","tool","platform","service","services","process","workflow","quality","performance","efficiency","productivity","access","time","cost","costs","new","current","recent","large","greater","smaller","better","fast","slow","difficult","easy","important","necessary","scheduled","reading","rate","rates","day","days","weekday","weekdays","type","types","optimization","optimisation","significant","significantly","reduction","reductions","useful","photo","photos","photograph","photographs","picture","pictures","high","low","increase","improvement","implement","implementation","test","tests","volume","imaging","image","images","machine","learning","deep","neural","network","networks","artificial","intelligence","algorithm","algorithms","data","technology","technologies","digital","online","virtual","remote","manual","assisted","guided","public","private","supplementary","community","primary","secondary","tertiary","problem","project","solution","area","sector","unit","center","institution","company","client","user","person","people","case","cases","situation","scenario","objective","goal","evaluate","assess","monitor","detect","diagnose","predict","classify","segment","quantify","estimate","identify","recognize","prioritize","refer","treat","help","text","texts","message","messages","department","calculation","effectiveness","efficacy","safety","outcome","outcomes","from","with","for","and","the","of","to","in","on","at","by","an"].forEach(function(w){ GENERIC_EN[w]=1; });
 /* Termos de cenário: descrevem onde, não o conceito do problema. */
 var SETTING_EN = {};
 ["hospital","hospitals","outpatient","inpatient","clinic","clinics","emergency","intensive","ward","home","domiciliary","rural","urban"].forEach(function(w){ SETTING_EN[w]=1; });
+/* Qualificadores secundários (rodada 3): palavra genérica de tarefa,
+   modo ou população que descreve COMO/ONDE/PARA QUEM, não o conceito
+   definidor do problema. Pode entrar na consulta e na ordenação, mas
+   não é conceito obrigatório no filtro de pertinência quando já há
+   conceito definidor — era a exigência de guide/forecasting/serum/
+   home/older adults que fazia a versão em português do problema
+   perder para a versão em inglês (chatbot guide, leitos forecasting,
+   gota serum, quedas home sensors). Sem nenhum conceito definidor,
+   o qualificador continua valendo como conceito (reserva), para a
+   busca não ficar sem exigência nenhuma. */
+var QUALIFIER_EN = {};
+["guide","guidance","guiding","orientation","forecast","forecasting","forecasted","prediction","predictions","predictive","detection","detecting","serum","home","domiciliary","older","adults","adult","elderly","aged","seniors","senior","automated","automatic","automation","classification","classifying","screening"].forEach(function(w){ QUALIFIER_EN[w]=1; });
 function normText(s){
   var t = (s || "").toLowerCase();
   if(t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -1075,7 +1257,7 @@ Object.assign(SYNONYMS, {
   pain:["pain"],
   voice:["voice","speech","vocal","acoustic"],
   pneumothorax:["pneumothorax","pneumothoraces"],
-  gout:["gout","gouty"],
+  gout:["gout","gouty"], hemorrhage:["hemorrhage","haemorrhage","hemorrhagic","haemorrhagic","bleeding"],
   flares:["flare","flares","crisis","crises","attack","attacks"],
   flare:["flare","flares","crisis","crises","attack","attacks"],
   radiology:["radiology","radiological","radiologist","radiologists"],
@@ -1100,7 +1282,19 @@ Object.assign(SYNONYMS, {
   ward:["ward","wards","inpatient","hospital"],
   home:["home","domiciliary","homecare","home based","home-based"],
   rural:["rural","remote area","remote areas","underserved"],
-  urban:["urban","city","metropolitan"]
+  urban:["urban","city","metropolitan"],
+  intracranial:["intracranial","intracerebral"],
+  hemorrhage:["hemorrhage","haemorrhage","hemorrhagic","haemorrhagic","bleeding"],
+  injury:["injury","injuries"],
+  domestic:["domestic","intimate partner","family"],
+  demand:["demand","demands"],
+  crowding:["crowding","overcrowding","overcrowded"],
+  extraction:["extraction"],
+  serum:["serum"],
+  guide:["guide","guidance"],
+  forecasting:["forecasting","forecast","prediction"],
+  older:["older","elderly","aged"],
+  adults:["adults","adult"]
 });
 /* Variantes morfológicas e grafias UK/US geradas sistematicamente,
    para o filtro não depender de lista palavra a palavra. */
@@ -1136,7 +1330,7 @@ function coreTerms(query){
   function addConcept(label, groups, consume, flags){
     if(labels[label]) return;
     labels[label]=1;
-    required.push({ label:label, groups:groups });
+    required.push({ label:label, groups:groups, tech:!!(flags && flags.tech), technique:!!(flags && flags.technique), modality:!!(flags && flags.modality), titleGroups:(flags && flags.titleGroups) ? flags.titleGroups.slice() : null });
     (consume||[]).forEach(function(w){ consumed[w]=1; });
     if(flags && flags.tech) techConcept = true;
     if(flags && flags.technique) techniqueConcept = true;
@@ -1145,6 +1339,33 @@ function coreTerms(query){
 
   /* Conceitos específicos do painel crítico e de temas operacionais */
   if(has["hodgkin"]) addConcept("Hodgkin", [anyOf("hodgkin")], ["hodgkin","lymphoma"]);
+  /* Conceitos compostos de temas já conhecidos (rodada 3): o composto
+     é o conceito definidor, com os sinônimos que a literatura usa —
+     acute kidney injury (AKI), domestic/intimate partner violence,
+     emergency department demand/crowding, diagnosis information
+     extraction from free-text clinical notes. */
+  if(has["acute"] && (has["kidney"]||has["renal"]) && (has["injury"]||has["failure"])){
+    addConcept("acute kidney injury", [anyOf("acute kidney injury","aki","acute renal failure","acute kidney failure","acute renal injury")], ["acute","kidney","renal","injury","failure"]);
+  }
+  if((has["domestic"] && has["violence"]) || (has["intimate"] && has["partner"] && has["violence"])){
+    addConcept("domestic violence", [anyOf("domestic violence","intimate partner violence","domestic abuse","intimate partner abuse","family violence","violence against women")], ["domestic","violence","intimate","partner"]);
+  }
+  if(has["emergency"] && (has["demand"]||has["crowding"]||has["overcrowding"])){
+    addConcept("emergency department "+(has["crowding"]||has["overcrowding"] ? "crowding" : "demand"),
+      [anyOf("emergency department","emergency room","emergency medicine","emergency care"),
+       anyOf("demand","crowding","overcrowding","overcrowded","volume","utilization","utilisation","attendance")],
+      ["emergency","department","demand","crowding","overcrowding"]);
+  }
+  if(has["extraction"] && (has["notes"]||has["note"]||has["records"]||has["record"])){
+    var extrGroups = [anyOf("information extraction","diagnosis extraction","extracting","extraction","text mining","natural language processing","nlp","named entity recognition"),
+                      anyOf("clinical notes","clinical note","medical records","electronic health records","health records","progress notes","notes","records")];
+    if(has["diagnosis"]||has["diagnoses"]||has["diagnostic"]){
+      extrGroups.push(anyOf("diagnosis","diagnoses","diagnostic","condition","conditions","problem list"));
+    }
+    addConcept((has["diagnosis"]||has["diagnoses"] ? "diagnosis " : "")+"information extraction from clinical notes",
+      extrGroups,
+      ["extraction","information","diagnosis","diagnoses","diagnostic","free","free-text","text","clinical","notes","note","records","record"], {tech:true, technique:true, titleGroups:[["information extraction","diagnosis extraction","extracting","extraction","named entity recognition","text mining"]]});
+  }
   var sites = ["skin","breast","lung","prostate","colon","colorectal","liver","pancreatic","gastric","kidney","bladder","ovarian","cervical","thyroid","brain","bone","blood"];
   var siteCancer = false;
   if(has["cancer"] || has["carcinoma"] || has["melanoma"]){
@@ -1206,7 +1427,7 @@ function coreTerms(query){
     if(has["billing"]||has["accounts"]||has["account"]||has["claim"]||has["claims"]||has["hospital"]||has["healthcare"]){
       fraudGroups.push(anyOf("billing","accounts","account","claim","claims","healthcare","hospital","medical","health insurance"));
     }
-    addConcept("fraud", fraudGroups, ["fraud","fraudulent","billing","accounts","account","claim","claims"]);
+    addConcept("fraud", fraudGroups, ["fraud","fraudulent","billing","accounts","account","claim","claims"], {titleGroups:[0]});
   }
   if(has["no-show"] || ((has["absences"]||has["absence"]) && (has["appointments"]||has["appointment"])) || (has["missed"] && (has["appointments"]||has["appointment"]))){
     addConcept("no-show", [anyOf("no show","missed appointment","missed appointments","nonattendance","non attendance","failed appointment")], ["no-show","absences","absence","appointments","appointment","missed"]);
@@ -1216,7 +1437,7 @@ function coreTerms(query){
     if(has["professionals"]||has["professional"]||has["workers"]||has["physicians"]||has["doctors"]||has["nurses"]||has["nursing"]||has["health"]||has["healthcare"]||has["clinicians"]||has["staff"]){
       burnoutGroups.push(anyOf("professional","professionals","worker","workers","physician","physicians","doctor","doctors","nurse","nurses","nursing","clinician","clinicians","healthcare","health care","radiology","medical","hospital","staff","employee","employees","occupational"));
     }
-    addConcept("burnout", burnoutGroups, ["burnout","professionals","professional","workers","physicians","doctors","health"]);
+    addConcept("burnout", burnoutGroups, ["burnout","professionals","professional","workers","physicians","doctors","health"], {titleGroups:[0]});
   }
   if(has["chatbot"] || has["chatbots"]){
     addConcept("chatbot", [anyOf("chatbot","chatbots","chat bot","conversational agent","conversational agents","virtual assistant")], ["chatbot","chatbots","virtual","assistant"], {tech:true});
@@ -1231,10 +1452,10 @@ function coreTerms(query){
       trGroups.push(anyOf("report","reports","radiology","clinical note","medical note"));
       trConsume = trConsume.concat(["report","reports","radiology"]);
     }
-    addConcept("transcription", trGroups, trConsume, {tech:true, technique:true});
+    addConcept("transcription", trGroups, trConsume, {tech:true, technique:true, titleGroups:[0]});
   }
   if(has["electrocardiogram"]||has["electrocardiograms"]||has["electrocardiography"]||has["ecg"]){
-    addConcept("electrocardiogram", [anyOf("electrocardiogram","electrocardiograms","electrocardiography","ecg","ekg")], ["electrocardiogram","electrocardiograms","electrocardiography","ecg"]);
+    addConcept("electrocardiogram", [anyOf("electrocardiogram","electrocardiograms","electrocardiography","ecg","ekg")], ["electrocardiogram","electrocardiograms","electrocardiography","ecg"], {modality:true});
   }
   if(has["uric"] && has["acid"]) addConcept("uric acid", [anyOf("uric acid","hyperuricemia","hyperuricaemia")], ["uric","acid"]);
   if(has["staffing"] || ((has["nurse"]||has["nurses"]||has["nursing"]) && (has["schedules"]||has["schedule"]||has["scheduling"]))){
@@ -1255,7 +1476,7 @@ function coreTerms(query){
     if(has["hospital"]||has["hospitals"]||has["inpatient"]||has["ward"]||has["emergency"]){
       bedGroups.push(anyOf("hospital","hospitals","inpatient","inpatients","ward","wards","emergency department","healthcare"));
     }
-    addConcept("beds/occupancy", bedGroups, ["beds","bed","occupancy","hospital","hospitals"]);
+    addConcept("beds/occupancy", bedGroups, ["beds","bed","occupancy","hospital","hospitals"], {titleGroups:[["occupancy","bed demand","bed management","bed planning","bed capacity","hospital beds","inpatient beds","bed utilization","bed utilisation"]]});
   }
   if(has["tmtv"] || (has["tumor"]&&has["burden"]) || (has["tumour"]&&has["burden"]) || (has["metabolic"]&&has["volume"])){
     addConcept("tumor burden/TMTV", [anyOf("tmtv","metabolic tumor volume","metabolic tumour volume","metabolic tumor burden","metabolic tumour burden","tumor burden","tumour burden","total metabolic")], ["tmtv","tumor","tumour","burden","metabolic","volume","total"], {technique:true});
@@ -1338,8 +1559,11 @@ function coreTerms(query){
     angiography:["angiography"], densitometry:["densitometry"], scintigraphy:["scintigraphy"],
     spirometry:["spirometry"]
   };
+  var MODALITY_ANCHORS = { mammography:1, colonoscopy:1, dermoscopy:1, echocardiogram:1,
+    endoscopy:1, bronchoscopy:1, cystoscopy:1, laparoscopy:1, arthroscopy:1,
+    angiography:1, densitometry:1, scintigraphy:1, spirometry:1 };
   Object.keys(ANCHORS).forEach(function(term){
-    if(has[term] && !consumed[term]) addConcept(term, [ANCHORS[term]], [term]);
+    if(has[term] && !consumed[term]) addConcept(term, [ANCHORS[term]], [term], MODALITY_ANCHORS[term] ? {modality:true} : null);
   });
   if(has["scheduling"] && !labels["no-show"] && !labels["nurse staffing"]){
     addConcept("scheduling", [anyOf("scheduling","schedule","schedules","appointment","appointments")], ["scheduling","appointments","appointment"]);
@@ -1350,13 +1574,72 @@ function coreTerms(query){
      de modalidade/tecnologia curada. Era a ausência desta exigência
      que aceitava o conceito vizinho (retinopatia diabética numa ficha
      de prematuridade, ECG genérico numa de fibrilação atrial). */
-  var extraStrong = strong.filter(function(w){ return !consumed[w]; });
+  /* Qualificador secundário não vira conceito obrigatório quando já
+     há conceito definidor (curado acima ou palavra de conteúdo não
+     qualificador restante). "home care" como cenário também sai da
+     exigência quando outro conceito definidor (não só tecnologia)
+     já define o problema — quedas com sensores domiciliares exige
+     quedas + sensores, não a palavra home. Sem definidor, tudo
+     continua exigido como antes (reserva). */
+  var optionalQualifiers = [];
+  function markOptional(w){ if(w && optionalQualifiers.indexOf(w)===-1) optionalQualifiers.push(w); }
+  var homeCareIdx = -1;
+  required.forEach(function(c, idx){ if(c.label === "home care") homeCareIdx = idx; });
+  if(homeCareIdx > -1 && required.some(function(c){ return c.label !== "home care" && !c.tech; })){
+    required.splice(homeCareIdx, 1);
+    delete labels["home care"];
+    markOptional("home");
+  }
+  var extraRaw = strong.filter(function(w){ return !consumed[w]; });
+  var extraDefinidor = extraRaw.filter(function(w){ return !QUALIFIER_EN[w]; });
+  var hasDefinidor = required.length > 0 || extraDefinidor.length > 0;
+  var extraStrong = hasDefinidor ? extraDefinidor : extraRaw;
+  if(hasDefinidor){
+    extraRaw.forEach(function(w){ if(QUALIFIER_EN[w]) markOptional(w); });
+    /* Qualificadores genéricos (prediction, detection, automated,
+       classification, screening) já não eram exigidos; entram na
+       lista para o registro mostrar o que ficou opcional. */
+    all.forEach(function(w){ if(QUALIFIER_EN[w] && GENERIC_EN[w]) markOptional(w); });
+  }
   extraStrong.forEach(function(w){
     addConcept(w, [synonymsFor(w)], [w]);
   });
+  /* Para a nota e a contagem X/Y no título, "conceito definidor" é o
+     conjunto de conceitos de doença/problema: tecnologia (chatbot,
+     smartphone, PET/CT), modalidade (mamografia/ECG ao lado de uma
+     doença), cenário/local (atenção primária, emergência, hospital),
+     meio (prontuário eletrônico) e população redundante (women ao
+     lado de prenatal) não entram — senão a nota mediria a redação do
+     título, não a pertinência ao tema. Transcrição e extração de
+     informação são o próprio problema quando aparecem, então contam;
+     modalidade/técnica só define na falta de doença/problema. */
+  var TITLE_EXCLUDE = { "primary care":1, "home care":1, "electronic":1, "record":1, "records":1,
+    "women":1, "men":1, "intensive":1, "chest":1, "sensors":1, "sensor":1, "pregnant":1, "neonatal":1, "pediatric":1,
+    "emergency":1, "hospital":1, "hospitals":1, "outpatient":1, "inpatient":1, "clinic":1, "clinics":1,
+    "ward":1, "wards":1, "rural":1, "urban":1, "triage":1 };
+  /* Nota só com título (rodada 4): definidor é doença/problema, não
+     modalidade/local. Modalidade (mamografia, ECG, colonoscopia…)
+     só define a nota quando é o único conceito definidor — o próprio
+     problema é a modalidade. Tecnologia/técnica (chatbot, PET, TMTV)
+     idem: só define na falta de doença/problema. Transcrição e
+     extração são o próprio problema e sempre definem. */
+  var candidatosTitulo = required.filter(function(c){
+    return !TITLE_EXCLUDE[c.label] &&
+      (!c.tech || c.label === "transcription" || /extraction/.test(c.label)) &&
+      (!c.technique || c.label === "transcription" || /extraction/.test(c.label));
+  });
+  var naoModalidade = candidatosTitulo.filter(function(c){ return !c.modality; });
+  var definidoresTitulo = naoModalidade.length ? naoModalidade : candidatosTitulo;
+  if(!definidoresTitulo.length){
+    var naoTech = required.filter(function(c){ return !c.tech; });
+    definidoresTitulo = naoTech.length ? naoTech : required.slice();
+  }
+  required.forEach(function(c){
+    c.titleDefining = definidoresTitulo.indexOf(c) > -1;
+  });
   return {
     all:all, strong:strong, concepts:required.map(function(c){ return c.label; }),
-    required:required, extraStrong:extraStrong,
+    required:required, extraStrong:extraStrong, optionalQualifiers:optionalQualifiers,
     techConcept:techConcept, techniqueConcept:techniqueConcept
   };
 }
@@ -1432,6 +1715,149 @@ function filterRelevant(papers, core){
   return papers.filter(function(p){
     return passesEvidenceGate(p) && isCentrallyRelevant(p.title, p.abstract, core);
   });
+}
+/* Nota só com título (rodada 4): X de Y mantidos trazem TODOS os
+   conceitos definidores (doença/problema, não modalidade/local) no
+   título — X é a base da nota; os demais mantidos, que citam o tema
+   só no resumo, são o campo vizinho, fora da nota. Conceito com
+   grupo de contexto (fraud+billing, burnout+profissionais,
+   transcrição+consulta, leitos+hospital, extração+notas/diagnóstico)
+   exige no título só o grupo definidor (titleGroups): a pertinência
+   já exigiu o contexto no título/resumo. */
+function definingConcepts(core){
+  if(!core.required || !core.required.length) return [];
+  var defining = core.required.filter(function(c){ return c.titleDefining; });
+  return defining.length ? defining : core.required;
+}
+function conceptTitleHit(titleText, concept){
+  var groups = concept.titleGroups
+    ? concept.titleGroups.map(function(g){ return (typeof g === "number") ? concept.groups[g] : g; }).filter(Boolean)
+    : concept.groups;
+  return groups.every(function(group){
+    return group.some(function(term){ return termHit(titleText, term); });
+  });
+}
+function hasDefiningInTitle(title, core){
+  var defining = definingConcepts(core);
+  if(!defining.length) return false;
+  var titleText = normText(title || "");
+  return defining.every(function(c){ return conceptTitleHit(titleText, c); });
+}
+function titleConceptStats(titles, core){
+  var y = (titles || []).length;
+  if(!y || !core.required || !core.required.length) return {x:0, y:y, defining:[]};
+  var defining = definingConcepts(core);
+  var x = titles.filter(function(t){ return hasDefiningInTitle(t, core); }).length;
+  return {x:x, y:y, defining:defining.map(function(c){ return c.label; })};
+}
+function splitPapersByTitle(papers, core){
+  var nota = [], vizinhos = [];
+  (papers || []).forEach(function(pp){
+    if(hasDefiningInTitle(pp.title, core)) nota.push(pp); else vizinhos.push(pp);
+  });
+  return { nota:nota, vizinhos:vizinhos };
+}
+function splitTrialsByTitle(studies, core){
+  var nota = [], vizinhos = [];
+  (studies || []).forEach(function(st){
+    if(hasDefiningInTitle(trialTitle(st), core)) nota.push(st); else vizinhos.push(st);
+  });
+  return { nota:nota, vizinhos:vizinhos };
+}
+/* ---------- 7 níveis de eficácia (estimativa declarada) ----------
+   Fryback & Thornbury (1 Técnica, 2 Acurácia diagnóstica, 3
+   Raciocínio diagnóstico, 4 Terapêutica, 5 Desfecho do paciente, 6
+   Sociedade/custo-efetividade) + nível 7 local RADAR (valor no
+   serviço). Classificação por título/resumo, só como estimativa
+   declarada junto à referência e distribuição sobre os artigos da
+   nota: NÃO substitui o filtro de pertinência e NÃO muda a fórmula
+   dos escores nesta rodada (medir primeiro). Sinais: 3 reader
+   study/with and without AI/assisted; 4 change in
+   management/treatment decision/time to treatment; 5 patient
+   outcomes/mortality/randomized com desfechos; 6
+   cost-effectiveness/economic evaluation; 7
+   implementation/deployment/real-world no serviço; sem sinal de
+   nível alto, 1 ou 2 conforme métricas de desempenho. Vale o maior
+   nível sinalizado. */
+var LEVEL_LABELS = {
+  1:"Técnica", 2:"Acurácia diagnóstica", 3:"Raciocínio diagnóstico",
+  4:"Terapêutica", 5:"Desfecho do paciente",
+  6:"Sociedade / custo-efetividade", 7:"Local / valor no serviço"
+};
+function classifyEfficacy(title, abstract, typeStr){
+  var t = normText(title || "");
+  var a = normText(abstract || "");
+  var all = t + " " + a;
+  function has(re, s){ return re.test(s || all); }
+  if(has(/\b(implementation|deployment|real world|routine clinical practice|routine practice|clinical workflow)\b/, t) ||
+     has(/\b(implementation study|implemented in|deployed|deployment|real world (implementation|evaluation|performance|validation|deployment)|integrated into (the )?(clinical )?workflow|in routine (clinical )?practice)\b/, a)){
+    return 7;
+  }
+  if(has(/\b(cost effectiveness|cost effective|cost utility|cost benefit|economic evaluation|incremental cost|quality adjusted life|qaly|qalys)\b/, t) ||
+     has(/\b(cost effectiveness (analysis|evaluation|study)|cost utility analysis|economic evaluation|incremental cost|quality adjusted life|qaly|qalys)\b/, a)){
+    return 6;
+  }
+  var randomized = has(/\b(randomized|randomised|randomly assigned)\b/) ||
+    /randomized controlled trial|randomised controlled trial/i.test(typeStr || "");
+  if(has(/\b(patient outcomes?|clinical outcomes?)\b/) ||
+     (randomized && has(/\b(patient outcomes?|clinical outcomes?|mortality|survival|length of stay|readmissions?|complications?|adverse events?)\b/)) ||
+     has(/\b(reduced|reduction in|improved|improvement in|lower|decreased) (patient )?(mortality|outcomes?|survival)\b/) ||
+     has(/\b(mortality|survival) (reduction|benefit|improvement)\b/)){
+    return 5;
+  }
+  if(has(/\b(change in management|changes in management|changed management|management change|management changes|treatment decisions?|therapeutic decisions?|time to treatment|changed treatment|treatment change|impact on management|influenced management)\b/)){
+    return 4;
+  }
+  if(has(/\b(reader study|reader studies|multi reader|multireader|with and without|without ai|ai assisted|assisted reading|reader performance|readers with|clinicians with and without)\b/)){
+    return 3;
+  }
+  if(has(/\b(sensitivity|specificity|auroc|auc|roc curve|diagnostic accuracy|accuracy|f1 score|positive predictive value|negative predictive value|predictive value|diagnostic performance)\b/)){
+    return 2;
+  }
+  if(has(/\b(dice|iou|intersection over union|segmentation performance|image quality|reconstruction|phantom|technical feasibility|feasibility study)\b/, t)){
+    return 1;
+  }
+  if(has(/\b(diagnosis|diagnostic|detection|classification|prediction|predicting|screening|forecasting|forecast|extraction|triage|prioritization|risk stratification)\b/)){
+    return 2;
+  }
+  return 1;
+}
+function paperLevel(pp){
+  if(!pp.level) pp.level = classifyEfficacy(pp.title, pp.abstract, pp.typeStr || pp.type || "");
+  return pp.level;
+}
+function levelDistribution(papers){
+  var counts = {1:0,2:0,3:0,4:0,5:0,6:0,7:0};
+  (papers || []).forEach(function(pp){ counts[paperLevel(pp)]++; });
+  var y = (papers || []).length;
+  var ate2 = counts[1] + counts[2];
+  var nivel4mais = counts[4] + counts[5] + counts[6] + counts[7];
+  var text = "Níveis de eficácia estimados (Fryback & Thornbury + nível 7 local RADAR; estimativa por título/resumo, sem mudar nota/faixa): dos "+
+    y+" artigo(s) da nota, "+ate2+" até nível 2, "+counts[3]+" nível 3 e "+nivel4mais+" nível 4 ou acima "+
+    "(nível 1 Técnica: "+counts[1]+"; 2 Acurácia diagnóstica: "+counts[2]+"; 3 Raciocínio diagnóstico: "+counts[3]+
+    "; 4 Terapêutica: "+counts[4]+"; 5 Desfecho do paciente: "+counts[5]+"; 6 Sociedade/custo-efetividade: "+counts[6]+
+    "; 7 Local/valor no serviço: "+counts[7]+").";
+  return { counts:counts, ate2:ate2, nivel3:counts[3], nivel4mais:nivel4mais, total:y, text:text };
+}
+function trialTitle(s){
+  var pr = (s && s.protocolSection) || {}; var idm = pr.identificationModule || {};
+  return (idm.briefTitle || "")+" "+(idm.officialTitle || "");
+}
+function dilutionInfo(statsArtigos, statsEnsaios){
+  var vizinhos = statsArtigos.y - statsArtigos.x;
+  var txt = "Conceito definidor no título: "+statsArtigos.x+" de "+statsArtigos.y+
+    " artigo(s) mantido(s) trazem o conceito definidor no título"+
+    (statsArtigos.defining && statsArtigos.defining.length ? " ("+statsArtigos.defining.join(" + ")+")" : "")+
+    " — esses "+statsArtigos.x+" são os artigos da nota; "+vizinhos+" artigo(s) do campo vizinho citam o tema só no resumo e ficam fora da nota";
+  if(statsEnsaios && statsEnsaios.y > 0){
+    txt += "; "+statsEnsaios.x+" de "+statsEnsaios.y+" ensaio(s) mantido(s) trazem o conceito definidor no título (só esses contam para maturidade/selo clínico)";
+  }
+  txt += ".";
+  var warn = statsArtigos.y > 0 && (statsArtigos.x / statsArtigos.y) < 0.5;
+  if(warn){
+    txt += " Aviso de diluição: menos da metade dos artigos mantidos traz o conceito definidor no título — a base mantida é diluída, e é por isso que a nota usa só os artigos com definidor no título, com o campo vizinho à parte, sem nota.";
+  }
+  return { text:txt, warn:warn };
 }
 function filterRelevantTrials(studies, core){
   return (studies || []).filter(function(s){
@@ -1729,7 +2155,7 @@ function searchCrossref(query, size){
 }
 /* Artigos com fallback em camadas: Europe PMC primeiro (com uma nova
    tentativa em caso de falha); se falhar, retornar 0 ou trouxer menos
-   de 3 artigos pertinentes pelo conceito central, OpenAlex, Semantic
+   de 3 artigos da nota (definidor no título), OpenAlex, Semantic
    Scholar, PubMed e Crossref são consultados e os resultados mesclados
    sem duplicar o mesmo artigo (mesmo DOI ou mesmo título).
    Cada fonte que falha é reportada com o motivo (HTTP ou rede). */
@@ -1748,11 +2174,12 @@ function dedupePapers(papers){
 function searchAllPapers(query, size){
   return withRetry(function(){ return searchPapers(query, size); }).then(function(ep){
     /* Fontes alternativas entram se o Europe PMC falhar, vier vazio ou
-       trouxer menos de 3 artigos PERTINENTES pelo conceito central —
-       retorno bruto cheio de literatura de outro tema não conta. */
+       trouxer menos de 3 artigos DA NOTA (definidor no título, rodada
+       4) — retorno bruto ou mantido só por menção no resumo não conta
+       para dispensar as alternativas. */
     var core = coreTerms(query);
-    var pertinentesEP = ep.failed ? 0 : filterRelevant(ep.papers, core).length;
-    if(!ep.failed && pertinentesEP >= 3){
+    var notaEP = ep.failed ? 0 : splitPapersByTitle(filterRelevant(ep.papers, core), core).nota.length;
+    if(!ep.failed && notaEP >= SCARCE_THRESHOLD){
       var epPapers = dedupePapers(ep.papers);
       return { papers:epPapers, failedSources:[], usedFallback:false, allFailed:false, bySource:{"Europe PMC":epPapers.length} };
     }
@@ -1783,12 +2210,14 @@ function shortTrialQuery(query){
      consulta, que podem ser genéricos ("detection", "prediction"). */
   var words = (query||"").toLowerCase().split(/\s+/).filter(Boolean);
   var has = {}; words.forEach(function(w){ has[w]=1; });
-  var priority = ["prematurity","retinopathy","hypoglycemia","pneumothorax","cancellation","elective","leprosy","denials","insurers","atrial","fibrillation","voice","lumbar","hodgkin","neonatal","sepsis","fraud","billing","no-show","chatbot","prenatal","transcription","electrocardiogram","pulmonary","nodules","skin","cancer","smartphone","burnout","staffing","falls","outbreak","climate","uric","acid","retinopathy","melanoma","lymphoma","tumor","burden","pet","diabetes","hypertension","dementia","pneumonia","tuberculosis","depression","anxiety","fracture","wound","polyp","colonoscopy","mammography","ultrasound","tomography","resonance","wearable","waiting","beds","occupancy","readmission","scheduling","appointments","consultation","nurse","gout","stroke","asthma","epilepsy","obesity","smoking","suicide","violence","anemia","delirium"];
+  var priority = ["intracranial","hemorrhage","acute","kidney","injury","domestic","violence","extraction","notes","demand","crowding","emergency","prematurity","retinopathy","hypoglycemia","pneumothorax","cancellation","elective","leprosy","denials","insurers","atrial","fibrillation","voice","lumbar","hodgkin","neonatal","sepsis","fraud","billing","no-show","chatbot","prenatal","transcription","electrocardiogram","pulmonary","nodules","skin","cancer","smartphone","burnout","staffing","falls","outbreak","climate","uric","acid","retinopathy","melanoma","lymphoma","tumor","burden","pet","diabetes","hypertension","dementia","pneumonia","tuberculosis","depression","anxiety","fracture","wound","polyp","colonoscopy","mammography","ultrasound","tomography","resonance","wearable","waiting","beds","occupancy","readmission","scheduling","appointments","consultation","nurse","gout","stroke","asthma","epilepsy","obesity","smoking","suicide","violence","anemia","delirium"];
   var out = [];
   priority.forEach(function(w){ if(has[w] && out.length<4 && out.indexOf(w)===-1) out.push(w); });
   var core = coreTerms(query);
-  core.strong.forEach(function(w){ if(out.length<4 && out.indexOf(w)===-1) out.push(w); });
-  words.forEach(function(w){ if(out.length<4 && out.indexOf(w)===-1 && !GENERIC_EN[w] && !SETTING_EN[w]) out.push(w); });
+  /* Qualificador secundário não ocupa lugar na consulta curta de
+     ensaios nem derruba a busca de ensaios. */
+  core.strong.forEach(function(w){ if(out.length<4 && out.indexOf(w)===-1 && !QUALIFIER_EN[w]) out.push(w); });
+  words.forEach(function(w){ if(out.length<4 && out.indexOf(w)===-1 && !GENERIC_EN[w] && !SETTING_EN[w] && !QUALIFIER_EN[w]) out.push(w); });
   return out.join(" ") + " artificial intelligence";
 }
 function searchTrials(query){
@@ -1813,7 +2242,8 @@ function renderRefs(container, papers, trials){
     var titulo = esc(cleanMarkup(p.title||"") || "Sem título");
     var link = safeHttpsUrl(p.link || "");
     var tituloHtml = link ? '<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+titulo+'</a>' : '<strong>'+titulo+'</strong>';
-    html += '<div class="ref"><span class="tag">'+esc(cleanMarkup(p.type||"Artigo"))+'</span><span class="tag">'+esc(cleanMarkup(p.source||"Europe PMC"))+'</span>'+tituloHtml+'<div class="meta">'+esc(cleanMarkup(p.authors||""))+(p.year?' · '+esc(cleanMarkup(p.year)):"")+(p.journal?' · '+esc(cleanMarkup(p.journal)):"")+esc(extra)+'</div></div>';
+    var nivelRef = paperLevel(p);
+    html += '<div class="ref"><span class="tag">'+esc(cleanMarkup(p.type||"Artigo"))+'</span><span class="tag">'+esc(cleanMarkup(p.source||"Europe PMC"))+'</span><span class="tag level-tag" title="Estimativa por título/resumo (Fryback &amp; Thornbury + nível 7 local RADAR); não muda a nota">Nível estimado '+nivelRef+' · '+esc(LEVEL_LABELS[nivelRef])+'</span>'+tituloHtml+'<div class="meta">'+esc(cleanMarkup(p.authors||""))+(p.year?' · '+esc(cleanMarkup(p.year)):"")+(p.journal?' · '+esc(cleanMarkup(p.journal)):"")+esc(extra)+'</div></div>';
   });
   (trials||[]).slice(0,4).forEach(function(s){
     var pr = s.protocolSection||{}; var idm = pr.identificationModule||{}; var stm = pr.statusModule||{};
@@ -1934,11 +2364,15 @@ function applySort(state, container, mode, noteEl){
   if(noteEl) noteEl.textContent = SORT_NOTES[mode] || "";
   renderRefs(container, sortPapers(state.papers, mode), state.trials);
 }
-var analiseState = {papers:[], trials:[]};
-var buscaState = {papers:[], trials:[]};
+var analiseState = {papers:[], trials:[], neighborPapers:[], neighborTrials:[], neighborOpen:false};
+var buscaState = {papers:[], trials:[], neighborPapers:[], neighborTrials:[], neighborOpen:false};
+var semNotaState = {papers:[], trials:[], open:false};
 $("sort-analise").addEventListener("change", function(){
   var sf = $("sort-form"); if(sf) sf.value = $("sort-analise").value;
   applySort(analiseState, $("r-refs"), $("sort-analise").value, $("sort-note-analise"));
+  if(analiseState.neighborOpen){
+    applySort({papers:analiseState.neighborPapers, trials:analiseState.neighborTrials}, $("r-vizinhos-refs"), $("sort-analise").value, null);
+  }
 });
 /* O seletor do formulário fica visível antes da análise: é a escolha do
    pesquisador para esta pesquisa. Se a ficha já estiver aberta, trocar
@@ -1947,11 +2381,50 @@ $("sort-form").addEventListener("change", function(){
   $("sort-analise").value = $("sort-form").value;
   if(analiseState.papers.length){
     applySort(analiseState, $("r-refs"), $("sort-form").value, $("sort-note-analise"));
+    if(analiseState.neighborOpen){
+      applySort({papers:analiseState.neighborPapers, trials:analiseState.neighborTrials}, $("r-vizinhos-refs"), $("sort-form").value, null);
+    }
   }
 });
 $("sort-busca").addEventListener("change", function(){
   var c = $("busca-refs-list"); if(!c) return;
   applySort(buscaState, c, $("sort-busca").value, $("sort-note-busca"));
+  var vc = $("busca-vizinhos-refs");
+  if(vc && buscaState.neighborOpen){
+    applySort({papers:buscaState.neighborPapers, trials:buscaState.neighborTrials}, vc, $("sort-busca").value, null);
+  }
+});
+/* Campo vizinho da ficha: abrir/fechar não altera nota/faixa/selo/
+   níveis; a abertura fica registrada no registro da ficha. */
+$("btn-vizinhos").addEventListener("click", function(){
+  var totalViz = analiseState.neighborPapers.length + analiseState.neighborTrials.length;
+  if(!totalViz) return;
+  analiseState.neighborOpen = !analiseState.neighborOpen;
+  $("r-vizinhos").hidden = !analiseState.neighborOpen;
+  $("btn-vizinhos").textContent = analiseState.neighborOpen
+    ? "Ocultar artigos do campo vizinho"
+    : "Mostrar também artigos do campo vizinho ("+analiseState.neighborPapers.length+" artigo(s) e "+analiseState.neighborTrials.length+" ensaio(s) fora da nota)";
+  if(analiseState.neighborOpen){
+    applySort({papers:analiseState.neighborPapers, trials:analiseState.neighborTrials}, $("r-vizinhos-refs"), $("sort-analise").value, null);
+  }
+  var regViz = $("reg-vizinhos");
+  if(regViz){
+    regViz.textContent = analiseState.neighborPapers.length+" artigo(s) e "+analiseState.neighborTrials.length+
+      " ensaio(s) mantido(s) citam o tema só no resumo, fora da nota/faixa/selo/níveis; lista do campo vizinho aberta nesta ficha: "+
+      (analiseState.neighborOpen ? "sim" : "não (foi aberta e fechada, ou ainda não foi aberta)")+".";
+  }
+});
+$("btn-vizinhos-sem-nota").addEventListener("click", function(){
+  semNotaState.open = !semNotaState.open;
+  $("sem-nota-vizinhos").hidden = !semNotaState.open;
+  $("btn-vizinhos-sem-nota").textContent = semNotaState.open
+    ? "Ocultar artigos do campo vizinho"
+    : "Mostrar também artigos do campo vizinho ("+semNotaState.papers.length+" artigo(s) e "+semNotaState.trials.length+" ensaio(s), sem nota)";
+  if(semNotaState.open){
+    renderRefs($("sem-nota-refs"), sortPapers(semNotaState.papers, "relevancia"), semNotaState.trials);
+  }
+  $("sem-nota-registro").textContent = "Registro: lista do campo vizinho aberta: "+(semNotaState.open ? "sim" : "não (foi aberta e fechada, ou ainda não foi aberta)")+
+    ". Abrir a lista não gera nota, faixa, selo nem distribuição de níveis.";
 });
 
 /* ---------- Evidências capturadas (snapshot) ----------
@@ -2007,47 +2480,79 @@ $("form-analise").addEventListener("submit", function(ev){
   var st = $("status-analise");
   hideConfirm($("confirm-analise"));
   $("resultado").style.display = "none";
+  $("sem-nota").style.display = "none";
 
   function buscar(q){
     return Promise.all([searchAllPapers(q, 25), searchTrialsRetry(q)]);
   }
   /* Primeiro a tradução (100% local, pelo glossário embutido — ver
-     resolveQuery). Sem conceito central em inglês, nenhuma busca é
-     feita. Perda central gera aviso e confirmação antes de buscar.
-     Depois, busca única e específica: zero evidência pertinente não
-     gera ficha a partir de literatura genérica — o resultado honesto
-     é “Não foi encontrada evidência específica para este tema”. */
+     resolveQuery). Termo central perdido (rodada 4): NÃO busca com
+     consulta incompleta nem gera ficha; mostra os termos perdidos e
+     campo para reescrever o problema em inglês, pré-preenchido com a
+     consulta parcial. Ao reenviar em inglês, busca normalmente
+     (qualificadores opcionais valem também em EN) e o episódio fica
+     registrado na ficha resultante. Depois, busca única e
+     específica: zero evidência pertinente não gera ficha a partir de
+     literatura genérica. */
   st.className = "status";
   st.innerHTML = '<span class="spinner"></span>Traduzindo os termos do problema…';
-  resolveQuery(problema)
-  .then(function(rq){
-    if(rq.mode === "failed"){
-      btn.disabled = false;
-      st.className = "status err";
-      st.textContent = "Não foi encontrada evidência específica para este tema: não foi possível traduzir os termos centrais deste problema para o inglês técnico" +
-        (rq.lostCentral && rq.lostCentral.length ? " (sem tradução no glossário: " + rq.lostCentral.join(", ") + ")" : "") +
-        ", por isso nenhuma busca foi feita e nenhuma ficha foi gerada — buscar com palavras em português devolveria literatura de outros assuntos. Descreva o problema com outros termos médicos ou escreva os termos principais em inglês.";
-      return null;
-    }
-    function executar(){
-      btn.disabled = true;
-      st.className = "status";
-      st.innerHTML = '<span class="spinner"></span>Buscando evidências atuais nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas) com a consulta em inglês “'+esc(rq.query)+'”…';
-      return buscar(rq.query).then(function(res){ return { pr: res[0], tr: res[1], termos: rq.query, rq: rq }; });
-    }
-    if(rq.needsConfirm){
-      btn.disabled = false;
-      st.className = "status warn";
-      st.textContent = "A busca ainda não foi feita: confirme abaixo ou reformule o problema.";
-      return new Promise(function(resolve){
-        showLostTermConfirm($("confirm-analise"), rq, function(){ resolve(executar()); });
-      });
-    }
-    return executar();
-  })
+  function executarCom(rq, episodio){
+    btn.disabled = true;
+    st.className = "status";
+    st.innerHTML = '<span class="spinner"></span>Buscando evidências atuais nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas) com a consulta em inglês “'+esc(rq.query)+'”…';
+    return buscar(rq.query).then(function(res){ return { pr: res[0], tr: res[1], termos: rq.query, rq: rq, episodio: episodio || null }; });
+  }
+  function tentar(texto, episodio){
+    return resolveQuery(texto).then(function(rq){
+      if(rq.lostCentral && rq.lostCentral.length){
+        btn.disabled = false;
+        st.className = "status warn";
+        st.textContent = "A busca ainda não foi feita e nenhuma ficha foi gerada: reescreva o problema em inglês abaixo, completando a consulta parcial.";
+        return new Promise(function(resolve){
+          showLostTermRewrite($("confirm-analise"), rq,
+            { buttonLabel:"Buscar com o problema reescrito em inglês" },
+            function(rewritten){
+              var ep = episodio || { lostCentral:[], original:problema, partialQuery:(rq.query || rq.attemptedQuery || ""), attempts:0, rewritten:"" };
+              rq.lostCentral.forEach(function(w){ if(ep.lostCentral.indexOf(w)===-1) ep.lostCentral.push(w); });
+              ep.attempts++;
+              ep.rewritten = rewritten;
+              st.className = "status";
+              st.innerHTML = '<span class="spinner"></span>Verificando o problema reescrito em inglês…';
+              resolve(tentar(rewritten, ep));
+            });
+        });
+      }
+      if(rq.mode === "failed"){
+        if(episodio){
+          btn.disabled = false;
+          st.className = "status warn";
+          st.textContent = "A busca ainda não foi feita: complete o problema em inglês abaixo.";
+          return new Promise(function(resolve){
+            showLostTermRewrite($("confirm-analise"), rq,
+              { buttonLabel:"Buscar com o problema reescrito em inglês",
+                prefill:texto,
+                intro:"<strong>A consulta reescrita ainda não tem termos centrais suficientes para buscar.</strong> Complete o problema em inglês técnico — população, doença/problema, exame ou desfecho — sem isso, nenhuma busca é feita e nenhuma ficha é gerada." },
+              function(rewritten){
+                episodio.attempts++;
+                episodio.rewritten = rewritten;
+                resolve(tentar(rewritten, episodio));
+              });
+          });
+        }
+        btn.disabled = false;
+        st.className = "status err";
+        st.textContent = "Não foi encontrada evidência específica para este tema: não foi possível traduzir os termos centrais deste problema para o inglês técnico" +
+          (rq.lostCentral && rq.lostCentral.length ? " (sem tradução no glossário: " + rq.lostCentral.join(", ") + ")" : "") +
+          ", por isso nenhuma busca foi feita e nenhuma ficha foi gerada — buscar com palavras em português devolveria literatura de outros assuntos. Descreva o problema com outros termos médicos ou escreva os termos principais em inglês.";
+        return null;
+      }
+      return executarCom(rq, episodio);
+    });
+  }
+  tentar(problema, null)
   .then(function(out){
     if(!out) return;
-    var termos = out.termos, rq = out.rq;
+    var termos = out.termos, rq = out.rq, episodio = out.episodio || null;
     var papers = out.pr.papers, trials = out.tr;
     btn.disabled = false;
     var fontesFalhaRegistro = (out.pr.failedSources || []).slice();
@@ -2071,26 +2576,74 @@ $("form-analise").addEventListener("submit", function(ev){
        literatura alheia e sai da ficha, mesmo que a base o retorne. */
     var core = coreTerms(termos);
     var rawPapers = papers.length, rawTrials = trials.studies ? trials.studies.length : 0;
-    papers = filterRelevant(papers, core);
-    var ensaiosFiltrados = filterRelevantTrials(trials.studies, core);
-    var descartadosArtigos = rawPapers - papers.length;
-    var descartadosEnsaios = rawTrials - ensaiosFiltrados.length;
+    var papersMantidos = filterRelevant(papers, core);
+    var ensaiosMantidos = filterRelevantTrials(trials.studies, core);
+    var descartadosArtigos = rawPapers - papersMantidos.length;
+    var descartadosEnsaios = rawTrials - ensaiosMantidos.length;
+    /* Nota só com título (rodada 4): daqui em diante, papers e
+       ensaiosFiltrados são os DA NOTA (definidor no título); os
+       mantidos que citam o tema só no resumo são o campo vizinho,
+       fora de evidência/maturidade/faixa/selo/níveis/selo clínico. */
+    var splitArtigos = splitPapersByTitle(papersMantidos, core);
+    var splitEnsaios = splitTrialsByTitle(ensaiosMantidos, core);
+    var papersVizinhos = splitArtigos.vizinhos;
+    var ensaiosVizinhos = splitEnsaios.vizinhos;
+    var ensaiosNota = splitEnsaios.nota;
+    papers = splitArtigos.nota;
+    var ensaiosFiltrados = ensaiosNota;
+    var statsTitulo = titleConceptStats(papersMantidos.map(function(pp){ return pp.title; }), core);
+    var statsTituloEnsaios = titleConceptStats(ensaiosMantidos.map(trialTitle), core);
+    var diluicao = dilutionInfo(statsTitulo, statsTituloEnsaios);
+    var niveisNota = levelDistribution(papers);
     trials = { failed:trials.failed, error:trials.error, studies:ensaiosFiltrados };
     if(!snapshotUsed && out.pr.allFailed && out.tr.failed){
       st.className="status err";
       st.textContent = "Não foi possível consultar nenhuma das bases agora. Detalhes — artigos: " + ((out.pr.failedSources || []).join("; ") || "sem resposta") + "; ensaios: ClinicalTrials.gov (" + (out.tr.error || "sem resposta") + "). Verifique a conexão e tente novamente. Temas frequentes funcionam mesmo assim, com evidências capturadas em " + SNAPSHOT_DATE + ".";
       return;
     }
-    if(!papers.length && !ensaiosFiltrados.length){
+    var episodioTxt = episodio
+      ? " Episódio registrado: termo(s) central(is) "+episodio.lostCentral.join(", ")+" se perdeu(ram) na primeira tentativa; nenhuma busca incompleta foi feita e a busca só ocorreu após a reescrita do problema em inglês."
+      : "";
+    var incompletaTxt = episodioTxt;
+    if(!papersMantidos.length && !ensaiosMantidos.length){
       st.className="status err";
       var conceitoTxt = core.concepts.length ? core.concepts.join(" + ") : (core.strong.join(", ") || termos);
       if(snapshotUsed){
-        st.textContent = "Não foi encontrada evidência específica para este tema: nenhuma base respondeu ao vivo neste navegador e, na captura de " + snapDateUsed + ", nenhum artigo ou ensaio satisfazia o conceito central do problema (" + conceitoTxt + ") — " + descartadosArtigos + " artigo(s) e " + descartadosEnsaios + " ensaio(s) da captura foram descartados pelo filtro de pertinência/IA/ano, e nenhuma ficha foi gerada a partir de literatura de outro tema. Consulta em inglês usada: “" + termos + "”.";
+        st.textContent = "Não foi encontrada evidência específica para este tema: nenhuma base respondeu ao vivo neste navegador e, na captura de " + snapDateUsed + ", nenhum artigo ou ensaio satisfazia o conceito central do problema (" + conceitoTxt + ") — " + descartadosArtigos + " artigo(s) e " + descartadosEnsaios + " ensaio(s) da captura foram descartados pelo filtro de pertinência/IA/ano, e nenhuma ficha foi gerada a partir de literatura de outro tema. Consulta em inglês usada: “" + termos + "”." + incompletaTxt;
       } else if(rawPapers || rawTrials){
-        st.textContent = "Não foi encontrada evidência específica para este tema: as bases retornaram " + rawPapers + " artigos e " + rawTrials + " ensaios para a consulta em inglês “" + termos + "”, mas nenhum título/resumo satisfazia o conceito central do problema (" + conceitoTxt + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência/IA/ano, e nenhuma ficha foi gerada a partir dela. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (fontesFalhaRegistro.length ? " Atenção: " + fontesFalhaRegistro.join("; ") + " não respondeu nesta tentativa." : "");
+        st.textContent = "Não foi encontrada evidência específica para este tema: as bases retornaram " + rawPapers + " artigos e " + rawTrials + " ensaios para a consulta em inglês “" + termos + "”, mas nenhum título/resumo satisfazia o conceito central do problema (" + conceitoTxt + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência/IA/ano, e nenhuma ficha foi gerada a partir dela. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (fontesFalhaRegistro.length ? " Atenção: " + fontesFalhaRegistro.join("; ") + " não respondeu nesta tentativa." : "") + incompletaTxt;
       } else {
-        st.textContent = "Não foi encontrada evidência específica para este tema: a busca ao vivo retornou 0 artigos e 0 ensaios clínicos para a consulta em inglês “" + termos + "”, por isso nenhuma ficha foi gerada — uma ficha montada a partir de literatura genérica seria enganosa. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (fontesFalhaRegistro.length ? " Atenção: " + fontesFalhaRegistro.join("; ") + " não respondeu nesta tentativa; as demais fontes responderam, mas sem resultados para este tema." : "");
+        st.textContent = "Não foi encontrada evidência específica para este tema: a busca ao vivo retornou 0 artigos e 0 ensaios clínicos para a consulta em inglês “" + termos + "”, por isso nenhuma ficha foi gerada — uma ficha montada a partir de literatura genérica seria enganosa. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (fontesFalhaRegistro.length ? " Atenção: " + fontesFalhaRegistro.join("; ") + " não respondeu nesta tentativa; as demais fontes responderam, mas sem resultados para este tema." : "") + incompletaTxt;
       }
+      return;
+    }
+    if(!papers.length){
+      /* 0 artigos da nota: sem ficha com faixa/média. Mensagem honesta
+         de evidência específica insuficiente no título, oferecendo a
+         lista vizinha sem nota (abertura registrada no painel). */
+      btn.disabled = false;
+      st.className = "status warn";
+      st.textContent = "Evidência específica insuficiente no título — nenhuma ficha com faixa foi gerada. Veja o painel abaixo, com a lista do campo vizinho sem nota.";
+      var conceitoSemNota = statsTitulo.defining && statsTitulo.defining.length ? statsTitulo.defining.join(" + ") : (core.concepts.join(" + ") || termos);
+      $("sem-nota-texto").textContent =
+        "Dos "+papersMantidos.length+" artigo(s) pertinente(s) mantido(s) pelo filtro ("+statsTitulo.x+" de "+statsTitulo.y+" com o conceito definidor no título), nenhum traz o termo definidor do problema ("+conceitoSemNota+") ou sinônimo dele no título — os mantidos citam o tema só no resumo. "+
+        "Por isso não há artigos da nota e nenhuma ficha com faixa/média, selo ou distribuição de níveis foi gerada: uma nota montada com literatura que só menciona o tema no resumo seria diluída. "+
+        "Ensaios: "+statsTituloEnsaios.x+" de "+statsTituloEnsaios.y+" ensaio(s) mantido(s) trazem o definidor no título; sem artigos da nota, ensaio nenhum gera selo clínico nem maturidade nesta leitura. "+
+        "Consulta em inglês usada: “"+termos+"”. Conceitos obrigatórios: "+(core.concepts.length ? core.concepts.join(" + ") : core.strong.join(", "))+
+        ((core.optionalQualifiers && core.optionalQualifiers.length) ? "; qualificadores opcionais: "+core.optionalQualifiers.join(", ") : "")+". "+
+        (snapshotUsed ? "Evidências da captura de "+snapDateUsed+", porque as bases não responderam ao vivo neste navegador. " : "")+
+        ((descartadosArtigos+descartadosEnsaios) ? descartadosArtigos+" artigo(s) e "+descartadosEnsaios+" ensaio(s) retornados foram descartados pelo filtro de pertinência/IA/ano. " : "")+
+        (fontesFalhaRegistro.length ? "Fontes que falharam: "+fontesFalhaRegistro.join("; ")+". " : "")+
+        episodioTxt+
+        " Reformule o problema com o termo definidor mais específico ou explore o campo vizinho abaixo, sem nota.";
+      semNotaState = { papers:papersVizinhos, trials:ensaiosNota.concat(ensaiosVizinhos), open:false };
+      $("sem-nota-vizinhos").hidden = true;
+      $("sem-nota-refs").innerHTML = "";
+      $("btn-vizinhos-sem-nota").textContent = "Mostrar também artigos do campo vizinho ("+papersVizinhos.length+" artigo(s) e "+semNotaState.trials.length+" ensaio(s), sem nota)";
+      $("sem-nota-registro").textContent = "Registro: lista do campo vizinho aberta: não. Abrir a lista não gera nota, faixa, selo nem distribuição de níveis.";
+      $("resultado").style.display = "none";
+      $("sem-nota").style.display = "block";
+      $("sem-nota").scrollIntoView({behavior:"smooth", block:"start"});
       return;
     }
     if(snapshotUsed){
@@ -2110,8 +2663,9 @@ $("form-analise").addEventListener("submit", function(ev){
     var total = papers.length;
 
     var evScore = Math.min(95, Math.round(18 + (total? (strong/total)*90 : 0) + Math.min(20, strong*4)));
-    /* Maturidade e selo clínico usam SÓ ensaios filtrados por
-       pertinência — nunca o total bruto do ClinicalTrials.gov. */
+    /* Maturidade e selo clínico usam SÓ ensaios da nota (definidor no
+       título) — nunca ensaios vizinhos nem o total bruto. A fórmula
+       dos escores não muda nesta rodada; muda a base (só nota). */
     var matScore = Math.min(95, Math.round(15 + Math.min(35,total) + Math.min(25, recent*1.2) + Math.min(20, ensaiosFiltrados.length*4)));
     /* Veredito = força da evidência + maturidade técnica. Impacto fixo
        por contexto e viabilidade-contagem-de-botões saíram da média:
@@ -2130,15 +2684,15 @@ $("form-analise").addEventListener("submit", function(ev){
     else { faixa="Incubação"; vcls="v-low"; }
     var escassa = total < SCARCE_THRESHOLD;
     var motivoFaixa =
-      "Faixa “"+faixa+"” porque esta busca encontrou "+total+" artigo(s) pertinente(s)"+
-      " ("+strong+" revisão(ões) sistemática(s)/meta-análise(s)/ensaio(s) randomizado(s), "+
-      recent+" dos últimos 3 anos) e "+ensaiosFiltrados.length+" ensaio(s) clínico(s) pertinente(s) após o filtro. "+
+      "Faixa “"+faixa+"” porque esta busca encontrou "+total+" artigo(s) da nota (definidor no título; "+statsTitulo.x+" de "+statsTitulo.y+" mantido(s), com "+papersVizinhos.length+" do campo vizinho fora da nota)"+
+      " ("+strong+" revisão(ões) sistemática(s)/meta-análise(s)/ensaio(s) randomizado(s) entre os da nota, "+
+      recent+" dos últimos 3 anos) e "+ensaiosFiltrados.length+" ensaio(s) da nota ("+statsTituloEnsaios.x+" de "+statsTituloEnsaios.y+" mantido(s); ensaios vizinhos fora da maturidade/selo clínico). "+
       (faixa==="Promissor"
-        ? "Há literatura pertinente suficiente para aprofundar com revisão humana e desenho de validação."
+        ? "Há literatura da nota suficiente para aprofundar com revisão humana e desenho de validação."
         : faixa==="Potencial moderado"
-          ? "Há sinal na literatura, mas as premissas (população, cenário, dados locais) ainda precisam ser validadas antes de investir."
-          : "A evidência pertinente ainda é inicial: o passo seguinte é revisão estruturada e estudo de viabilidade, não implantação.")+
-      (escassa ? " Como são menos de "+SCARCE_THRESHOLD+" artigos pertinentes, vale o selo de evidência escassa acima." : "");
+          ? "Há sinal na literatura da nota, mas as premissas (população, cenário, dados locais) ainda precisam ser validadas antes de investir."
+          : "A evidência da nota ainda é inicial: o passo seguinte é revisão estruturada e estudo de viabilidade, não implantação.")+
+      (escassa ? " Como são 1 ou 2 artigos da nota (limiar do selo: menos de "+SCARCE_THRESHOLD+"), vale o selo de evidência escassa acima." : "");
 
     $("r-titulo").textContent = "Ficha do projeto";
     $("r-resumo").textContent = problema;
@@ -2147,23 +2701,43 @@ $("form-analise").addEventListener("submit", function(ev){
     /* Selo de evidência escassa: visível, com motivo e limite explícito.
        Sem mínimo rígido: 1 ou 2 artigos geram ficha com selo; zero
        evidência específica continua sem ficha. */
+    /* Nota só com título: X de Y mantidos com definidor no título;
+       X é a base de evidência/maturidade/faixa/selo/níveis. */
     var seloEscassa = $("r-escassa");
     if(escassa){
       seloEscassa.hidden = false;
       seloEscassa.innerHTML = "<strong>Selo: evidência escassa</strong>"+
-        "Motivo: apenas "+total+" artigo(s) pertinente(s) nesta busca (limiar do selo: menos de "+SCARCE_THRESHOLD+" artigos pertinentes, registrado no registro da ficha). "+
-        "Limite: esta ficha é uma leitura inicial para priorizar revisão humana e busca complementar — não sustenta consenso da literatura, comparação com outros temas nem decisão clínica ou de investimento.";
+        "Motivo: apenas "+total+" artigo(s) da nota nesta busca (definidor no título; limiar do selo: 1 ou 2 artigos da nota, menos de "+SCARCE_THRESHOLD+", registrado no registro da ficha). "+
+        "Limite: esta ficha é uma leitura inicial para priorizar revisão humana e busca complementar — não sustenta consenso da literatura, comparação com outros temas nem decisão clínica ou de investimento. "+"Pertinência no título: "+statsTitulo.x+" de "+statsTitulo.y+" artigo(s) mantido(s) trazem o conceito definidor no título ("+papersVizinhos.length+" do campo vizinho fora da nota), para a base do selo ficar auditável.";
     } else {
       seloEscassa.hidden = true;
       seloEscassa.innerHTML = "";
     }
+    /* Episódio de termo central perdido registrado na ficha
+       resultante: a busca só foi feita após a reescrita em inglês,
+       sem consulta incompleta e sem faixa sobre base incompleta. */
+    var bannerIncompleta = $("r-incompleta");
+    if(episodio){
+      bannerIncompleta.hidden = false;
+      bannerIncompleta.innerHTML = "<strong>Termo central perdido na primeira tentativa: "+esc(episodio.lostCentral.join(", "))+"</strong>"+
+        "Esse(s) termo(s) não tem tradução no glossário. Nenhuma busca incompleta foi feita e nenhuma ficha foi gerada a partir da consulta parcial (“"+esc(episodio.partialQuery)+"”); "+
+        "a busca desta ficha só ocorreu após a reescrita do problema em inglês (“"+esc(episodio.rewritten)+"”), com a consulta final “"+esc(termos)+"”. Este episódio fica registrado aqui e no registro da ficha.";
+    } else {
+      bannerIncompleta.hidden = true;
+      bannerIncompleta.innerHTML = "";
+    }
+    var linhaDiluicao = $("r-diluicao");
+    linhaDiluicao.hidden = false;
+    linhaDiluicao.className = diluicao.warn ? "scarce-banner" : "hint";
+    linhaDiluicao.textContent = diluicao.text;
     var bySourceFiltrado = {};
     papers.forEach(function(p){
       var fonte = snapshotUsed ? "Europe PMC (captura)" : (p.source || "Europe PMC");
       bySourceFiltrado[fonte] = (bySourceFiltrado[fonte]||0)+1;
     });
     var fontesArtigos = Object.keys(bySourceFiltrado).map(function(k){ return k+" ("+bySourceFiltrado[k]+")"; }).join(", ") || "nenhuma fonte de artigos";
-    $("r-base").textContent = "Contexto pretendido: "+CONTEXTO_LABEL[contexto]+" — a leitura de prontidão, os riscos regulatórios e os próximos passos abaixo foram escritos para esse contexto. Base da análise: "+total+" artigo(s) pertinente(s) ("+recent+" nos últimos 3 anos, "+strong+" revisões sistemáticas/meta-análises/ensaios randomizados) e "+ensaiosFiltrados.length+" ensaio(s) clínico(s) pertinente(s) após o filtro de pertinência — o total bruto retornado pelas bases não é usado no selo clínico nem na maturidade. Artigos via: "+fontesArtigos+"; ensaios via ClinicalTrials.gov"+(out.pr.usedFallback && !snapshotUsed ? ". O Europe PMC não retornou artigos nesta consulta, então as fontes alternativas (OpenAlex, Semantic Scholar, PubMed e Crossref) foram usadas" : "")+". Busca feita em inglês técnico a partir do seu texto (“"+termos+"”); conceito central exigido pelo filtro: "+(core.concepts.length ? core.concepts.join(" + ") : core.strong.join(", "))+"."+(snapshotUsed ? " Evidências da captura de "+snapDateUsed+", porque as bases não responderam ao vivo neste navegador." : " Consulta feita ao abrir esta análise.")+((descartadosArtigos+descartadosEnsaios) ? " "+descartadosArtigos+" artigo(s) e "+descartadosEnsaios+" ensaio(s) retornados foram descartados pelo filtro de pertinência/IA/ano (título/resumo sem toda palavra de conteúdo do problema, sem relação com IA ou anterior a "+MIN_YEAR+")." : "")+".";
+    $("r-base").textContent = "Contexto pretendido: "+CONTEXTO_LABEL[contexto]+" — a leitura de prontidão, os riscos regulatórios e os próximos passos abaixo foram escritos para esse contexto. Base da análise (nota só com título): "+total+" artigo(s) da nota de "+papersMantidos.length+" mantido(s) ("+statsTitulo.x+" de "+statsTitulo.y+" com definidor no título; "+papersVizinhos.length+" do campo vizinho fora da nota), "+recent+" nos últimos 3 anos e "+strong+" revisões sistemáticas/meta-análises/ensaios randomizados entre os da nota; "+ensaiosFiltrados.length+" ensaio(s) da nota de "+ensaiosMantidos.length+" mantido(s) ("+statsTituloEnsaios.x+" de "+statsTituloEnsaios.y+" com definidor no título; ensaios vizinhos fora da maturidade/selo clínico) — o total bruto retornado pelas bases não é usado. Artigos da nota via: "+fontesArtigos+"; ensaios via ClinicalTrials.gov"+(out.pr.usedFallback && !snapshotUsed ? ". As fontes alternativas (OpenAlex, Semantic Scholar, PubMed e Crossref) foram usadas porque o Europe PMC falhou, veio vazio ou trouxe menos de "+SCARCE_THRESHOLD+" artigos da nota" : "")+". Busca feita em inglês técnico a partir do seu texto (“"+termos+"”); conceito central exigido pelo filtro: "+(core.concepts.length ? core.concepts.join(" + ") : core.strong.join(", "))+"."+(snapshotUsed ? " Evidências da captura de "+snapDateUsed+", porque as bases não responderam ao vivo neste navegador." : " Consulta feita ao abrir esta análise.")+((descartadosArtigos+descartadosEnsaios) ? " "+descartadosArtigos+" artigo(s) e "+descartadosEnsaios+" ensaio(s) retornados foram descartados pelo filtro de pertinência/IA/ano (título/resumo sem toda palavra de conteúdo do problema, sem relação com IA ou anterior a "+MIN_YEAR+")." : "")+" "+diluicao.text;
+    $("r-niveis").textContent = niveisNota.text;
     $("r-scores").innerHTML = bar("Força da evidência", evScore)+bar("Maturidade técnica", matScore);
     $("r-score-media").textContent = "Média auditável (força da evidência + maturidade técnica) / 2 = "+media+"/100, que posiciona a ficha na faixa “"+faixa+"”. Impacto e viabilidade de dados não entram nesta média (ver premissas abaixo) e a nota não compara temas diferentes entre si.";
     $("r-premissa-impacto").textContent = contexto === "apoio"
@@ -2177,20 +2751,29 @@ $("form-analise").addEventListener("submit", function(ev){
     var regItens = [
       ["Data da ficha", new Date().toLocaleString("pt-BR")],
       ["Versão", APP_VERSION],
-      ["Núcleo compartilhado", CORE_VERSION+" (paridade pública/completa: tradução, pertinência, IA/ano, evidência escassa, faixas, governança, links/títulos)"],
+      ["Núcleo compartilhado", CORE_VERSION+" (paridade pública/completa: tradução, pertinência com qualificadores opcionais, compostos, IA/ano, nota só com título e campo vizinho, termo perdido com reescrita em inglês, 7 níveis estimados, evidência escassa da nota, faixas, governança, links/títulos)"],
       ["Consulta em inglês", termos],
-      ["Conceito central", core.concepts.length ? core.concepts.join(" + ") : (core.strong.join(", ") || "—")],
+      ["Conceitos obrigatórios", core.concepts.length ? core.concepts.join(" + ") : (core.strong.join(", ") || "—")],
+      ["Qualificadores opcionais", (core.optionalQualifiers && core.optionalQualifiers.length) ? core.optionalQualifiers.join(", ")+" (podem entrar na consulta, mas não são exigidos pelo filtro quando já há conceito definidor)" : "nenhum"],
+      ["Termos mantidos por já serem inglês", (rq.keptEnglish && rq.keptEnglish.length) ? rq.keptEnglish.join(", ") : "nenhum"],
+      ["Termos compostos aplicados", (rq.compounds && rq.compounds.length) ? rq.compounds.join("; ") : "nenhum"],
+      ["Conceito definidor no título", statsTitulo.x+" de "+statsTitulo.y+" artigo(s) mantido(s) trazem o conceito definidor no título ("+(statsTitulo.defining.join(" + ") || "—")+"); esses são os artigos da nota"+(statsTituloEnsaios.y ? "; "+statsTituloEnsaios.x+" de "+statsTituloEnsaios.y+" ensaio(s) mantido(s) trazem o conceito definidor no título (só esses contam para maturidade/selo clínico)" : "; nenhum ensaio mantido")+(diluicao.warn ? " — aviso de diluição (menos da metade dos mantidos no título); nota/faixa/selo/níveis usam só os da nota" : "")],
+      ["Artigos da nota e campo vizinho", total+" artigo(s) da nota; "+papersVizinhos.length+" artigo(s) do campo vizinho fora da nota; "+ensaiosFiltrados.length+" ensaio(s) da nota; "+ensaiosVizinhos.length+" ensaio(s) vizinho(s) fora da maturidade/selo clínico"],
+      ["Níveis de eficácia estimados", niveisNota.text],
+      ["Lista do campo vizinho aberta", papersVizinhos.length+" artigo(s) e "+ensaiosVizinhos.length+" ensaio(s) mantido(s) citam o tema só no resumo, fora da nota/faixa/selo/níveis; lista do campo vizinho aberta nesta ficha: não.", "reg-vizinhos"],
       ["Contexto", CONTEXTO_LABEL[contexto]],
       ["Fontes que falharam", fontesFalhaRegistro.length ? fontesFalhaRegistro.join("; ") : "nenhuma"],
       ["Faixa do veredito", faixa+" (média auditável "+media+"/100; a nota não compara temas diferentes entre si)"],
-      ["Evidência escassa", escassa ? "sim — "+total+" artigo(s) pertinente(s); limiar do selo: menos de "+SCARCE_THRESHOLD+" artigos pertinentes" : "não — "+total+" artigo(s) pertinente(s); limiar do selo: menos de "+SCARCE_THRESHOLD+" artigos pertinentes"],
+      ["Evidência escassa", (escassa ? "sim — "+total+" artigo(s) da nota; limiar do selo: 1 ou 2 artigos da nota (menos de "+SCARCE_THRESHOLD+")" : "não — "+total+" artigo(s) da nota; limiar do selo: 1 ou 2 artigos da nota (menos de "+SCARCE_THRESHOLD+")")+"; conceito definidor no título: "+statsTitulo.x+" de "+statsTitulo.y+" artigo(s) mantido(s)"],
       ["Filtro de IA/ano", "artigo sem relação com IA no título/resumo ou anterior a "+MIN_YEAR+" não entra (fontes alternativas e primária; captura datada isenta e registrada)"],
       ["Descartados pelo filtro", descartadosArtigos+" artigo(s) e "+descartadosEnsaios+" ensaio(s) retornados (pertinência/IA/ano)"],
-      ["Termos não traduzidos", (rq.lost && rq.lost.length) ? rq.lost.join(", ")+(rq.lostCentral && rq.lostCentral.length ? " (central(is), confirmado(s) por você: "+rq.lostCentral.join(", ")+")" : "") : "nenhum"],
+      ["Termos não traduzidos", episodio ? episodio.lostCentral.join(", ")+" (central(is) na primeira tentativa; resolvido(s) pela reescrita do problema em inglês, sem busca incompleta)" : ((rq.lost && rq.lost.length) ? rq.lost.join(", ") : "nenhum")],
+      ["Termo central perdido (episódio)", episodio ? "sim — termo(s) "+episodio.lostCentral.join(", ")+" perdido(s) na primeira tentativa; consulta parcial não buscada: “"+episodio.partialQuery+"”; problema reescrito em inglês: “"+episodio.rewritten+"”; consulta final: “"+termos+"”" : "não"],
+      ["Busca incompleta", "não — termo central perdido não gera busca nem ficha; a busca só ocorre após reescrita em inglês"],
       ["Origem das evidências", snapshotUsed ? "captura de "+snapDateUsed+" (bases sem resposta ao vivo neste navegador)" : "busca ao vivo nesta análise"]
     ];
     $("r-registry").innerHTML = regItens.map(function(item){
-      return '<div class="reg-item"><dt>'+esc(item[0])+'</dt><dd>'+esc(item[1])+'</dd></div>';
+      return '<div class="reg-item"><dt>'+esc(item[0])+'</dt><dd'+(item[2] ? ' id="'+esc(item[2])+'"' : '')+'>'+esc(item[1])+'</dd></div>';
     }).join("");
 
     var pesqOk = matScore>=40;
@@ -2206,8 +2789,8 @@ $("form-analise").addEventListener("submit", function(ev){
       apoio: "É neste contexto que a exigência é maior: apoiar decisão clínica em paciente real exige validação prospectiva local e, configurando apoio diagnóstico, regularização como SaMD na ANVISA antes de qualquer uso assistencial."
     };
     $("r-clinico").textContent = (clinOk
-      ? "Existem "+ensaiosFiltrados.length+" ensaios pertinentes após o filtro de pertinência e evidência mais forte sobre o tema (o total bruto de ensaios retornado pela base não entra neste selo). "
-      : "Sem evidência prospectiva suficiente para uso em pacientes: "+ensaiosFiltrados.length+" ensaio(s) pertinente(s) após o filtro de pertinência (o total bruto retornado pela base não entra neste selo). ") + clinPorContexto[contexto];
+      ? "Existem "+ensaiosFiltrados.length+" ensaios da nota (definidor no título; "+statsTituloEnsaios.x+" de "+statsTituloEnsaios.y+" mantido(s)) e evidência mais forte sobre o tema (ensaios vizinhos e o total bruto retornado pela base não entram neste selo). "
+      : "Sem evidência prospectiva suficiente para uso em pacientes: "+ensaiosFiltrados.length+" ensaio(s) da nota (definidor no título; "+statsTituloEnsaios.x+" de "+statsTituloEnsaios.y+" mantido(s); ensaios vizinhos e o total bruto retornado pela base não entram neste selo). ") + clinPorContexto[contexto];
 
     var dadosBase = ["Conjunto retrospectivo representativo do seu serviço, com critérios de inclusão/exclusão documentados","Rótulos de referência (ground truth) definidos por especialistas, com medida de concordância entre observadores","Conjunto de teste separado — idealmente de outro período ou serviço — para validação externa","Registro de variáveis de contexto (equipamento, protocolo, população) para análise de viés e generalização"];
     var faltam = dadosBase.slice();
@@ -2243,10 +2826,21 @@ $("form-analise").addEventListener("submit", function(ev){
       apoio: "Regulatório (Brasil) para apoio à decisão: além de CEP/CONEP na fase de estudo e da LGPD, o uso clínico como apoio diagnóstico pode configurar Software como Dispositivo Médico (SaMD), sujeito a regularização na ANVISA conforme a classe de risco — planeje essa trilha desde o desenho do estudo."
     };
     $("r-reg").textContent = regPorContexto[contexto];
-    analiseState = {papers:papers, trials:trials.studies};
+    analiseState = {papers:papers, trials:trials.studies, neighborPapers:papersVizinhos, neighborTrials:ensaiosVizinhos, neighborOpen:false};
     var modoForm = $("sort-form") ? $("sort-form").value : "relevancia";
     $("sort-analise").value = modoForm;
     applySort(analiseState, $("r-refs"), modoForm, $("sort-note-analise"));
+    var btnViz = $("btn-vizinhos");
+    if(papersVizinhos.length + ensaiosVizinhos.length > 0){
+      btnViz.hidden = false;
+      btnViz.textContent = "Mostrar também artigos do campo vizinho ("+papersVizinhos.length+" artigo(s) e "+ensaiosVizinhos.length+" ensaio(s) fora da nota)";
+    } else {
+      btnViz.hidden = true;
+      btnViz.textContent = "";
+    }
+    $("r-vizinhos").hidden = true;
+    $("r-vizinhos-refs").innerHTML = "";
+    $("sem-nota").style.display = "none";
     $("resultado").style.display = "block";
     $("resultado").scrollIntoView({behavior:"smooth", block:"start"});
   })
@@ -2289,34 +2883,61 @@ $("form-busca").addEventListener("submit", function(ev){
   $("sort-note-busca").textContent = "";
   st.className = "status";
   st.innerHTML = '<span class="spinner"></span>Traduzindo os termos…';
-  resolveQuery(q).then(function(rq){
-    if(rq.mode === "failed"){
-      btn.disabled = false; st.className = "status err";
-      st.textContent = "Não foi encontrada evidência específica para esta busca: não foi possível traduzir os termos centrais para o inglês técnico" +
-        (rq.lostCentral && rq.lostCentral.length ? " (sem tradução no glossário: " + rq.lostCentral.join(", ") + ")" : "") +
-        ", por isso nenhuma busca foi feita — buscar em português devolveria literatura de outros temas. Use outros termos médicos ou escreva os termos principais em inglês.";
-      return null;
-    }
-    function executar(){
-      btn.disabled = true;
-      st.className = "status";
-      st.innerHTML = '<span class="spinner"></span>Buscando nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas) com a consulta em inglês “'+esc(rq.query)+'”…';
-      return Promise.all([searchAllPapers(rq.query, 20), searchTrialsRetry(rq.query)]).then(function(res){
-        return { res: res, query: rq.query, mode: rq.mode, rq: rq };
-      });
-    }
-    if(rq.needsConfirm){
-      btn.disabled = false;
-      st.className = "status warn";
-      st.textContent = "A busca ainda não foi feita: confirme abaixo ou reformule a busca.";
-      return new Promise(function(resolve){
-        showLostTermConfirm($("confirm-busca"), rq, function(){ resolve(executar()); });
-      });
-    }
-    return executar();
-  }).then(function(wrapped){
+  function executarBusca(rq, episodio){
+    btn.disabled = true;
+    st.className = "status";
+    st.innerHTML = '<span class="spinner"></span>Buscando nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas) com a consulta em inglês “'+esc(rq.query)+'”…';
+    return Promise.all([searchAllPapers(rq.query, 20), searchTrialsRetry(rq.query)]).then(function(res){
+      return { res: res, query: rq.query, mode: rq.mode, rq: rq, episodio: episodio || null };
+    });
+  }
+  function tentarBusca(texto, episodio){
+    return resolveQuery(texto).then(function(rq){
+      if(rq.lostCentral && rq.lostCentral.length){
+        btn.disabled = false;
+        st.className = "status warn";
+        st.textContent = "A busca ainda não foi feita: reescreva o tema em inglês abaixo, completando a consulta parcial.";
+        return new Promise(function(resolve){
+          showLostTermRewrite($("confirm-busca"), rq,
+            { buttonLabel:"Buscar com o tema reescrito em inglês" },
+            function(rewritten){
+              var ep = episodio || { lostCentral:[], original:q, partialQuery:(rq.query || rq.attemptedQuery || ""), attempts:0, rewritten:"" };
+              rq.lostCentral.forEach(function(w){ if(ep.lostCentral.indexOf(w)===-1) ep.lostCentral.push(w); });
+              ep.attempts++;
+              ep.rewritten = rewritten;
+              resolve(tentarBusca(rewritten, ep));
+            });
+        });
+      }
+      if(rq.mode === "failed"){
+        if(episodio){
+          btn.disabled = false;
+          st.className = "status warn";
+          st.textContent = "A busca ainda não foi feita: complete o tema em inglês abaixo.";
+          return new Promise(function(resolve){
+            showLostTermRewrite($("confirm-busca"), rq,
+              { buttonLabel:"Buscar com o tema reescrito em inglês",
+                prefill:texto,
+                intro:"<strong>A consulta reescrita ainda não tem termos centrais suficientes para buscar.</strong> Complete o tema em inglês técnico — sem isso, nenhuma busca é feita." },
+              function(rewritten){
+                episodio.attempts++;
+                episodio.rewritten = rewritten;
+                resolve(tentarBusca(rewritten, episodio));
+              });
+          });
+        }
+        btn.disabled = false; st.className = "status err";
+        st.textContent = "Não foi encontrada evidência específica para esta busca: não foi possível traduzir os termos centrais para o inglês técnico" +
+          (rq.lostCentral && rq.lostCentral.length ? " (sem tradução no glossário: " + rq.lostCentral.join(", ") + ")" : "") +
+          ", por isso nenhuma busca foi feita — buscar em português devolveria literatura de outros temas. Use outros termos médicos ou escreva os termos principais em inglês.";
+        return null;
+      }
+      return executarBusca(rq, episodio);
+    });
+  }
+  tentarBusca(q, null).then(function(wrapped){
     if(!wrapped) return;
-    var res = wrapped.res, query = wrapped.query, buscaMode = wrapped.mode, rq = wrapped.rq;
+    var res = wrapped.res, query = wrapped.query, buscaMode = wrapped.mode, rq = wrapped.rq, episodioB = wrapped.episodio || null;
     btn.disabled = false; st.textContent = "";
     var papers = res[0].papers, trials = res[1];
     var falhasBusca = (res[0].failedSources || []).slice();
@@ -2332,40 +2953,72 @@ $("form-busca").addEventListener("submit", function(ev){
     if(!snapUsedBusca && res[0].allFailed && res[1].failed){ st.className="status err"; st.textContent="Todas as fontes falharam nesta tentativa. Detalhes — artigos: " + ((res[0].failedSources || []).join("; ") || "sem resposta") + "; ensaios: ClinicalTrials.gov (" + (res[1].error || "sem resposta") + "). Verifique a conexão e tente novamente."; return; }
     var coreB = coreTerms(query);
     var rawBp = papers.length, rawBt = trials.studies ? trials.studies.length : 0;
-    papers = filterRelevant(papers, coreB);
-    var ensaiosFiltradosB = filterRelevantTrials(trials.studies, coreB);
-    var descartadosArtigosB = rawBp - papers.length;
-    var descartadosEnsaiosB = rawBt - ensaiosFiltradosB.length;
+    var papersMantidosB = filterRelevant(papers, coreB);
+    var ensaiosMantidosB = filterRelevantTrials(trials.studies, coreB);
+    var descartadosArtigosB = rawBp - papersMantidosB.length;
+    var descartadosEnsaiosB = rawBt - ensaiosMantidosB.length;
+    var splitArtigosB = splitPapersByTitle(papersMantidosB, coreB);
+    var splitEnsaiosB = splitTrialsByTitle(ensaiosMantidosB, coreB);
+    var papersVizinhosB = splitArtigosB.vizinhos;
+    var ensaiosVizinhosB = splitEnsaiosB.vizinhos;
+    papers = splitArtigosB.nota;
+    var ensaiosFiltradosB = splitEnsaiosB.nota;
     trials = { failed:trials.failed, error:trials.error, studies:ensaiosFiltradosB };
     var conceitoTxtB = coreB.concepts.length ? coreB.concepts.join(" + ") : (coreB.strong.join(", ") || query);
-    if(!papers.length && !ensaiosFiltradosB.length){
+    var incompletaTxtB = episodioB
+      ? " Episódio registrado: termo(s) central(is) "+episodioB.lostCentral.join(", ")+" se perdeu(ram) na primeira tentativa; nenhuma busca incompleta foi feita e a busca só ocorreu após a reescrita em inglês."
+      : "";
+    if(!papersMantidosB.length && !ensaiosMantidosB.length){
       st.className="status err";
       if(snapUsedBusca){
-        st.textContent = "Não foi encontrada evidência específica para esta busca: nenhuma base respondeu ao vivo neste navegador e, na captura de " + snapDateBusca + ", nenhum artigo ou ensaio satisfazia o conceito central do tema (" + conceitoTxtB + ") — " + descartadosArtigosB + " artigo(s) e " + descartadosEnsaiosB + " ensaio(s) da captura foram descartados pelo filtro de pertinência/IA/ano. Consulta em inglês usada: “" + query + "”.";
+        st.textContent = "Não foi encontrada evidência específica para esta busca: nenhuma base respondeu ao vivo neste navegador e, na captura de " + snapDateBusca + ", nenhum artigo ou ensaio satisfazia o conceito central do tema (" + conceitoTxtB + ") — " + descartadosArtigosB + " artigo(s) e " + descartadosEnsaiosB + " ensaio(s) da captura foram descartados pelo filtro de pertinência/IA/ano. Consulta em inglês usada: “" + query + "”." + incompletaTxtB;
       } else if(rawBp || rawBt){
-        st.textContent = "Não foi encontrada evidência específica para esta busca: as fontes retornaram " + rawBp + " artigos e " + rawBt + " ensaios para a consulta em inglês “" + query + "”, mas nenhum título/resumo satisfazia o conceito central do tema (" + conceitoTxtB + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência/IA/ano. Tente termos mais específicos ou reformule a busca." + (falhasBusca.length ? " Atenção: " + falhasBusca.join("; ") + " não respondeu nesta tentativa." : "");
+        st.textContent = "Não foi encontrada evidência específica para esta busca: as fontes retornaram " + rawBp + " artigos e " + rawBt + " ensaios para a consulta em inglês “" + query + "”, mas nenhum título/resumo satisfazia o conceito central do tema (" + conceitoTxtB + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência/IA/ano. Tente termos mais específicos ou reformule a busca." + (falhasBusca.length ? " Atenção: " + falhasBusca.join("; ") + " não respondeu nesta tentativa." : "") + incompletaTxtB;
       } else {
-        st.textContent = "Não foi encontrada evidência específica para esta busca: 0 artigos e 0 ensaios retornados pelas fontes que responderam para a consulta em inglês “" + query + "”. Tente termos mais específicos ou mais amplos — em português ou em inglês." + (falhasBusca.length ? " Atenção: " + falhasBusca.join("; ") + " não respondeu nesta tentativa." : "");
+        st.textContent = "Não foi encontrada evidência específica para esta busca: 0 artigos e 0 ensaios retornados pelas fontes que responderam para a consulta em inglês “" + query + "”. Tente termos mais específicos ou mais amplos — em português ou em inglês." + (falhasBusca.length ? " Atenção: " + falhasBusca.join("; ") + " não respondeu nesta tentativa." : "") + incompletaTxtB;
       }
       return;
     }
     var wrap = document.createElement("div");
-    var nota = (query && buscaMode !== "direct") ? ' <span>(busca feita em inglês técnico: “'+esc(query)+'”; conceito central exigido: '+esc(conceitoTxtB)+')</span>' : ' <span>(conceito central exigido: '+esc(conceitoTxtB)+')</span>';
+    var nota = (query && buscaMode !== "direct") ? ' <span>(busca feita em inglês técnico: “'+esc(query)+'”; conceitos obrigatórios: '+esc(conceitoTxtB)+')</span>' : ' <span>(conceitos obrigatórios: '+esc(conceitoTxtB)+')</span>';
+    if(coreB.optionalQualifiers && coreB.optionalQualifiers.length){
+      nota += ' <span>(qualificadores opcionais, não exigidos pelo filtro: '+esc(coreB.optionalQualifiers.join(", "))+')</span>';
+    }
     var bySourceB = {};
     papers.forEach(function(p){
       var fonte = snapUsedBusca ? "Europe PMC (captura)" : (p.source || "Europe PMC");
       bySourceB[fonte] = (bySourceB[fonte]||0)+1;
     });
     var fontesBusca = Object.keys(bySourceB).map(function(k){ return k+" ("+bySourceB[k]+")"; }).join(", ");
-    var htmlBusca = '<p class="count-line">'+papers.length+' artigo(s) pertinente(s)'+(fontesBusca ? ' — '+esc(fontesBusca) : '')+' e '+ensaiosFiltradosB.length+' ensaio(s) pertinente(s) após o filtro de pertinência (ClinicalTrials.gov; total bruto não usado).'+nota+'</p>';
-    if(papers.length < SCARCE_THRESHOLD){
-      htmlBusca += '<p class="status warn"><strong>Evidência escassa:</strong> apenas '+papers.length+' artigo(s) pertinente(s) (limiar: menos de '+SCARCE_THRESHOLD+'). Leitura inicial apenas — não sustenta consenso nem comparação com outros temas.</p>';
+    var statsTituloB = titleConceptStats(papersMantidosB.map(function(pp){ return pp.title; }), coreB);
+    var statsTituloEnsaiosB = titleConceptStats(ensaiosMantidosB.map(trialTitle), coreB);
+    var niveisNotaB = levelDistribution(papers);
+    var diluicaoB = dilutionInfo(statsTituloB, statsTituloEnsaiosB);
+    var htmlBusca = '<p class="count-line">'+papers.length+' artigo(s) da nota (definidor no título; '+statsTituloB.x+' de '+statsTituloB.y+' mantido(s)'+(fontesBusca ? ' — '+esc(fontesBusca) : '')+'), '+papersVizinhosB.length+' artigo(s) do campo vizinho fora da nota e '+ensaiosFiltradosB.length+' ensaio(s) da nota de '+ensaiosMantidosB.length+' mantido(s) ('+statsTituloEnsaiosB.x+' de '+statsTituloEnsaiosB.y+' com definidor no título; ClinicalTrials.gov; total bruto não usado).'+nota+'</p>';
+    if(papersMantidosB.length){
+      htmlBusca += '<p class="'+(diluicaoB.warn ? "status warn" : "hint")+'">'+esc(diluicaoB.text)+'</p>';
+    }
+    if(papers.length){
+      htmlBusca += '<p class="hint">'+esc(niveisNotaB.text)+' Junto a cada artigo vai o nível estimado por título/resumo.</p>';
+    } else {
+      htmlBusca += '<p class="status warn"><strong>Evidência específica insuficiente no título:</strong> nenhum dos '+papersMantidosB.length+' artigo(s) mantido(s) traz o termo definidor no título ('+statsTituloB.x+' de '+statsTituloB.y+'), por isso não há artigos da nota nem distribuição de níveis nesta busca. Os mantidos citam o tema só no resumo e ficam na lista do campo vizinho, sem nota.</p>';
+    }
+    if(papers.length > 0 && papers.length < SCARCE_THRESHOLD){
+      htmlBusca += '<p class="status warn"><strong>Evidência escassa:</strong> apenas '+papers.length+' artigo(s) da nota (limiar: 1 ou 2 artigos da nota, menos de '+SCARCE_THRESHOLD+'; conceito definidor no título: '+statsTituloB.x+' de '+statsTituloB.y+' artigo(s) mantido(s)). Leitura inicial apenas — não sustenta consenso nem comparação com outros temas.</p>';
     }
     if(descartadosArtigosB+descartadosEnsaiosB){
       htmlBusca += '<p class="hint">'+descartadosArtigosB+' artigo(s) e '+descartadosEnsaiosB+' ensaio(s) retornados foram descartados pelo filtro de pertinência/IA/ano (título/resumo sem toda palavra de conteúdo do tema, sem relação com IA ou anterior a '+MIN_YEAR+').</p>';
     }
-    if(rq.lost && rq.lost.length){
+    if(episodioB){
+      htmlBusca += '<p class="status warn"><strong>Termo central perdido na primeira tentativa:</strong> '+esc(episodioB.lostCentral.join(", "))+'. Nenhuma busca incompleta foi feita; a busca só ocorreu após a reescrita em inglês (“'+esc(episodioB.rewritten)+'”). Episódio registrado nesta leitura.</p>';
+    } else if(rq.lost && rq.lost.length){
       htmlBusca += '<p class="hint">Termo(s) sem tradução no glossário, fora da consulta: '+esc(rq.lost.join(", "))+'.</p>';
+    }
+    if(rq.keptEnglish && rq.keptEnglish.length && buscaMode !== "direct"){
+      htmlBusca += '<p class="hint">Termo(s) mantido(s) por já serem inglês: '+esc(rq.keptEnglish.join(", "))+'.</p>';
+    }
+    if(rq.compounds && rq.compounds.length){
+      htmlBusca += '<p class="hint">Termo(s) composto(s) aplicado(s): '+esc(rq.compounds.join("; "))+'.</p>';
     }
     if(snapUsedBusca){
       htmlBusca += '<p class="status warn">As bases não responderam ao vivo neste navegador; os resultados abaixo são evidências reais capturadas em '+snapDateBusca+' (Europe PMC e ClinicalTrials.gov), filtradas pelo mesmo conceito central.</p>';
@@ -2377,10 +3030,35 @@ $("form-busca").addEventListener("submit", function(ev){
       htmlBusca += '<p class="hint">O Europe PMC não retornou artigos nesta busca — os artigos acima vieram das fontes alternativas (OpenAlex, Semantic Scholar, PubMed e Crossref).</p>';
     }
     wrap.innerHTML = htmlBusca;
-    buscaState = {papers:papers, trials:trials.studies};
+    buscaState = {papers:papers, trials:trials.studies, neighborPapers:papersVizinhosB, neighborTrials:ensaiosVizinhosB, neighborOpen:false};
     var refs = document.createElement("div"); refs.id = "busca-refs-list"; wrap.appendChild(refs);
+    if(papersVizinhosB.length + ensaiosVizinhosB.length > 0){
+      var vizWrap = document.createElement("div");
+      vizWrap.innerHTML = '<div style="margin-top:14px"><button type="button" class="btn btn-ghost btn-sm" id="busca-btn-vizinhos"></button></div>'+
+        '<p class="hint" id="busca-vizinhos-registro" role="status" aria-live="polite">Registro: lista do campo vizinho aberta: não. Abrir não altera nota, selo nem distribuição de níveis.</p>'+
+        '<div class="neighbor-box" id="busca-vizinhos" hidden><h3 style="font-size:1rem">Artigos do campo vizinho — fora da nota</h3>'+
+        '<p class="hint">Mantidos pelo filtro, mas citam o tema só no resumo. Só exploração: não altera nota, selo nem distribuição de níveis. Nível estimado por título/resumo junto a cada artigo.</p>'+
+        '<div id="busca-vizinhos-refs"></div></div>';
+      wrap.appendChild(vizWrap);
+    }
     $("busca-resultados").appendChild(wrap);
     applySort(buscaState, refs, $("sort-busca").value, $("sort-note-busca"));
+    var btnVizB = $("busca-btn-vizinhos");
+    if(btnVizB){
+      btnVizB.textContent = "Mostrar também artigos do campo vizinho ("+papersVizinhosB.length+" artigo(s) e "+ensaiosVizinhosB.length+" ensaio(s) fora da nota)";
+      btnVizB.addEventListener("click", function(){
+        buscaState.neighborOpen = !buscaState.neighborOpen;
+        $("busca-vizinhos").hidden = !buscaState.neighborOpen;
+        btnVizB.textContent = buscaState.neighborOpen
+          ? "Ocultar artigos do campo vizinho"
+          : "Mostrar também artigos do campo vizinho ("+buscaState.neighborPapers.length+" artigo(s) e "+buscaState.neighborTrials.length+" ensaio(s) fora da nota)";
+        if(buscaState.neighborOpen){
+          applySort({papers:buscaState.neighborPapers, trials:buscaState.neighborTrials}, $("busca-vizinhos-refs"), $("sort-busca").value, null);
+        }
+        var regB = $("busca-vizinhos-registro");
+        if(regB) regB.textContent = "Registro: lista do campo vizinho aberta: "+(buscaState.neighborOpen ? "sim" : "não (foi aberta e fechada, ou ainda não foi aberta)")+". Abrir não altera nota, selo nem distribuição de níveis.";
+      });
+    }
   }).catch(function(){
     btn.disabled = false; st.className="status err"; st.textContent="Falha na busca. Verifique a conexão e tente novamente.";
   });
