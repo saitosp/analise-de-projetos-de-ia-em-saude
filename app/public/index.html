@@ -214,7 +214,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
       </div>
       <button class="btn" type="submit" id="btn-analisar">Analisar com evidências atuais</button>
       <p class="status" id="status-analise" role="status" aria-live="polite"></p>
-      <p class="hint">A análise consulta Europe PMC, PubMed e ClinicalTrials.gov em tempo real; se uma base falhar ou não retornar resultados, OpenAlex, Semantic Scholar e Crossref entram como fontes alternativas, e cada referência da ficha indica de qual fonte veio. Se nenhuma base responder ao vivo no seu navegador, temas frequentes usam evidências reais capturadas em 08/12/2026, com aviso na ficha. Como essas bases indexam a literatura em inglês, os termos do seu problema são convertidos automaticamente para inglês técnico antes da busca — pode escrever em português. Os escores são uma leitura transparente dessa literatura — não substituem revisão sistemática nem avaliação de comitê.</p>
+      <p class="hint">A análise consulta Europe PMC, PubMed e ClinicalTrials.gov em tempo real; se uma base falhar ou não retornar resultados, OpenAlex, Semantic Scholar e Crossref entram como fontes alternativas, e cada referência da ficha indica de qual fonte veio. Se nenhuma base responder ao vivo no seu navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Como essas bases indexam a literatura em inglês, o texto do seu problema é traduzido para o inglês antes da busca por um glossário técnico embutido nesta página, com centenas de termos médicos — sem nenhum serviço externo de tradução. Pode escrever em português: frases compostas são traduzidas primeiro (ex.: “câncer de pele” vira “skin cancer”), a correspondência ignora acentos e plurais, e palavra em português sem tradução no glossário é descartada, nunca enviada como se fosse inglês. Se nenhum termo central do problema for traduzido, você é avisado e nenhuma ficha é gerada, em vez de receber literatura de outro assunto. Depois da busca, um filtro de pertinência descarta resultados cujo título/resumo não contenha os termos centrais do tema. Os escores são uma leitura transparente dessa literatura — não substituem revisão sistemática nem avaliação de comitê.</p>
     </form>
 
     <!-- RESULTADO -->
@@ -293,7 +293,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   <section id="evidencias">
     <div class="sec-head">
       <h2>Buscar evidências</h2>
-      <p>Busca livre e ao vivo em artigos (Europe PMC e PubMed, com OpenAlex, Semantic Scholar e Crossref como alternativas se a fonte principal falhar ou vier vazia) e ensaios clínicos (ClinicalTrials.gov). Cada resultado indica a fonte. Pode buscar em português: os termos são convertidos automaticamente para o inglês técnico das bases — e termos em inglês também funcionam.</p>
+      <p>Busca livre e ao vivo em artigos (Europe PMC e PubMed, com OpenAlex, Semantic Scholar e Crossref como alternativas se a fonte principal falhar ou vier vazia) e ensaios clínicos (ClinicalTrials.gov). Cada resultado indica a fonte. Pode buscar em português: o texto é traduzido para o inglês técnico das bases pelo glossário embutido nesta página, sem nenhum serviço externo de tradução — e termos em inglês também funcionam. Um filtro de pertinência descarta resultados que não tratam do tema buscado.</p>
     </div>
     <div class="card pad">
       <form id="form-busca" class="search-row">
@@ -345,7 +345,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   </section>
 
   <footer>
-    <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde”. Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026, indicadas na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
+    <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde”. Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
     <p>Conteúdo informativo e de apoio à pesquisa. Não é recomendação clínica, regulatória ou de investimento. Confira sempre as fontes primárias.</p>
   </footer>
 </div>
@@ -359,89 +359,343 @@ var CONTEXTO_LABEL = {
   pesquisa:"Pesquisa / estudo piloto", apoio:"Apoio à decisão (uso clínico futuro)"
 };
 
-/* ---------- Tradução PT -> termos técnicos em inglês ----------
+/* ---------- Tradução PT -> termos técnicos em inglês (100% local) ----------
    As bases (Europe PMC, ClinicalTrials.gov) indexam quase tudo em inglês:
-   uma busca com palavras em português retorna zero. Por isso o texto do
-   problema é convertido para termos técnicos em inglês antes de buscar. */
+   uma busca com palavras em português retorna zero ou, pior, literatura
+   de outro tema. Por isso o texto do problema é traduzido para o inglês
+   antes de buscar — SOMENTE pelo glossário embutido abaixo, dentro desta
+   página. Não há nenhum serviço externo de tradução e nenhuma chamada a
+   API de tradução de terceiros.
+   Regras do glossário:
+   - Frases compostas (multi-word) são tentadas ANTES das palavras
+     isoladas, da mais longa para a mais curta: "câncer de pele" vira
+     "skin cancer", nunca "cancer" + descarte de "pele".
+   - A correspondência ignora acentos (câncer = cancer, câmera = camera):
+     texto e glossário passam pela mesma normalização (normPT).
+   - Plurais comuns (cânceres, lesões, exames, imagens) são resolvidos
+     por entradas próprias e por uma singularização de reserva.
+   - Palavra em português sem tradução no glossário é DESCARTADA da
+     consulta — nunca é enviada como se fosse inglês. Foi o vazamento de
+     "pele" e "celular" sem tradução que fez um tema de câncer de pele
+     devolver cardiologia.
+   - Se nenhum termo central do problema for traduzido, nenhuma busca é
+     feita e nenhuma ficha é gerada: quem pediu é avisado. */
+function normPT(s){
+  var t = (s || "").toLowerCase();
+  if(t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return t;
+}
+/* Chaves já normalizadas (minúsculas, sem acentos). */
 var PHRASES_EN = [
-  ["volume metabólico tumoral total","total metabolic tumor volume"],
-  ["volume metabólico tumoral","metabolic tumor volume"],
-  ["quantificação automática","automated quantification"],
-  ["segmentação automática","automated segmentation"],
-  ["resposta ao tratamento","treatment response"],
-  ["fotos de fundo de olho","fundus photography"],
-  ["fundo de olho","fundus"],
-  ["sinais vitais","vital signs"],
-  ["exames laboratoriais","laboratory tests"],
-  ["pronto-socorro","emergency department"],
-  ["pronto socorro","emergency department"],
-  ["atenção primária","primary care"],
-  ["achados críticos","critical findings"],
+  ["volume metabolico tumoral total","total metabolic tumor volume"],
+  ["tomografia por emissao de positrons","positron emission tomography"],
+  ["doenca pulmonar obstrutiva cronica","chronic obstructive pulmonary disease"],
+  ["acidente vascular encefalico","stroke"],
+  ["acidente vascular cerebral","stroke"],
+  ["infarto agudo do miocardio","acute myocardial infarction"],
+  ["cancer de colo do utero","cervical cancer"],
+  ["cancer de cabeca e pescoco","head and neck cancer"],
+  ["edema macular diabetico","diabetic macular edema"],
+  ["rede neural convolucional","convolutional neural network"],
+  ["processamento de linguagem natural","natural language processing"],
   ["unidade de terapia intensiva","intensive care unit"],
+  ["fotos de fundo de olho","fundus photography"],
   ["tomografia computadorizada","computed tomography"],
-  ["ressonância magnética","magnetic resonance imaging"],
-  ["radiografias de tórax","chest radiographs"],
-  ["radiografia de tórax","chest radiograph"],
-  ["inteligência artificial","artificial intelligence"],
-  ["aprendizado de máquina","machine learning"],
-  ["saúde pública","public health"]
+  ["ressonancia magnetica","magnetic resonance imaging"],
+  ["radiografias de torax","chest radiographs"],
+  ["radiografia de torax","chest radiograph"],
+  ["inteligencia artificial","artificial intelligence"],
+  ["aprendizado de maquina","machine learning"],
+  ["cancer de pele nao melanoma","nonmelanoma skin cancer"],
+  ["insuficiencia respiratoria","respiratory failure"],
+  ["insuficiencia cardiaca","heart failure"],
+  ["insuficiencia renal","kidney failure"],
+  ["doenca renal cronica","chronic kidney disease"],
+  ["retinopatia diabetica","diabetic retinopathy"],
+  ["degeneracao macular","macular degeneration"],
+  ["fibrilacao atrial","atrial fibrillation"],
+  ["artrite reumatoide","rheumatoid arthritis"],
+  ["esclerose multipla","multiple sclerosis"],
+  ["doenca de alzheimer","alzheimer disease"],
+  ["doenca de parkinson","parkinson disease"],
+  ["doenca de chagas","chagas disease"],
+  ["infarto do miocardio","myocardial infarction"],
+  ["segmentacao automatica","automated segmentation"],
+  ["quantificacao automatica","automated quantification"],
+  ["deteccao automatica","automated detection"],
+  ["diagnostico por imagem","diagnostic imaging"],
+  ["medicina de precisao","precision medicine"],
+  ["prontuario eletronico","electronic health record"],
+  ["registro eletronico de saude","electronic health record"],
+  ["ensaio clinico randomizado","randomized clinical trial"],
+  ["camera do celular","smartphone camera"],
+  ["camera de celular","smartphone camera"],
+  ["aplicativo de celular","smartphone application"],
+  ["aplicativo movel","mobile application"],
+  ["telefone celular","smartphone"],
+  ["telefone movel","mobile phone"],
+  ["relogio inteligente","smartwatch"],
+  ["cadeira de rodas","wheelchair"],
+  ["cirurgia robotica","robotic surgery"],
+  ["terapia ocupacional","occupational therapy"],
+  ["medula espinhal","spinal cord"],
+  ["couro cabeludo","scalp"],
+  ["aprendizado profundo","deep learning"],
+  ["visao computacional","computer vision"],
+  ["modelo de linguagem","language model"],
+  ["banco de dados","database"],
+  ["conjunto de dados","dataset"],
+  ["dados do mundo real","real world data"],
+  ["monitoramento remoto","remote monitoring"],
+  ["validacao prospectiva","prospective validation"],
+  ["validacao externa","external validation"],
+  ["estudo de coorte","cohort study"],
+  ["caso controle","case control"],
+  ["custo efetividade","cost effectiveness"],
+  ["evento adverso","adverse event"],
+  ["carga tumoral","tumor burden"],
+  ["carga viral","viral load"],
+  ["biopsia liquida","liquid biopsy"],
+  ["medicina nuclear","nuclear medicine"],
+  ["saude digital","digital health"],
+  ["saude publica","public health"],
+  ["saude mental","mental health"],
+  ["saude da mulher","women health"],
+  ["atencao primaria","primary care"],
+  ["atencao basica","primary care"],
+  ["pronto socorro","emergency department"],
+  ["terapia intensiva","intensive care"],
+  ["sinais vitais","vital signs"],
+  ["pressao arterial","blood pressure"],
+  ["frequencia cardiaca","heart rate"],
+  ["frequencia respiratoria","respiratory rate"],
+  ["saturacao de oxigenio","oxygen saturation"],
+  ["exames laboratoriais","laboratory tests"],
+  ["exame de sangue","blood test"],
+  ["exame de imagem","imaging study"],
+  ["fundo de olho","fundus"],
+  ["cancer de pele","skin cancer"],
+  ["cancer de mama","breast cancer"],
+  ["cancer de pulmao","lung cancer"],
+  ["cancer de prostata","prostate cancer"],
+  ["cancer de colon","colon cancer"],
+  ["cancer colorretal","colorectal cancer"],
+  ["cancer de figado","liver cancer"],
+  ["cancer de pancreas","pancreatic cancer"],
+  ["cancer de estomago","gastric cancer"],
+  ["cancer de rim","kidney cancer"],
+  ["cancer de bexiga","bladder cancer"],
+  ["cancer de ovario","ovarian cancer"],
+  ["cancer de utero","uterine cancer"],
+  ["cancer cervical","cervical cancer"],
+  ["cancer de tireoide","thyroid cancer"],
+  ["cancer de tiroide","thyroid cancer"],
+  ["lesao de pele","skin lesion"],
+  ["lesoes de pele","skin lesions"],
+  ["lesao pulmonar","lung lesion"],
+  ["lesao por pressao","pressure injury"],
+  ["nodulo pulmonar","pulmonary nodule"],
+  ["nodulo de tireoide","thyroid nodule"],
+  ["nodulo tireoidiano","thyroid nodule"],
+  ["dermatoscopia digital","digital dermoscopy"],
+  ["resposta ao tratamento","treatment response"],
+  ["adesao ao tratamento","treatment adherence"],
+  ["tempo de espera","waiting time"],
+  ["lista de espera","waiting list"],
+  ["fila de espera","waiting list"],
+  ["priorizacao de laudos","report prioritization"],
+  ["achados criticos","critical findings"],
+  ["segunda opiniao","second opinion"],
+  ["apoio a decisao","decision support"],
+  ["suporte a decisao","decision support"],
+  ["cuidado domiciliar","home care"],
+  ["alta hospitalar","hospital discharge"],
+  ["tempo de permanencia","length of stay"],
+  ["risco de queda","fall risk"],
+  ["risco de morte","mortality risk"],
+  ["ferida cronica","chronic wound"],
+  ["pe diabetico","diabetic foot"],
+  ["densidade mamaria","breast density"],
+  ["escore de calcio","calcium score"],
+  ["deteccao precoce","early detection"],
+  ["diagnostico precoce","early diagnosis"],
+  ["derrame cerebral","stroke"],
+  ["derrame pleural","pleural effusion"],
+  ["febre amarela","yellow fever"],
+  ["recem nascido","newborn"],
+  ["vidro fosco","ground glass"],
+  ["raio x","x-ray"]
 ];
+var PHRASE_MAP = {}, MAXPH = 2;
+PHRASES_EN.forEach(function(pair){
+  PHRASE_MAP[pair[0]] = pair[1];
+  var n = pair[0].split(/\s+/).length;
+  if(n > MAXPH) MAXPH = n;
+});
+/* Chaves já normalizadas (minúsculas, sem acentos). Centenas de termos:
+   anatomia, doenças, sintomas, exames, imagem, dispositivos e tecnologia,
+   especialidades, desenho de estudo e desfechos. */
 var WORD_EN = {
-  "linfoma":"lymphoma","linfomas":"lymphoma","quantificação":"quantification","quantificacao":"quantification",
-  "automática":"automated","automatica":"automated","automático":"automated","automatico":"automated",
-  "automação":"automation","segmentação":"segmentation","segmentacao":"segmentation",
-  "lesões":"lesions","lesoes":"lesions","lesão":"lesion","lesao":"lesion",
-  "prognóstico":"prognosis","prognostico":"prognosis","sepse":"sepsis","predição":"prediction","predicao":"prediction",
-  "precoce":"early","retinopatia":"retinopathy","diabética":"diabetic","diabetica":"diabetic","diabetes":"diabetes",
-  "rastreamento":"screening","priorização":"prioritization","priorizacao":"prioritization","triagem":"triage",
-  "tomografia":"computed tomography","tórax":"chest","torax":"chest","câncer":"cancer","cancer":"cancer",
-  "tumor":"tumor","tumoral":"tumor","metabólico":"metabolic","metabolico":"metabolic","volume":"volume",
-  "tratamento":"treatment","resposta":"response","exames":"tests","exame":"test",
-  "laudos":"radiology reports","laudo":"radiology report","radiologia":"radiology",
-  "imagem":"imaging","imagens":"imaging","clínica":"clinical","clinica":"clinical","clínico":"clinical","clinico":"clinical",
-  "saúde":"health","medicina":"medicine","nuclear":"nuclear","pacientes":"patients","paciente":"patient",
-  "hospital":"hospital","emergência":"emergency","emergencia":"emergency","cardiologia":"cardiology",
-  "oncologia":"oncology","oftalmologia":"ophthalmology","patologia":"pathology",
-  "cérebro":"brain","cerebro":"brain","pulmão":"lung","pulmao":"lung","fígado":"liver","figado":"liver",
-  "sangue":"blood","pressão":"pressure","pressao":"pressure","risco":"risk","mortalidade":"mortality",
-  "diagnóstico":"diagnosis","diagnostico":"diagnosis","diagnósticos":"diagnosis","diagnosticos":"diagnosis","detecção":"detection","deteccao":"detection",
-  "pólipos":"polyps","polipos":"polyps","pólipo":"polyp","polipo":"polyp","colonoscopia":"colonoscopy","endoscopia":"endoscopy",
-  "adenoma":"adenoma","adenomas":"adenoma","colorretal":"colorectal","gastroenterologia":"gastroenterology","gastrointestinal":"gastrointestinal",
-  "classificação":"classification","classificacao":"classification","idosos":"elderly",
-  "gestão":"management","gestao":"management","filas":"waiting list","fila":"waiting list","fluxo":"workflow",
-  "dados":"data","uti":"intensive care unit","pet":"PET","spect":"SPECT","dicom":"DICOM",
-  "sobrevida":"survival","recidiva":"recurrence","biópsia":"biopsy","biopsia":"biopsy",
-  "fratura":"fracture","derrame":"effusion","pneumotórax":"pneumothorax","pneumotorax":"pneumothorax",
-  "pneumonia":"pneumonia","infarto":"myocardial infarction","avc":"stroke","demência":"dementia","demencia":"dementia"
+  "pele":"skin","peles":"skin","coracao":"heart","pulmao":"lung","pulmoes":"lungs","figado":"liver","rim":"kidney","rins":"kidneys","cerebro":"brain","encefalo":"brain","olho":"eye","olhos":"eyes","retina":"retina","cornea":"cornea","cristalino":"lens","mama":"breast","mamas":"breasts","prostata":"prostate","colon":"colon","colo":"cervix","reto":"rectum","intestino":"intestine","estomago":"stomach","esofago":"esophagus","pancreas":"pancreas","baco":"spleen","tireoide":"thyroid","tiroide":"thyroid","paratireoide":"parathyroid","adrenal":"adrenal","hipofise":"pituitary","osso":"bone","ossos":"bones","musculo":"muscle","articulacao":"joint","coluna":"spine","vertebra":"vertebra","cranio":"skull","sangue":"blood","plasma":"plasma","linfonodo":"lymph node","linfonodos":"lymph nodes","ganglio":"lymph node","vaso":"vessel","vasos":"vessels","arteria":"artery","arterias":"arteries","veia":"vein","veias":"veins","aorta":"aorta","ventriculo":"ventricle","atrio":"atrium","valvula":"valve","miocardio":"myocardium","pericardio":"pericardium","pleura":"pleura","diafragma":"diaphragm","traqueia":"trachea","bronquio":"bronchus","alveolo":"alveolus","torax":"chest","abdomen":"abdomen","pelve":"pelvis","quadril":"hip","joelho":"knee","ombro":"shoulder","cotovelo":"elbow","punho":"wrist","tornozelo":"ankle","pe":"foot","mao":"hand","dedo":"finger","unha":"nail","unhas":"nails","cabelo":"hair","boca":"mouth","lingua":"tongue","dente":"tooth","dentes":"teeth","gengiva":"gingiva","labio":"lip","nariz":"nose","ouvido":"ear","orelha":"ear","pescoco":"neck","cabeca":"head","face":"face","bochecha":"cheek","queixo":"chin","testa":"forehead","medula":"marrow","bexiga":"bladder","uretra":"urethra","ureter":"ureter","utero":"uterus","ovario":"ovary","ovarios":"ovaries","vagina":"vagina","testiculo":"testicle","penis":"penis","escroto":"scrotum","perineo":"perineum","anus":"anus","vesicula":"gallbladder","apendice":"appendix","peritonio":"peritoneum","meninge":"meninges","nervo":"nerve","nervos":"nerves","neuronio":"neuron","sinapse":"synapse","glandula":"gland","tecido":"tissue","celula":"cell","celulas":"cells","membrana":"membrane","cartilagem":"cartilage","tendao":"tendon","ligamento":"ligament","derme":"dermis","epiderme":"epidermis","hipoderme":"hypodermis","foliculo":"follicle","poro":"pore","orgao":"organ","orgaos":"organs",
+  "cancer":"cancer","canceres":"cancers","carcinoma":"carcinoma","carcinomas":"carcinomas","melanoma":"melanoma","melanomas":"melanoma","linfoma":"lymphoma","linfomas":"lymphoma","leucemia":"leukemia","sarcoma":"sarcoma","adenocarcinoma":"adenocarcinoma","adenoma":"adenoma","adenomas":"adenoma","tumor":"tumor","tumores":"tumors","tumoral":"tumor","neoplasia":"neoplasm","neoplasias":"neoplasms","metastase":"metastasis","metastases":"metastases","diabetes":"diabetes","hipertensao":"hypertension","hipotensao":"hypotension","sepse":"sepsis","choque":"shock","infeccao":"infection","infeccoes":"infections","pneumonia":"pneumonia","bronquite":"bronchitis","asma":"asthma","tuberculose":"tuberculosis","hepatite":"hepatitis","cirrose":"cirrhosis","esteatose":"steatosis","pancreatite":"pancreatitis","gastrite":"gastritis","ulcera":"ulcer","ulceras":"ulcers","colite":"colitis","apendicite":"appendicitis","colecistite":"cholecystitis","nefrite":"nephritis","cistite":"cystitis","prostatite":"prostatitis","endometriose":"endometriosis","mioma":"myoma","polipo":"polyp","polipos":"polyps","cisto":"cyst","cistos":"cysts","nodulo":"nodule","nodulos":"nodules","lesao":"lesion","lesoes":"lesions","ferida":"wound","feridas":"wounds","fratura":"fracture","fraturas":"fractures","luxacao":"dislocation","entorse":"sprain","queimadura":"burn","avc":"stroke","derrame":"effusion","infarto":"myocardial infarction","angina":"angina","arritmia":"arrhythmia","taquicardia":"tachycardia","bradicardia":"bradycardia","fibrilacao":"fibrillation","embolia":"embolism","trombose":"thrombosis","tromboembolismo":"thromboembolism","hemorragia":"hemorrhage","sangramento":"bleeding","anemia":"anemia","leucopenia":"leukopenia","trombocitopenia":"thrombocytopenia","alzheimer":"alzheimer","parkinson":"parkinson","demencia":"dementia","epilepsia":"epilepsy","convulsao":"seizure","convulsoes":"seizures","esclerose":"sclerosis","enxaqueca":"migraine","cefaleia":"headache","depressao":"depression","ansiedade":"anxiety","esquizofrenia":"schizophrenia","autismo":"autism","obesidade":"obesity","sobrepeso":"overweight","desnutricao":"malnutrition","osteoporose":"osteoporosis","osteoartrite":"osteoarthritis","artrite":"arthritis","artrose":"osteoarthritis","gota":"gout","lupus":"lupus","psoriase":"psoriasis","dermatite":"dermatitis","eczema":"eczema","urticaria":"urticaria","acne":"acne","alopecia":"alopecia","vitiligo":"vitiligo","micose":"mycosis","candidiase":"candidiasis","herpes":"herpes","sifilis":"syphilis","gonorreia":"gonorrhea","clamidia":"chlamydia","dengue":"dengue","zika":"zika","chikungunya":"chikungunya","malaria":"malaria","leishmaniose":"leishmaniasis","esquistossomose":"schistosomiasis","covid":"covid","influenza":"influenza","gripe":"influenza","sinusite":"sinusitis","rinite":"rhinitis","otite":"otitis","amigdalite":"tonsillitis","faringite":"pharyngitis","laringite":"laryngitis","conjuntivite":"conjunctivitis","catarata":"cataract","glaucoma":"glaucoma","retinopatia":"retinopathy","miopia":"myopia","hipermetropia":"hyperopia","astigmatismo":"astigmatism","estrabismo":"strabismus","ceratocone":"keratoconus","periodontite":"periodontitis","carie":"caries","gengivite":"gingivitis","bruxismo":"bruxism","apneia":"apnea","insonia":"insomnia","narcolepsia":"narcolepsy","refluxo":"reflux","azia":"heartburn","constipacao":"constipation","diarreia":"diarrhea","vomito":"vomiting","nausea":"nausea","disfagia":"dysphagia","dispepsia":"dyspepsia","incontinencia":"incontinence","disfuncao":"dysfunction","insuficiencia":"failure","falencia":"failure","doenca":"disease","doencas":"diseases","sindrome":"syndrome","transtorno":"disorder","disturbio":"disorder","inflamacao":"inflammation","alergia":"allergy","alergias":"allergies","edema":"edema","pneumotorax":"pneumothorax","atelectasia":"atelectasis","enfisema":"emphysema","fibrose":"fibrosis","necrose":"necrosis","isquemia":"ischemia","hipoxia":"hypoxia","acidose":"acidosis","hiperglicemia":"hyperglycemia","hipoglicemia":"hypoglycemia","hipercolesterolemia":"hypercholesterolemia","dislipidemia":"dyslipidemia","hipertrigliceridemia":"hypertriglyceridemia","hiponatremia":"hyponatremia","hipercalemia":"hyperkalemia","hipocalemia":"hypokalemia","desidratacao":"dehydration","caquexia":"cachexia","sarcopenia":"sarcopenia","fragilidade":"frailty","hanseniase":"leprosy","chagas":"chagas","sarampo":"measles","rubeola":"rubella","caxumba":"mumps","varicela":"varicella","catapora":"varicella","zoster":"zoster","poliomielite":"poliomyelitis","meningite":"meningitis","encefalite":"encephalitis","mielite":"myelitis","neurite":"neuritis","neuropatia":"neuropathy","miopatia":"myopathy","cardiomiopatia":"cardiomyopathy","endocardite":"endocarditis","miocardite":"myocarditis","pericardite":"pericarditis","vasculite":"vasculitis","aterosclerose":"atherosclerosis","aneurisma":"aneurysm","dissecacao":"dissection","estenose":"stenosis","prolapso":"prolapse","defeito":"defect","malformacao":"malformation",
+  "dor":"pain","febre":"fever","tosse":"cough","dispneia":"dyspnea","fadiga":"fatigue","fraqueza":"weakness","tontura":"dizziness","vertigem":"vertigo","sincope":"syncope","palpitacao":"palpitation","palpitacoes":"palpitations","sudorese":"sweating","calafrio":"chills","calafrios":"chills","prurido":"pruritus","coceira":"itching","eritema":"erythema","exantema":"rash","mancha":"spot","manchas":"spots","pinta":"nevus","pintas":"nevi","sinal":"sign","verruga":"wart","bolha":"blister","pustula":"pustule","papula":"papule","placa":"plaque","escama":"scale","crosta":"crust","cicatriz":"scar","queloide":"keloid","hematoma":"hematoma","equimose":"ecchymosis","petequia":"petechia","ictericia":"jaundice","cianose":"cyanosis","palidez":"pallor","inchaco":"swelling","linfedema":"lymphedema","ascite":"ascites","hemoptise":"hemoptysis","hematuria":"hematuria","proteinuria":"proteinuria","oligouria":"oliguria","poliuria":"polyuria","disuria":"dysuria","nocturia":"nocturia","urgencia":"urgency","tenesmo":"tenesmus","melena":"melena","hematoquezia":"hematochezia","pirose":"heartburn","regurgitacao":"regurgitation","sibilo":"wheezing","sibilos":"wheezing","estridor":"stridor","ronco":"snoring","crepitacao":"crepitation","sopro":"murmur","atrito":"rub",
+  "exame":"test","exames":"tests","biopsia":"biopsy","biopsias":"biopsies","citologia":"cytology","histologia":"histology","patologia":"pathology","imunohistoquimica":"immunohistochemistry","cultura":"culture","antibiograma":"antibiogram","hemograma":"blood count","hemoglobina":"hemoglobin","hematocrito":"hematocrit","leucocitos":"leukocytes","plaquetas":"platelets","linfocitos":"lymphocytes","neutrofilos":"neutrophils","eosinofilos":"eosinophils","monocitos":"monocytes","basofilos":"basophils","glicemia":"glucose","glicose":"glucose","colesterol":"cholesterol","triglicerides":"triglycerides","creatinina":"creatinine","ureia":"urea","sodio":"sodium","potassio":"potassium","calcio":"calcium","magnesio":"magnesium","fosforo":"phosphorus","ferro":"iron","ferritina":"ferritin","albumina":"albumin","bilirrubina":"bilirubin","transaminases":"transaminases","coagulacao":"coagulation","urina":"urine","fezes":"stool","escarro":"sputum","liquor":"cerebrospinal fluid","puncao":"puncture","endoscopia":"endoscopy","colonoscopia":"colonoscopy","retossigmoidoscopia":"sigmoidoscopy","broncoscopia":"bronchoscopy","cistoscopia":"cystoscopy","laparoscopia":"laparoscopy","artroscopia":"arthroscopy","cateterismo":"catheterization","angiografia":"angiography","angioplastia":"angioplasty","stent":"stent","marcapasso":"pacemaker","desfibrilador":"defibrillator","ventilacao":"ventilation","intubacao":"intubation","traqueostomia":"tracheostomy","dialise":"dialysis","hemodialise":"hemodialysis","transfusao":"transfusion","quimioterapia":"chemotherapy","radioterapia":"radiotherapy","imunoterapia":"immunotherapy","hormonoterapia":"hormone therapy","cirurgia":"surgery","cirurgias":"surgeries","anestesia":"anesthesia","sedacao":"sedation","analgesia":"analgesia","reabilitacao":"rehabilitation","fisioterapia":"physiotherapy","fonoaudiologia":"speech therapy","nutricao":"nutrition","triagem":"triage","rastreamento":"screening","rastreio":"screening","prevencao":"prevention","vacinacao":"vaccination","vacina":"vaccine","vacinas":"vaccines","imunizacao":"immunization","isolamento":"isolation","quarentena":"quarantine","vigilancia":"surveillance","notificacao":"notification","internacao":"hospitalization","internacoes":"hospitalizations","alta":"discharge","obito":"death","obitos":"deaths","mortalidade":"mortality","morbidade":"morbidity","prevalencia":"prevalence","incidencia":"incidence","prognostico":"prognosis","diagnostico":"diagnosis","diagnosticos":"diagnoses","predicao":"prediction","previsao":"prediction","classificacao":"classification","segmentacao":"segmentation","deteccao":"detection","identificacao":"identification","reconhecimento":"recognition","quantificacao":"quantification","mensuracao":"measurement","medicao":"measurement","estimativa":"estimation","avaliacao":"evaluation","monitoramento":"monitoring","acompanhamento":"follow-up","seguimento":"follow-up","desfecho":"outcome","desfechos":"outcomes","sobrevida":"survival","recidiva":"recurrence","recaida":"relapse","remissao":"remission","progressao":"progression","resposta":"response","eficacia":"efficacy","efetividade":"effectiveness","seguranca":"safety","sensibilidade":"sensitivity","especificidade":"specificity","acuracia":"accuracy","precisao":"precision","calibracao":"calibration","validacao":"validation","vies":"bias","confundimento":"confounding","randomizacao":"randomization","cegamento":"blinding","placebo":"placebo","coorte":"cohort","transversal":"cross-sectional","longitudinal":"longitudinal","retrospectivo":"retrospective","retrospectiva":"retrospective","prospectivo":"prospective","prospectiva":"prospective","multicentrico":"multicenter","multicentrica":"multicenter","randomizado":"randomized","randomizada":"randomized","controlado":"controlled","observacional":"observational","experimental":"experimental","piloto":"pilot","viabilidade":"feasibility","implementacao":"implementation","adocao":"adoption","usabilidade":"usability","aceitabilidade":"acceptability","impacto":"impact","risco":"risk","riscos":"risks","beneficio":"benefit","dano":"harm","complicacao":"complication","complicacoes":"complications","sequela":"sequela","sequelas":"sequelae","incapacidade":"disability","funcionalidade":"functionality","mobilidade":"mobility","equilibrio":"balance","marcha":"gait","forca":"strength",
+  "imagem":"imaging","imagens":"imaging","radiologia":"radiology","radiologista":"radiologist","radiografia":"radiograph","radiografias":"radiographs","mamografia":"mammography","mamografias":"mammography","tomografia":"computed tomography","ressonancia":"magnetic resonance imaging","ultrassom":"ultrasound","ultrassonografia":"ultrasonography","ecografia":"ultrasound","ecocardiograma":"echocardiogram","ecocardiografia":"echocardiography","doppler":"doppler","fluoroscopia":"fluoroscopy","densitometria":"densitometry","cintilografia":"scintigraphy","laudo":"radiology report","laudos":"radiology reports","achado":"finding","achados":"findings","opacidade":"opacity","opacidades":"opacities","consolidacao":"consolidation","infiltrado":"infiltrate","calcificacao":"calcification","calcificacoes":"calcifications","massa":"mass","massas":"masses","realce":"enhancement","contraste":"contrast","gadolinio":"gadolinium","iodo":"iodine","bario":"barium","radiofarmaco":"radiopharmaceutical","tracador":"tracer","captacao":"uptake","dose":"dose","dosimetria":"dosimetry","irradiacao":"irradiation","artefato":"artifact","artefatos":"artifacts","ruido":"noise","resolucao":"resolution","reconstrucao":"reconstruction","projecao":"projection","corte":"slice","cortes":"slices","fatia":"slice","volume":"volume","volumetria":"volumetry","textura":"texture","radiomica":"radiomics","radiogenomica":"radiogenomics","anotacao":"annotation","anotacoes":"annotations","rotulo":"label","rotulos":"labels","rotulagem":"labeling","dermatoscopia":"dermoscopy","dermatoscopio":"dermoscope","fundoscopia":"fundoscopy","oftalmoscopia":"ophthalmoscopy","retinografia":"retinography","campimetria":"perimetry","tonometria":"tonometry","microscopia":"microscopy","lamina":"slide","laminas":"slides","digitalizacao":"digitization","telemedicina":"telemedicine","telerradiologia":"teleradiology","teledermatologia":"teledermatology","teleoftalmologia":"teleophthalmology","telepatologia":"telepathology","remoto":"remote","remota":"remote",
+  "celular":"smartphone","celulares":"smartphones","smartphone":"smartphone","telefone":"phone","telefones":"phones","camera":"camera","cameras":"cameras","foto":"photo","fotos":"photos","fotografia":"photography","fotografias":"photographs","video":"video","videos":"videos","aplicativo":"application","aplicativos":"applications","software":"software","hardware":"hardware","dispositivo":"device","dispositivos":"devices","wearable":"wearable","wearables":"wearables","sensor":"sensor","sensores":"sensors","relogio":"watch","pulseira":"bracelet","monitor":"monitor","monitores":"monitors","eletrodo":"electrode","cateter":"catheter","sonda":"probe","agulha":"needle","seringa":"syringe","bisturi":"scalpel","pinca":"forceps","tesoura":"scissors","luva":"glove","mascara":"mask","avental":"gown","protese":"prosthesis","ortese":"orthosis","implante":"implant","implantes":"implants","ventilador":"ventilator","respirador":"ventilator","bomba":"pump","oxigenio":"oxygen","oximetro":"oximeter","oximetria":"oximetry","estetoscopio":"stethoscope","otoscopio":"otoscope","oftalmoscopio":"ophthalmoscope","endoscopio":"endoscope","broncoscopio":"bronchoscope","colonoscopio":"colonoscope","microscopio":"microscope","centrifuga":"centrifuge","autoclave":"autoclave","incubadora":"incubator","maca":"stretcher","muleta":"crutch","computador":"computer","tablet":"tablet","notebook":"laptop","servidor":"server","nuvem":"cloud","internet":"internet","bluetooth":"bluetooth","bateria":"battery","tela":"screen","telas":"screens","interface":"interface","algoritmo":"algorithm","algoritmos":"algorithms","modelo":"model","modelos":"models","rede":"network","dados":"data","treinamento":"training","inferencia":"inference","implantacao":"deployment","integracao":"integration","interoperabilidade":"interoperability","prontuario":"medical record","prontuarios":"medical records","receita":"prescription","prescricao":"prescription","prescricoes":"prescriptions","dosagem":"dosage",
+  "cardiologia":"cardiology","oncologia":"oncology","neurologia":"neurology","psiquiatria":"psychiatry","psicologia":"psychology","pediatria":"pediatrics","geriatria":"geriatrics","ginecologia":"gynecology","obstetricia":"obstetrics","urologia":"urology","nefrologia":"nephrology","gastroenterologia":"gastroenterology","hepatologia":"hepatology","endocrinologia":"endocrinology","reumatologia":"rheumatology","dermatologia":"dermatology","oftalmologia":"ophthalmology","otorrinolaringologia":"otolaryngology","ortopedia":"orthopedics","traumatologia":"traumatology","pneumologia":"pulmonology","hematologia":"hematology","infectologia":"infectious diseases","imunologia":"immunology","anestesiologia":"anesthesiology","anatomia":"anatomy","fisiologia":"physiology","farmacologia":"pharmacology","epidemiologia":"epidemiology","bioestatistica":"biostatistics","genetica":"genetics","genomica":"genomics","proteomica":"proteomics","microbiologia":"microbiology","virologia":"virology","bacteriologia":"bacteriology","parasitologia":"parasitology","medicina":"medicine","enfermagem":"nursing","odontologia":"dentistry","farmacia":"pharmacy","biomedicina":"biomedicine","saude":"health","clinica":"clinical","clinico":"clinical","clinicas":"clinical","clinicos":"clinical","hospital":"hospital","hospitais":"hospitals","ambulatorio":"outpatient","ambulatorial":"outpatient","enfermaria":"ward","uti":"intensive care unit","emergencia":"emergency",
+  "paciente":"patient","pacientes":"patients","doente":"patient","individuo":"individual","individuos":"individuals","populacao":"population","populacoes":"populations","amostra":"sample","amostras":"samples","participante":"participant","participantes":"participants","voluntario":"volunteer","idoso":"elderly","idosos":"elderly","crianca":"child","criancas":"children","bebe":"baby","adolescente":"adolescent","adolescentes":"adolescents","adulto":"adult","adultos":"adults","homem":"man","homens":"men","mulher":"woman","mulheres":"women","gestante":"pregnant","gestantes":"pregnant women","gravida":"pregnant","gravidez":"pregnancy","parto":"childbirth","nascimento":"birth","puerperio":"postpartum","menopausa":"menopause","menstruacao":"menstruation","fertilidade":"fertility","infertilidade":"infertility","amamentacao":"breastfeeding","aleitamento":"breastfeeding",
+  "detectar":"detect","diagnosticar":"diagnose","prever":"predict","predizer":"predict","classificar":"classify","segmentar":"segment","quantificar":"quantify","estimar":"estimate","avaliar":"evaluate","monitorar":"monitor","tratar":"treat","prevenir":"prevent","rastrear":"screen","priorizar":"prioritize","triar":"triage","encaminhar":"refer","internar":"hospitalize","operar":"operate","prescrever":"prescribe","administrar":"administer","aplicar":"apply","medir":"measure","analisar":"analyze","comparar":"compare","validar":"validate","treinar":"train","testar":"test","implementar":"implement","automatizar":"automate","reduzir":"reduce","aumentar":"increase","melhorar":"improve","antecipar":"anticipate","evitar":"avoid","identificar":"identify",
+  "automatica":"automated","automatico":"automated","automaticas":"automated","automaticos":"automated","automatizada":"automated","automatizado":"automated","manual":"manual","precoce":"early","precoces":"early","tardio":"late","tardia":"late","agudo":"acute","aguda":"acute","cronico":"chronic","cronica":"chronic","grave":"severe","graves":"severe","leve":"mild","moderado":"moderate","moderada":"moderate","severo":"severe","severa":"severe","maligno":"malignant","maligna":"malignant","benigno":"benign","benigna":"benign","invasivo":"invasive","invasiva":"invasive","metastatico":"metastatic","metastatica":"metastatic","primario":"primary","primaria":"primary","secundario":"secondary","secundaria":"secondary","recorrente":"recurrent","refratario":"refractory","resistente":"resistant","sensivel":"sensitive","especifico":"specific","positivo":"positive","negativo":"negative","normal":"normal","anormal":"abnormal","elevado":"elevated","elevada":"elevated","baixo":"low","baixa":"low","alto":"high","suspeito":"suspected","suspeita":"suspected","provavel":"probable","possivel":"possible","raro":"rare","rara":"rare","comum":"common","frequente":"frequent","assintomatico":"asymptomatic","sintomatico":"symptomatic","febril":"febrile","estavel":"stable","instavel":"unstable","critico":"critical","critica":"critical","criticos":"critical","urgente":"urgent","eletivo":"elective","hospitalar":"hospital","domiciliar":"home","digital":"digital","digitais":"digital","virtual":"virtual","online":"online","movel":"mobile","portatil":"portable","vestivel":"wearable","inteligente":"intelligent","inteligentes":"intelligent","autonomo":"autonomous","autonoma":"autonomous","supervisionado":"supervised",
+  "cardiovascular":"cardiovascular","respiratorio":"respiratory","respiratoria":"respiratory","digestivo":"digestive","urinario":"urinary","reprodutor":"reproductive","nervoso":"nervous","endocrino":"endocrine","imune":"immune","imunologico":"immunological","linfatico":"lymphatic","musculoesqueletico":"musculoskeletal","sistemico":"systemic","sistemica":"systemic","metabolico":"metabolic","metabolica":"metabolic","vascular":"vascular","coronariano":"coronary","coronariana":"coronary","cerebral":"cerebral","cerebrais":"cerebral","pulmonar":"pulmonary","pulmonares":"pulmonary","hepatico":"hepatic","hepatica":"hepatic","renal":"renal","renais":"renal","gastrico":"gastric","intestinal":"intestinal","colorretal":"colorectal","pancreatico":"pancreatic","esplenico":"splenic","osseo":"bone","ossea":"bone","muscular":"muscular","articular":"articular","cutaneo":"cutaneous","cutanea":"cutaneous","subcutaneo":"subcutaneous","intradermico":"intradermal","ocular":"ocular","auditivo":"auditory","visual":"visual","congenito":"congenital","congenita":"congenital","hereditario":"hereditary","geneticos":"genetic","genomico":"genomic","mutacao":"mutation","mutacoes":"mutations","polimorfismo":"polymorphism","biomarcador":"biomarker","biomarcadores":"biomarkers","marcador":"marker","marcadores":"markers","antigeno":"antigen","anticorpo":"antibody","anticorpos":"antibodies","sorologia":"serology","virus":"virus","bacteria":"bacteria","bacterias":"bacteria","fungo":"fungus","fungos":"fungi","parasita":"parasite","parasitas":"parasites",
+  "pet":"PET","spect":"SPECT","dicom":"DICOM","pacs":"PACS","suv":"SUV","tc":"computed tomography","rm":"magnetic resonance imaging","ecg":"electrocardiogram","eeg":"electroencephalogram","dpoc":"COPD","hiv":"HIV","hpv":"HPV","fhir":"FHIR","hl7":"HL7"
 };
-var PT_STOP = {};
-["para","com","uma","que","dos","das","por","são","nao","não","mais","como","isso","este","esta","esse","essa","uso","usar","usado","usada","quero","preciso","precisa","fazer","feita","feito","feitos","feitas","hoje","muito","muita","muitos","muitas","grande","grandes","partir","sobre","entre","quando","onde","seja","sejam","também","tambem","ainda","depois","antes","durante","através","atraves","pelo","pela","pelos","pelas","num","numa","meu","minha","seu","sua","seus","suas","todo","toda","todos","todas","outro","outra","outros","outras","mesmo","mesma","cada","algum","alguma","nenhum","nenhuma","pode","podem","deve","devem","seria","ser","ter","foi","foram","era","vai","vão","vao","tem","têm","há","ha","em","de","do","da","e","o","a","os","as","um","uns","umas","no","na","nos","nas","ao","aos","às","as","se","ou","mas","nem","pois","porque","qual","quais","quem","lhe","lhes","área","area","problema","problemas","projeto","projetos","caso","casos","tipo","tipos","forma","vez","vezes","dia","dias","ano","anos"].forEach(function(w){ PT_STOP[w]=1; });
-var PT_SUFFIX = /(mente|dade|dades|cao|agem|agens|eza|ezas|ores|oras|ismo|ista|ando|endo|indo|ados|adas|idos|idas|aria|ario|eria|erio)$/;
+/* Termos já em inglês que podem aparecer misturados num texto em
+   português (ex.: "deep learning para câncer de pele"): são mantidos
+   como estão, porque já são inglês — não são português vazando. */
+var EN_KEEP = {};
+["skin","cancer","cancers","melanoma","lymphoma","leukemia","sepsis","pneumonia","diabetes","hypertension","stroke","dementia","tumor","tumour","lesion","lesions","detection","diagnosis","diagnostic","imaging","screening","deep","learning","machine","neural","network","networks","artificial","intelligence","smartphone","camera","sensor","sensors","wearable","device","devices","software","application","applications","mobile","digital","clinical","patient","patients","treatment","disease","diseases","syndrome","chronic","acute","severe","blood","heart","lung","lungs","liver","kidney","brain","bone","cell","cells","data","model","models","prediction","classification","segmentation","analysis","health","medicine","medical","surgery","therapy","vaccine","virus","bacteria","gene","genes","protein","proteins","covid"].forEach(function(w){ EN_KEEP[w]=1; });
+function lookupWord(w){
+  if(!w) return null;
+  if(WORD_EN[w]) return WORD_EN[w];
+  var cands = [];
+  if(/oes$/.test(w)) cands.push(w.slice(0,-3)+"ao");
+  if(/aos$/.test(w)) cands.push(w.slice(0,-3)+"ao");
+  if(/ais$/.test(w)) cands.push(w.slice(0,-3)+"al");
+  if(/eis$/.test(w)) cands.push(w.slice(0,-3)+"el");
+  if(/ns$/.test(w)) cands.push(w.slice(0,-2)+"m");
+  if(/es$/.test(w) && w.length>4) cands.push(w.slice(0,-2));
+  if(/s$/.test(w) && w.length>3) cands.push(w.slice(0,-1));
+  for(var i=0;i<cands.length;i++){ if(WORD_EN[cands[i]]) return WORD_EN[cands[i]]; }
+  return null;
+}
+function pushTerm(out, term){
+  term.toLowerCase().split(/\s+/).forEach(function(w){ if(w && out.indexOf(w)===-1 && out.length<16) out.push(w); });
+}
 function englishTerms(text){
   var raw = text || "";
   var out = [];
-  function push(term){
-    term.toLowerCase().split(/\s+/).forEach(function(w){ if(w && out.indexOf(w)===-1 && out.length<16) out.push(w); });
-  }
   /* Siglas do texto original (PET/CT, TMTV, SUV…) entram como estão */
   var sig = raw.match(/[A-Z][A-Z0-9]{1,}(?:\/[A-Z0-9]+)?/g) || [];
-  sig.forEach(function(a){ if(a==="IA") return; var m = WORD_EN[a.toLowerCase()]; if(m) push(m); else push(a); });
-  var t = " " + raw.toLowerCase() + " ";
-  PHRASES_EN.forEach(function(pair){ t = t.split(pair[0]).join(" " + pair[1] + " "); });
-  var words = t.replace(/[^a-zà-ÿ0-9\s\/]/gi," ").split(/\s+/);
+  sig.forEach(function(a){ if(a==="IA") return; var m = lookupWord(normPT(a)); if(m) pushTerm(out, m); else pushTerm(out, a); });
+  var words = normPT(raw).replace(/[^a-z0-9\s\/]/g," ").split(/\s+/).filter(Boolean);
+  var i = 0;
+  while(i < words.length){
+    /* Frases compostas primeiro, da mais longa para a mais curta */
+    var matched = null, mlen = 0;
+    for(var L = Math.min(MAXPH, words.length - i); L >= 2; L--){
+      var gram = words.slice(i, i+L).join(" ");
+      if(PHRASE_MAP[gram]){ matched = PHRASE_MAP[gram]; mlen = L; break; }
+    }
+    if(matched){ pushTerm(out, matched); i += mlen; continue; }
+    var w = words[i];
+    if(w.indexOf("/") > -1){
+      w.split("/").forEach(function(p){ var mm = lookupWord(p); if(mm) pushTerm(out, mm); else if(EN_KEEP[p]) pushTerm(out, p); });
+      i++; continue;
+    }
+    var m2 = lookupWord(w);
+    if(m2){ pushTerm(out, m2); i++; continue; }
+    if(EN_KEEP[w]){ pushTerm(out, w); i++; continue; }
+    /* Sem tradução conhecida no glossário: a palavra é DESCARTADA
+       (palavra de ligação ou português ainda não mapeado). Nada de
+       passar português como se fosse inglês. */
+    i++;
+  }
+  return out.slice(0,14).join(" ");
+}
+/* ---------- Fluxo de tradução (sistêmico, 100% local) ----------
+   1) Texto que não parece português (já em inglês) é usado como está.
+   2) Texto em português é traduzido SOMENTE pelo glossário embutido
+      acima (englishTerms, forma estrita). Não há serviço externo de
+      tradução nem API de terceiros neste fluxo.
+   3) Se o glossário não traduzir nenhum termo central (menos de 2
+      termos ou nenhum termo forte), a busca NÃO é feita: quem pediu é
+      avisado de que não foi possível traduzir os termos centrais e de
+      que não há evidência específica sem essa tradução. */
+var PT_FUNC = {};
+["de","da","do","das","dos","em","para","com","uma","um","que","pela","pelo","pelas","pelos","na","nas","nos","ao","aos","como","sobre","entre","quando","onde","sem","por","mas","seu","sua","seus","suas","meu","minha","isso","este","esta","esse","essa","sao","nao","mais","muito","muita","tambem","ainda","depois","antes","durante","atraves","usando","uso","pode","podem","deve","ser","ter","foi","vai","era"].forEach(function(w){ PT_FUNC[w]=1; });
+function looksPortuguese(text){
+  var raw = text || "";
+  if(/[à-ÿ]/.test(raw)) return true;
+  var tokens = normPT(raw).replace(/[^a-z0-9\s]/gi," ").split(/\s+/).filter(Boolean);
+  var markers = 0, dictHits = 0;
+  tokens.forEach(function(w){ if(PT_FUNC[w]) markers++; if(lookupWord(w) || EN_KEEP[w]) dictHits++; });
+  return markers >= 2 || (markers >= 1 && dictHits >= 1);
+}
+var EN_STOP = {};
+["the","a","an","of","in","on","for","with","and","or","to","by","from","at","as","is","are","was","were","be","been","being","using","use","used","uses","via","through","during","between","among","per","into","over","under","after","before","than","then","that","this","these","those","it","its","their","our","your","they","we","you","he","she","not","no","can","could","should","would","may","might","will","do","does","did","have","has","had","if","when","while","which","who","what","where","how","why","all","any","each","more","most","other","some","such","only","also","based"].forEach(function(w){ EN_STOP[w]=1; });
+/* Monta a consulta a partir de um texto JÁ em inglês (digitado em
+   inglês): remove palavras de ligação, mantém os termos de conteúdo
+   e as siglas do texto original (PET/CT, TMTV…). */
+function queryFromEnglish(enText, originalText){
+  var out = [];
+  var raw = originalText || enText || "";
+  var sig = raw.match(/[A-Z][A-Z0-9]{1,}(?:\/[A-Z0-9]+)?/g) || [];
+  sig.forEach(function(a){ if(a==="IA" || a==="AI") return; var m = lookupWord(normPT(a)); if(m) pushTerm(out, m); else pushTerm(out, a); });
+  var words = (enText || "").toLowerCase().replace(/[^a-z0-9\s\/]/g," ").split(/\s+/);
   words.forEach(function(w){
     if(!w) return;
-    if(w.indexOf("/")>-1){
-      w.split("/").forEach(function(p){ if(WORD_EN[p]) push(WORD_EN[p]); else if(p.length>=2 && !/[à-ÿ]/.test(p)) push(p); });
-      return;
-    }
-    if(WORD_EN[w]){ push(WORD_EN[w]); return; }
-    if(PT_STOP[w]) return;
-    if(/[à-ÿ]/.test(w)) return; /* português sem tradução conhecida: não entra na busca em inglês */
-    if(/^[a-z][a-z0-9]{3,}$/.test(w) && !PT_SUFFIX.test(w)) push(w); /* termo já em inglês */
+    if(w.indexOf("/")>-1){ w.split("/").forEach(function(p){ if(p && p.length>=2 && !EN_STOP[p]) pushTerm(out, p); }); return; }
+    if(EN_STOP[w] || w.length<3) return;
+    pushTerm(out, w);
   });
   return out.slice(0,14).join(" ");
 }
+function resolveQuery(text){
+  if(!looksPortuguese(text)){
+    return Promise.resolve({ query: queryFromEnglish(text, text), mode:"direct", note:"" });
+  }
+  var q = englishTerms(text);
+  var n = q ? q.split(/\s+/).filter(Boolean).length : 0;
+  var core = coreTerms(q);
+  if(n >= 2 && core.strong.length >= 1){
+    return Promise.resolve({ query:q, mode:"dict", note:"" });
+  }
+  return Promise.resolve({ query:"", mode:"failed", note:"" });
+}
+
+/* ---------- Filtro de pertinência (defesa em profundidade) ----------
+   Mesmo com a consulta certa, uma base pode devolver literatura alheia
+   ao tema (na ordenação por citações, o topo enche de artigos muito
+   citados de outros assuntos). Depois da busca, artigo e ensaio só
+   ficam se o título — e o resumo, quando a fonte o traz — contiver ao
+   menos um termo central do tema (os termos específicos da consulta,
+   fora os genéricos de método) ou dois termos quaisquer da consulta.
+   Se nada for pertinente, o resultado é “sem evidência específica”,
+   nunca uma ficha montada com literatura de outro tema. */
+var GENERIC_EN = {};
+["detection","diagnosis","diagnostic","diagnostics","prediction","predicting","classification","treatment","treatments","clinical","patient","patients","health","healthcare","disease","diseases","automated","automatic","analysis","evaluation","assessment","management","early","model","models","system","systems","method","methods","approach","total","medical","medicine","care","study","studies","based","using","risk"].forEach(function(w){ GENERIC_EN[w]=1; });
+function normText(s){
+  var t = (s || "").toLowerCase();
+  if(t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, " ");
+  return t;
+}
+function coreTerms(query){
+  var all = (query || "").toLowerCase().split(/\s+/).filter(Boolean);
+  var strong = all.filter(function(w){ return w.length>=3 && !GENERIC_EN[w]; });
+  return { all:all, strong:strong };
+}
+function termHit(text, term){
+  if(text.indexOf(term) > -1) return true;
+  if(term.length>3 && term.charAt(term.length-1)==="s" && text.indexOf(term.slice(0,-1)) > -1) return true;
+  return false;
+}
+function isRelevantText(text, core){
+  if(!core.all.length) return true;
+  var hits = 0, strongHits = 0;
+  core.all.forEach(function(t){ if(termHit(text, t)){ hits++; if(core.strong.indexOf(t) > -1) strongHits++; } });
+  if(core.strong.length) return strongHits >= 1 || hits >= 2;
+  return hits >= 1;
+}
+function filterRelevant(papers, core){
+  return papers.filter(function(p){ return isRelevantText(normText((p.title || "")+" "+(p.abstract || "")), core); });
+}
+function filterRelevantTrials(studies, core){
+  return (studies || []).filter(function(s){
+    var pr = s.protocolSection || {}; var idm = pr.identificationModule || {};
+    return isRelevantText(normText((idm.briefTitle || "")+" "+(idm.officialTitle || "")), core);
+  });
+}
+
 function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML; }
 
 function fetchJSON(url, timeoutMs){
@@ -520,7 +774,7 @@ function searchOpenAlex(query, size){
 }
 /* Semantic Scholar — fonte alternativa (fallback) de artigos */
 function searchSemanticScholar(query, size){
-  var url = "https://api.semanticscholar.org/graph/v1/paper/search?query="+encodeURIComponent(query+" artificial intelligence")+"&limit="+(size||15)+"&fields=title,year,authors,journal,externalIds,publicationTypes,url,citationCount";
+  var url = "https://api.semanticscholar.org/graph/v1/paper/search?query="+encodeURIComponent(query+" artificial intelligence")+"&limit="+(size||15)+"&fields=title,year,authors,journal,externalIds,publicationTypes,url,citationCount,abstract";
   return fetchJSON(url).then(function(j){
     var list = j.data || [];
     var papers = list.map(function(p){
@@ -528,7 +782,7 @@ function searchSemanticScholar(query, size){
       var doi = (p.externalIds && p.externalIds.DOI) || "";
       var pmid = (p.externalIds && p.externalIds.PubMed) || "";
       var type = (p.publicationTypes && p.publicationTypes[0]) || "Artigo";
-      return { title:p.title||"Sem título", authors:authors.slice(0,90), year:p.year?String(p.year):"", journal:(p.journal && p.journal.name)||"", doi:doi, pmid:pmid, citations:(typeof p.citationCount==="number"?p.citationCount:null), type:cleanType(type, p.title||""), typeStr:(type+" "+(p.title||"")), link:paperLink(doi, pmid, p.url||"#"), source:"Semantic Scholar" };
+      return { title:p.title||"Sem título", authors:authors.slice(0,90), year:p.year?String(p.year):"", journal:(p.journal && p.journal.name)||"", doi:doi, pmid:pmid, citations:(typeof p.citationCount==="number"?p.citationCount:null), type:cleanType(type, p.title||""), typeStr:(type+" "+(p.title||"")), link:paperLink(doi, pmid, p.url||"#"), source:"Semantic Scholar", abstract:(p.abstract||"") };
     });
     return {papers:papers, failed:false};
   }).catch(function(e){ return {papers:[], failed:true, error:errMsg(e)}; });
@@ -560,7 +814,7 @@ function searchPubMed(query, size){
 }
 /* Crossref — fonte alternativa adicional (api.crossref.org), CORS aberto */
 function searchCrossref(query, size){
-  var url = "https://api.crossref.org/works?query="+encodeURIComponent(query+" artificial intelligence")+"&rows="+(size||15)+"&select=DOI,title,author,published,issued,type,container-title,is-referenced-by-count";
+  var url = "https://api.crossref.org/works?query="+encodeURIComponent(query+" artificial intelligence")+"&rows="+(size||15)+"&select=DOI,title,author,published,issued,type,container-title,is-referenced-by-count,abstract";
   return fetchJSON(url).then(function(j){
     var items = (j.message && j.message.items) || [];
     var papers = [];
@@ -570,7 +824,7 @@ function searchCrossref(query, size){
       var authors = (w.author || []).slice(0,6).map(function(a){ return ((a.given || "")+" "+(a.family || "")).trim(); }).filter(Boolean).join(", ");
       var dp = (w.published && w.published["date-parts"] && w.published["date-parts"][0]) || (w.issued && w.issued["date-parts"] && w.issued["date-parts"][0]);
       var type = (w.type === "journal-article") ? "Artigo" : (w.type || "Artigo");
-      papers.push({ title:title, authors:authors.slice(0,90), year:(dp && dp[0]) ? String(dp[0]) : "", journal:(w["container-title"] && w["container-title"][0]) || "", doi:w.DOI, pmid:"", citations:(typeof w["is-referenced-by-count"]==="number"?w["is-referenced-by-count"]:null), type:type, typeStr:type+" "+title, link:paperLink(w.DOI, "", "#"), source:"Crossref" });
+      papers.push({ title:title, authors:authors.slice(0,90), year:(dp && dp[0]) ? String(dp[0]) : "", journal:(w["container-title"] && w["container-title"][0]) || "", doi:w.DOI, pmid:"", citations:(typeof w["is-referenced-by-count"]==="number"?w["is-referenced-by-count"]:null), type:type, typeStr:type+" "+title, link:paperLink(w.DOI, "", "#"), source:"Crossref", abstract:((w.abstract || "").replace(/<[^>]+>/g, " ")) });
     });
     return {papers:papers, failed:false};
   }).catch(function(e){ return {papers:[], failed:true, error:errMsg(e)}; });
@@ -771,11 +1025,13 @@ $("sort-busca").addEventListener("change", function(){
 /* ---------- Evidências capturadas (snapshot) ----------
    Se nenhuma base responder ao vivo no navegador do visitante (bloqueio
    de rede/CORS do ambiente), temas frequentes ainda geram
-   a ficha a partir de evidências REAIS capturadas em 08/12/2026 do
-   Europe PMC e do ClinicalTrials.gov, com as mesmas consultas que a
-   análise ao vivo monta. A ficha avisa que está usando a captura. */
+   a ficha a partir de evidências REAIS capturadas do Europe PMC e do
+   ClinicalTrials.gov (08/12/2026; a captura de câncer de pele, de
+   10/12/2026, traz a data no campo date da entrada), com as mesmas
+   consultas que a análise ao vivo monta. A ficha avisa que está usando
+   a captura e indica a data dela. */
 var SNAPSHOT_DATE = "08/12/2026";
-var SNAPSHOT = [{"match":["tmtv","metabolic tumor volume","volume metabólico","volume metabolico"],"papers":[{"title":"From task-specific AI to multimodal foundation models in PET/CT: a readiness framework for clinical translation.","authors":"Muneer A, Saad MB, Xu H, Wu J.","year":"2026","journal":"Front Nucl Med","doi":"10.3389/fnume.2026.1956567","pmid":"42923220","type":"review-article; review; journal article"},{"title":"Prognostic Evidence for Artificial Intelligence-Derived PET Tumour-Burden Biomarkers in Cancer: A Systematic Review.","authors":"Byun SJ, Hwang Y, Kim HW, Choi B.","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16213564","pmid":"43028436","type":"review-article; review; journal article"},{"title":"Applications of artificial intelligence in nuclear medicine.","authors":"Kaiser L, Wendler T, Hardiansyah D, Hellwig D, Lohmann P, Nekolla S, Papp L, Ritt P, Shiya","year":"2026","journal":"Z Med Phys","doi":"10.1016/j.zemedi.2026.04.004","pmid":"42115011","type":"review-article; review; journal article"},{"title":"Biology- and decision-driven PET/CT for pancreatic masses: fluorodeoxyglucose, fibroblast activation protein-targeted, and somatostatin receptor imaging.","authors":"Banala M, Ezuddin S, Foley M.","year":"2026","journal":"Front Oncol","doi":"10.3389/fonc.2026.1947027","pmid":"43101045","type":"review-article; review; journal article"},{"title":"Supervised Volumetric Segmentation of White and Gray Matter from Brain Positron Emission Tomography Images Using Magnetic Resonance Labels.","authors":"Danesh K, Karimian A, Sharifian P, Arabi H.","year":"2026","journal":"J Med Signals Sens","doi":"10.4103/jmss.jmss_49_25","pmid":"42317412","type":"research-article; journal article"},{"title":"Future of radiotheranostics.","authors":"Al-Ibraheem A, Moghrabi S, Al-Houwari RM, Al-Qasem S, Abdulrahman M, Alzorgan N, Sohil Al-","year":"2026","journal":"BMJ Oncol","doi":"10.1136/bmjonc-2026-001073","pmid":"42445110","type":"review-article; review; journal article"},{"title":"Toward Integrated Clinical-Computational Nuclear Medicine.","authors":"Farhadi F, Esfahani SA, Yousefirizi F, Luo M, Fernandez PE, Sitek A, Sabet H, Saboury B, R","year":"2026","journal":"PET Clin","doi":"10.1016/j.cpet.2025.09.003","pmid":"41284557","type":"research-article; review; journal article"},{"title":"Critical review of partial volume correction methods in PET and SPECT imaging: benefits, pitfalls, challenges, and future outlook.","authors":"Azimi MS, Rahmim A, Arabi H, Sanaat A, Zeraatkar N, Bouchareb Y, Liu C, Alavi A, King M, B","year":"2026","journal":"Eur J Nucl Med Mol Imaging","doi":"10.1007/s00259-025-07612-5","pmid":"41188529","type":"review-article; review; journal article"},{"title":"Abstracts of AOCNMB and SNMICON 2025","authors":"","year":"2025","journal":"Indian J Nucl Med","doi":"","pmid":"","type":"abstract"},{"title":"Advancements in Targeted Radiopharmaceuticals: Innovations in Diagnosis and Therapy for Enhanced Cancer Management.","authors":"Shaikh MS, Kurhade RR, Siddiqui AAM, Majeed SSA, Webster TJ, Alam MI, Zia AW, Faiyazuddin ","year":"2026","journal":"Chembiochem","doi":"10.1002/cbic.202500676","pmid":"41342316","type":"review-article; review; journal article"},{"title":"ECR 2026 Book of Abstracts","authors":"","year":"2026","journal":"Insights Imaging","doi":"","pmid":"","type":"abstract"},{"title":"Extracting value from total-body PET/CT image data - the emerging role of artificial intelligence.","authors":"Shiyam Sundar LK, Gutschmayer S, Maenle M, Beyer T.","year":"2024","journal":"Cancer Imaging","doi":"10.1186/s40644-024-00684-w","pmid":"38605408","type":"review-article; review; journal article"}],"hitCount":72,"trialsTotal":4,"trials":[{"nct":"NCT05113576","title":"Combining Intratumoral Metabolic Heterogeneity and Dissemination Feature (Dmax) on 18F-FDG PET/CT Improves Prognosis Prediction in DLBCL","status":"COMPLETED"},{"nct":"NCT07767799","title":"Biological Analysis of MABs in NHL in a Translational Prospective Observational Study Within Italian Clinical Practice","status":"NOT_YET_RECRUITING"},{"nct":"NCT06268418","title":"Pre-therapeutic 68Ga-PSMA PET AI Based Dose Prediction for 177Lu-PSMA Targeted Radionuclide Therapy","status":"COMPLETED"},{"nct":"NCT04621604","title":"Evaluation of the Relationship Between Anti-PD-1 Exposure and Tumour VOLUME in Patients Treated for Classical HODgkin's Lymphoma","status":"TERMINATED"}]},{"match":["priorização de laudos","priorizacao de laudos","laudos de tomografia","tomografia de tórax","tomografia de torax","chest radiograph","chest computed tomography"],"papers":[{"title":"Artificial intelligence in spinal fracture imaging: from clinical application to translational promise.","authors":"Li Z, Tang C, Feng P, Wang X, Zhang H, Lan Y, Wang N.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1916223","pmid":"42923746","type":"review-article; review; journal article"},{"title":"Unique Opportunities and Challenges of Artificial Intelligence in Pediatric Imaging.","authors":"Gupta A, Agrawal A, Jana M.","year":"2026","journal":"Indian J Radiol Imaging","doi":"10.1055/s-0046-1827037","pmid":"42921648","type":"review-article; review; journal article"},{"title":"Selected Abstracts from the SIIM 2026 Annual Meeting of the Society for Imaging Informatics in Medicine (SIIM).","authors":"","year":"2026","journal":"J Imaging Inform Med","doi":"10.1007/s10278-026-02201-w","pmid":"42722951","type":"abstract; journal article"},{"title":"Machine learning in neuroradiology: Recent developments and applications.","authors":"Siderakis M, Velonakis G, Arkoudis NA.","year":"2026","journal":"World J Radiol","doi":"10.4329/wjr.123022","pmid":"42676934","type":"review-article; review; journal article"},{"title":"Can Artificial Intelligence Really Help? A Practicing Radiologist's Simplified Guide to AI, with a Critical Appraisal of the Use of AI in Cancer-Associated Thromboembolism.","authors":"Miao JH, Mohamed OAE, Straus C, Peters V, Miller E, Dawoud B, Brooks J, Megahed H, Hamimi ","year":"2026","journal":"Cancers (Basel)","doi":"10.3390/cancers18172753","pmid":"42738276","type":"review-article; review; journal article"},{"title":"Agentic artificial intelligence in radiology workflow: from image interpretation to report quality control","authors":"Yi W, Chen Y, Feng X, Xia T.","year":"","journal":"Front Med (Lausanne)","doi":"","pmid":"","type":"review-article; review; journal article"},{"title":"Artificial Intelligence in MSK Radiology: Current Applications, LLMs, Agentic AI, and Future Directions.","authors":"Chapala S, Gibson J, Chinniah P, Kiyawat V, Botchu R.","year":"2026","journal":"Indian J Radiol Imaging","doi":"10.1055/s-0046-1825800","pmid":"42921646","type":"review-article; review; journal article"},{"title":"Implementing Artificial Intelligence in Radiology: Design Thinking Road Map.","authors":"Monnaka VU, Andrade-Silva J, Szarf G, Lee HMH.","year":"2026","journal":"JMIR AI","doi":"10.2196/87360","pmid":"42054573","type":"research-article; journal article"},{"title":"Defensive medicine and advanced imaging overuse in emergency departments: A focused review of imaging stewardship and overcrowding.","authors":"Kudu E, Hizli N, Danış F, Altun M.","year":"2026","journal":"World J Radiol","doi":"10.4329/wjr.127912","pmid":"42964695","type":"review-article; review; journal article"},{"title":"Emergency medicine literature in the Web of Science category \"emergency medicine\": A bibliometric analysis (1980-2024).","authors":"Aykut A, Günsoy E, Yıldırım C, Öncül MV.","year":"2026","journal":"Turk J Emerg Med","doi":"10.4103/tjem.tjem_481_25","pmid":"42964890","type":"research-article; journal article"},{"title":"Artificial Intelligence in Healthcare: From Predictive Models to Generative, Multimodal, and Agentic AI.","authors":"Baydili İ, Tasci B, Tasci G, Dogan S, Tuncer T.","year":"2026","journal":"Bioengineering (Basel)","doi":"10.3390/bioengineering13101175","pmid":"42939030","type":"review-article; review; journal article"},{"title":"Artificial Intelligence Across the Radiology Workflow: A Nine-Stage Narrative Review.","authors":"Chendeb El Rai M, Beya Far A, Darweesh M, Dhou S, Aburaed N, El Rai S, ElKhazendar M, Ella","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16101485","pmid":"42196850","type":"review-article; review; journal article"}],"hitCount":238,"trialsTotal":0,"trials":[]},{"match":["retinopatia","retinopathy"],"papers":[{"title":"Advances in Multimodal Imaging and Artificial Intelligence for the Diagnosis and Management of Diabetic Retinopathy: From Biomarkers to Personalized Care.","authors":"Menna F, Meduri A, Lupo S, Luca L, Baldascino A, Vingolo EM.","year":"2026","journal":"Medicina (Kaunas)","doi":"10.3390/medicina62112099","pmid":"43091496","type":"review-article; review; journal article"},{"title":"Artificial intelligence in ischemic retinopathy: from diagnostic and predictive performance to clinical translation.","authors":"Alexandre FJ, Brokemond AJ, Amamoo R, Ajisegiri SB, Bailey B, Martin PM, Jadeja RN, Thouna","year":"2026","journal":"Front Artif Intell","doi":"10.3389/frai.2026.1994986","pmid":"43121611","type":"review-article; review; journal article"},{"title":"Artificial intelligence-driven diabetic retinopathy research: mapping the evolution, coupling, and global collaboration landscape (1996-2026).","authors":"He Y, Li D, Li D, Ma Y, Huang W.","year":"2026","journal":"Front Endocrinol (Lausanne)","doi":"10.3389/fendo.2026.1935040","pmid":"42787243","type":"research-article; review; journal article"},{"title":"Artificial intelligence in ophthalmology: From diagnostic accuracy to clinical application.","authors":"Zeppieri M, Capobianco M, Visalli F, Khouyyi M, Musa M, Avitabile A, Leandro I, Giglio R, ","year":"2026","journal":"World J Methodol","doi":"10.5662/wjm.115265","pmid":"42626053","type":"review-article; review; journal article"},{"title":"Current Trends in AI and Eye Disease Diagnostics.","authors":"Cruz MJ, Limaye S, Christopher M.","year":"2026","journal":"Ophthalmic Physiol Opt","doi":"10.1007/s44402-026-00193-2","pmid":"42806246","type":"review-article; review; journal article"},{"title":"Why aren't we using AI in eye clinics? A systematic review of barriers and solutions in AI-based fundus image diagnostics for ocular diseases.","authors":"Shehryar T, Fazal ZZ, Salam AA, Varada S, Jabran F, Akram MU.","year":"2026","journal":"Int J Ophthalmol","doi":"10.18240/ijo.2026.09.17","pmid":"42639196","type":"review-article; review; journal article"},{"title":"A Review of the Use of Artificial Intelligence in Ophthalmology Imaging: Approximation to Ocular Histopathology.","authors":"Hathaway JT, Stagner AM.","year":"2026","journal":"APMIS","doi":"10.1111/apm.70253","pmid":"42681550","type":"review-article; review; journal article"},{"title":"Performance Assessment of an Artificial Intelligence System Used for Case Detection in a Large Community-based Diabetic Retinopathy Screening Program: A Retrospective Diagnostic Accuracy Validation Study.","authors":"Eduardo MKD, Pajarillo JR.","year":"2026","journal":"Acta Med Philipp","doi":"10.47895/amp.v60i17.13381","pmid":"42952879","type":"research-article; journal article"},{"title":"Teleophthalmology and Remote Eye Care: A Bibliometric Analysis of the 50 Most Highly Cited Articles From 2000 to 2025.","authors":"Alshahrani NK, Alqudihi MB, Aboajmah AW, Alsubaie AR, Akram MA, Alghamdi TS, Alamri A.","year":"2026","journal":"Cureus","doi":"10.7759/cureus.112827","pmid":"42605336","type":"review-article; review; journal article"},{"title":"Systemic Diseases and the Eye: A Translational Perspective on Diabetes.","authors":"Capobianco M, Zeppieri M, Nicolosi SG, Castellino N, Cappellani F, Gattazzo I, Gagliano C.","year":"2026","journal":"Chronic Dis Transl Med","doi":"10.1002/cdt3.70071","pmid":"42851999","type":"review-article; review; journal article"},{"title":"Retinal Vasculature as a Non-Invasive Window for Preeclampsia Prediction and Assessment: From Fundoscopy to Artificial Intelligence-Assisted Retinal Imaging.","authors":"Baroutis D, Fanaki M, Koukoumpanis K, Fragiskos I, Sindos N, Sindos M, Theodora M, Pergial","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16213676","pmid":"43028547","type":"review-article; review; journal article"},{"title":"A decade of artificial intelligence research in ophthalmology: Global trends and transferable insights for medical AI.","authors":"Fan Z, Qin Y, Chen L, Yuan J, Xiong Z, Chen X, Lai S, Tham YC, Sheng B, Wang X, Grzybowski","year":"2026","journal":"PLOS Digit Health","doi":"10.1371/journal.pdig.0001347","pmid":"42640898","type":"research-article; journal article"}],"hitCount":778,"trialsTotal":35,"trials":[{"nct":"NCT05752045","title":"OphtAI Diagnostic Performance Validation for Automated Screening of Eye Diseases","status":"UNKNOWN"},{"nct":"NCT05704491","title":"AI Screening for Diabetic Retinopathy","status":"RECRUITING"},{"nct":"NCT07135570","title":"\"My Eyes, My Light\": Amar Chokh, Amar Alo","status":"RECRUITING"},{"nct":"NCT05471986","title":"Multicenter Diagnostic Clinical Performance Study For Automated Detection of Diabetic Retinopathy","status":"UNKNOWN"}]},{"match":["sepse","sepsis"],"papers":[{"title":"Artificial Intelligence in Intensive Care: From Clinical Applications to Ethical and Medico-Legal Challenges.","authors":"de Lazzaro F, Barletta G, Magnanimi E, Cirillo B, Frati P, Marinelli E, Pugliese F, De Pao","year":"2026","journal":"Healthcare (Basel)","doi":"10.3390/healthcare14203382","pmid":"42940427","type":"review-article; review; journal article"},{"title":"Early Risk Stratification of Severe Trauma in the Emergency Department: Integrating Clinical Scoring Systems, Dynamic Biomarkers, and Artificial Intelligence-A Narrative Review.","authors":"Sun X, Han J, Ni J, Shen Y.","year":"2026","journal":"Ther Clin Risk Manag","doi":"10.2147/tcrm.s619371","pmid":"42708063","type":"review-article; review; journal article"},{"title":"Integration, challenges, and future of artificial intelligence in critical care medicine: comprehensive applications from predictive models to clinical integration.","authors":"Ji Q, Wu Y, Yang M, Liu J, Zhang X, Lin Y, Hu W.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1874474","pmid":"42564754","type":"review-article; review; journal article"},{"title":"Development and Validation of an Interpretable Machine Learning Model to Predict Mortality in Patients With Sepsis-Induced Coagulopathy: Multicenter Cohort Study.","authors":"Sun J, Wang J, Dong Y, Liu J, Ding Y, Fan S, Chen D, Shou S.","year":"2026","journal":"JMIR Med Inform","doi":"10.2196/90285","pmid":"42766803","type":"research-article; validation study; multicenter study; journal article"},{"title":"Artificial Intelligence in Predicting Mortality Risk for Critically Ill Children in Pediatric Intensive Care Units: A Systematic Review.","authors":"Ahmadizadeh SN, Shamsi H, Izadi N, Dabbagh A, Ebrahimi M, Shahrabi M, Shabani F.","year":"2026","journal":"Health Sci Rep","doi":"10.1002/hsr2.72205","pmid":"42088659","type":"review-article; review; journal article"},{"title":"Association Between Early Nucleated Red Blood Cell Percentage and 28-Day Mortality in Adult ICU Patients With Sepsis: A Retrospective Cohort Study.","authors":"Zhang Y, Chen H, Xie Y, Li X.","year":"2026","journal":"J Cell Mol Med","doi":"10.1111/jcmm.71462","pmid":"43035408","type":"research-article; journal article"},{"title":"Early prediction of clinical deterioration in older adults with suspected infection admitted from the emergency department to general wards: a multicenter machine learning study.","authors":"Hung YL, Cheng CY, Hsu TY, Hsu TH, Lin CR, Chiu IM, Kung CT, Cheng CY.","year":"2026","journal":"BMC Geriatr","doi":"10.1186/s12877-026-08161-8","pmid":"43058499","type":"research-article; multicenter study; journal article"},{"title":"Systems Bioengineering of Septic Shock Metabolism: Citrulline, β-Hydroxybutyrate and Plasma Biomarker-Based Phenotyping.","authors":"Azamfirei L, Cehan VD, Cehan AR, Pui MC, Lazar A.","year":"2026","journal":"Biomolecules","doi":"10.3390/biom16081189","pmid":"42650855","type":"review-article; review; journal article"},{"title":"Development and internal validation of triage-stage prediction models for short-term critical outcomes among adult emergency department patients entering observation or hospital-based care: a retrospective study.","authors":"Wu M, Liu Y, Zhou C, Li J.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1921692","pmid":"42908943","type":"research-article; journal article"},{"title":"Development and validation of a prognostic prediction model for elderly patients with sepsis-associated acute kidney injury based on interpretable machine learning","authors":"Zhang N, Wang J, Ma Q, Tian J, Zhou W.","year":"","journal":"Front Med (Lausanne)","doi":"","pmid":"","type":"research-article; journal article"},{"title":"Management and Prediction of Acute Pancreatitis Severity Using AI: A Surgical Perspective.","authors":"Dumitrascu I, Zarnescu NO, Marchegiani G, Ilie A, Zarnescu EC, Costea RV.","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16091350","pmid":"42122053","type":"review-article; review; journal article"},{"title":"Time-Series modeling for predicting mortality risk in intensive care unit patients with pulmonary inflammation.","authors":"Zhai Y, Xu R, Lu H, Lv S, Mo L.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1852032","pmid":"42755582","type":"research-article; journal article"}],"hitCount":1244,"trialsTotal":9,"trials":[{"nct":"NCT05584098","title":"MEWS, qSOFA and Physiological Parameters Combination in the Emergency Room","status":"COMPLETED"},{"nct":"NCT05985057","title":"A Novel Approach to Antimicrobial Resistance: Machine Learning Predictions for Carbapenem-Resistant Klebsiella in ICUs","status":"COMPLETED"},{"nct":"NCT07047768","title":"Artificial Intelligence for Respiratory Infections SEverity Prediction","status":"ACTIVE_NOT_RECRUITING"},{"nct":"NCT06779617","title":"UMMS Sepsis Early Prediction Score (SEPSys) and RESCUE Score Combined Clinical Trial","status":"RECRUITING"}]},{"match":["pólipo","polipo","colonoscopia","colonoscopy","polyp"],"papers":[{"title":"Artificial Intelligence for Colorectal Cancer Diagnosis: A Comprehensive Survey of Modalities, Frameworks, and Clinical Tasks.","authors":"El-Mosalamy B, Balaha HM, El-Moursi S, Gondim D, Lweesy K, Yousaf J, Ghazal M, El-Baz A.","year":"2026","journal":"Cancers (Basel)","doi":"10.3390/cancers18213522","pmid":"43026843","type":"review-article; review; journal article"},{"title":"Deep Learning-Based Detection of Sessile Serrated Lesions in Colonoscopy Images: Optimization of a YOLOv3 Framework With Mucus Cap Feature Enhancement for Sessile Serrated Lesion Detection.","authors":"Lu H, Jiang P, Chen T, Hu Q, Wu J, Deng X, Ge M, Weng T, Zhang L, Guo W, Chen X, Xu F.","year":"2026","journal":"J Gastroenterol Hepatol","doi":"10.1111/jgh.70712","pmid":"42844151","type":"journal article"},{"title":"The Role of Computational Models in the Detection of Colorectal Carcinoma and Precancerous Lesions.","authors":"Zivic J, Jakovljevic S, Zivic M, Rancic A, Radojevic D, Maksic M, Ilic I, Milutinovic N, M","year":"2026","journal":"Int J Mol Sci","doi":"10.3390/ijms27177943","pmid":"42737839","type":"review-article; review; journal article"},{"title":"Artificial intelligence in colonoscopy for colorectal cancer prevention: a comprehensive narrative review of technology, evidence and clinical implementation.","authors":"Sharma A, Kumar H, Sisodia R, Bharadwaj HR, Mohamed I, Alsakarneh S, Hayat U, Sonaiya S, D","year":"2026","journal":"Transl Gastroenterol Hepatol","doi":"10.21037/tgh-2026-0069","pmid":"42866421","type":"review-article; review; journal article"},{"title":"Human-machine collaboration in colorectal cancer screening: a narrative review of artificial intelligence-assisted colonoscopy.","authors":"Zhang C, Liu J, Zhang Z, Yu L.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1824724","pmid":"42500530","type":"review-article; review; journal article"},{"title":"Development of a Novel Real-Time Computer-Assisted Colonoscopy Diagnostic Tool for Colorectal Neoplasia and Cancer to Enable Personalized Patient Management: Protocol for a Multicenter Proof-of-Concept Study.","authors":"Olabintan O, Brunori A, Halvorsen N, Andersen N, Zubiaurre VG, Mirzaei M, Pedersen ID, D'A","year":"2026","journal":"JMIR Res Protoc","doi":"10.2196/77277","pmid":"42905971","type":"research-article; multicenter study; journal article"},{"title":"Artificial Intelligence and AI-Adjacent Digital Technologies in Nursing Practice Within Gastroenterology: A Scoping Review of Current Applications, Challenges, and Future Directions.","authors":"Barros S, Carvalho A, Macedo G, Ferreira JC, Mascarenhas M.","year":"2026","journal":"Nurs Rep","doi":"10.3390/nursrep16100357","pmid":"42931330","type":"review-article; review; journal article"},{"title":"Artificial Intelligence in Gastroenterology: Towards Explainable, Generalisable and Clinically Actionable Decision Support.","authors":"Baydili İ, Tasci B, Dogan S, Tuncer T.","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16193182","pmid":"42882337","type":"review-article; review; journal article"},{"title":"Advances in Artificial Intelligence for Gastrointestinal Endoscopy: 2026 Update.","authors":"Lopez Dominici F, Wallace MB.","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16142248","pmid":"42510111","type":"review-article; review; journal article"},{"title":"Beyond diagnostic accuracy: navigating the artificial intelligence data tsunami toward value-based implementation in gastroenterology","authors":"Ekmektzoglou K, Rokkas T.","year":"","journal":"Front Artif Intell","doi":"","pmid":"","type":"review-article; review; journal article"},{"title":"The role of artificial intelligence in gastroenterology: current perspectives and future directions-narrative review.","authors":"Gangwani MK, Priyanka F, Irfan O, Hasan F, Gilani J, Sadiq MW, Pinnam BSM, Ali H, Dahiya D","year":"2026","journal":"Transl Gastroenterol Hepatol","doi":"10.21037/tgh-25-10","pmid":"41675336","type":"review-article; review; journal article"},{"title":"Artificial Intelligence in Gastrointestinal Endoscopy: Current Advances, Clinical Integration, and Future Directions: A Narrative Review.","authors":"Yagnik VD, Choudhary PR, Garg P.","year":"2026","journal":"Clin Exp Gastroenterol","doi":"10.2147/ceg.s573930","pmid":"41913726","type":"review-article; review; journal article"}],"hitCount":1083,"trialsTotal":30,"trials":[{"nct":"NCT06062095","title":"Computer Aided Diagnosis (CADx) for Colorectal Polyps Resect-and-Discard Strategy","status":"ACTIVE_NOT_RECRUITING"},{"nct":"NCT04607083","title":"Impact of Computer-aided Optical Diagnosis (CAD) in Predicting Histology of Diminutive Rectosigmoid Polyps: a Multicenter Prospective Trial (ABC Study).","status":"COMPLETED"},{"nct":"NCT06799793","title":"Artificial Intelligence-based Screening Models for Prevention and Early Detection of Colorectal Cancer","status":"RECRUITING"},{"nct":"NCT04691401","title":"Impact of Artificial Intelligence (AI) on Adenoma Detection During Colonoscopy in FIT+ Patients.","status":"COMPLETED"}]}];
+var SNAPSHOT = [{"match":["tmtv","metabolic tumor volume","volume metabólico","volume metabolico"],"papers":[{"title":"From task-specific AI to multimodal foundation models in PET/CT: a readiness framework for clinical translation.","authors":"Muneer A, Saad MB, Xu H, Wu J.","year":"2026","journal":"Front Nucl Med","doi":"10.3389/fnume.2026.1956567","pmid":"42923220","type":"review-article; review; journal article"},{"title":"Prognostic Evidence for Artificial Intelligence-Derived PET Tumour-Burden Biomarkers in Cancer: A Systematic Review.","authors":"Byun SJ, Hwang Y, Kim HW, Choi B.","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16213564","pmid":"43028436","type":"review-article; review; journal article"},{"title":"Applications of artificial intelligence in nuclear medicine.","authors":"Kaiser L, Wendler T, Hardiansyah D, Hellwig D, Lohmann P, Nekolla S, Papp L, Ritt P, Shiya","year":"2026","journal":"Z Med Phys","doi":"10.1016/j.zemedi.2026.04.004","pmid":"42115011","type":"review-article; review; journal article"},{"title":"Biology- and decision-driven PET/CT for pancreatic masses: fluorodeoxyglucose, fibroblast activation protein-targeted, and somatostatin receptor imaging.","authors":"Banala M, Ezuddin S, Foley M.","year":"2026","journal":"Front Oncol","doi":"10.3389/fonc.2026.1947027","pmid":"43101045","type":"review-article; review; journal article"},{"title":"Supervised Volumetric Segmentation of White and Gray Matter from Brain Positron Emission Tomography Images Using Magnetic Resonance Labels.","authors":"Danesh K, Karimian A, Sharifian P, Arabi H.","year":"2026","journal":"J Med Signals Sens","doi":"10.4103/jmss.jmss_49_25","pmid":"42317412","type":"research-article; journal article"},{"title":"Future of radiotheranostics.","authors":"Al-Ibraheem A, Moghrabi S, Al-Houwari RM, Al-Qasem S, Abdulrahman M, Alzorgan N, Sohil Al-","year":"2026","journal":"BMJ Oncol","doi":"10.1136/bmjonc-2026-001073","pmid":"42445110","type":"review-article; review; journal article"},{"title":"Toward Integrated Clinical-Computational Nuclear Medicine.","authors":"Farhadi F, Esfahani SA, Yousefirizi F, Luo M, Fernandez PE, Sitek A, Sabet H, Saboury B, R","year":"2026","journal":"PET Clin","doi":"10.1016/j.cpet.2025.09.003","pmid":"41284557","type":"research-article; review; journal article"},{"title":"Critical review of partial volume correction methods in PET and SPECT imaging: benefits, pitfalls, challenges, and future outlook.","authors":"Azimi MS, Rahmim A, Arabi H, Sanaat A, Zeraatkar N, Bouchareb Y, Liu C, Alavi A, King M, B","year":"2026","journal":"Eur J Nucl Med Mol Imaging","doi":"10.1007/s00259-025-07612-5","pmid":"41188529","type":"review-article; review; journal article"},{"title":"Abstracts of AOCNMB and SNMICON 2025","authors":"","year":"2025","journal":"Indian J Nucl Med","doi":"","pmid":"","type":"abstract"},{"title":"Advancements in Targeted Radiopharmaceuticals: Innovations in Diagnosis and Therapy for Enhanced Cancer Management.","authors":"Shaikh MS, Kurhade RR, Siddiqui AAM, Majeed SSA, Webster TJ, Alam MI, Zia AW, Faiyazuddin ","year":"2026","journal":"Chembiochem","doi":"10.1002/cbic.202500676","pmid":"41342316","type":"review-article; review; journal article"},{"title":"ECR 2026 Book of Abstracts","authors":"","year":"2026","journal":"Insights Imaging","doi":"","pmid":"","type":"abstract"},{"title":"Extracting value from total-body PET/CT image data - the emerging role of artificial intelligence.","authors":"Shiyam Sundar LK, Gutschmayer S, Maenle M, Beyer T.","year":"2024","journal":"Cancer Imaging","doi":"10.1186/s40644-024-00684-w","pmid":"38605408","type":"review-article; review; journal article"}],"hitCount":72,"trialsTotal":4,"trials":[{"nct":"NCT05113576","title":"Combining Intratumoral Metabolic Heterogeneity and Dissemination Feature (Dmax) on 18F-FDG PET/CT Improves Prognosis Prediction in DLBCL","status":"COMPLETED"},{"nct":"NCT07767799","title":"Biological Analysis of MABs in NHL in a Translational Prospective Observational Study Within Italian Clinical Practice","status":"NOT_YET_RECRUITING"},{"nct":"NCT06268418","title":"Pre-therapeutic 68Ga-PSMA PET AI Based Dose Prediction for 177Lu-PSMA Targeted Radionuclide Therapy","status":"COMPLETED"},{"nct":"NCT04621604","title":"Evaluation of the Relationship Between Anti-PD-1 Exposure and Tumour VOLUME in Patients Treated for Classical HODgkin's Lymphoma","status":"TERMINATED"}]},{"match":["priorização de laudos","priorizacao de laudos","laudos de tomografia","tomografia de tórax","tomografia de torax","chest radiograph","chest computed tomography"],"papers":[{"title":"Artificial intelligence in spinal fracture imaging: from clinical application to translational promise.","authors":"Li Z, Tang C, Feng P, Wang X, Zhang H, Lan Y, Wang N.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1916223","pmid":"42923746","type":"review-article; review; journal article"},{"title":"Unique Opportunities and Challenges of Artificial Intelligence in Pediatric Imaging.","authors":"Gupta A, Agrawal A, Jana M.","year":"2026","journal":"Indian J Radiol Imaging","doi":"10.1055/s-0046-1827037","pmid":"42921648","type":"review-article; review; journal article"},{"title":"Selected Abstracts from the SIIM 2026 Annual Meeting of the Society for Imaging Informatics in Medicine (SIIM).","authors":"","year":"2026","journal":"J Imaging Inform Med","doi":"10.1007/s10278-026-02201-w","pmid":"42722951","type":"abstract; journal article"},{"title":"Machine learning in neuroradiology: Recent developments and applications.","authors":"Siderakis M, Velonakis G, Arkoudis NA.","year":"2026","journal":"World J Radiol","doi":"10.4329/wjr.123022","pmid":"42676934","type":"review-article; review; journal article"},{"title":"Can Artificial Intelligence Really Help? A Practicing Radiologist's Simplified Guide to AI, with a Critical Appraisal of the Use of AI in Cancer-Associated Thromboembolism.","authors":"Miao JH, Mohamed OAE, Straus C, Peters V, Miller E, Dawoud B, Brooks J, Megahed H, Hamimi ","year":"2026","journal":"Cancers (Basel)","doi":"10.3390/cancers18172753","pmid":"42738276","type":"review-article; review; journal article"},{"title":"Agentic artificial intelligence in radiology workflow: from image interpretation to report quality control","authors":"Yi W, Chen Y, Feng X, Xia T.","year":"","journal":"Front Med (Lausanne)","doi":"","pmid":"","type":"review-article; review; journal article"},{"title":"Artificial Intelligence in MSK Radiology: Current Applications, LLMs, Agentic AI, and Future Directions.","authors":"Chapala S, Gibson J, Chinniah P, Kiyawat V, Botchu R.","year":"2026","journal":"Indian J Radiol Imaging","doi":"10.1055/s-0046-1825800","pmid":"42921646","type":"review-article; review; journal article"},{"title":"Implementing Artificial Intelligence in Radiology: Design Thinking Road Map.","authors":"Monnaka VU, Andrade-Silva J, Szarf G, Lee HMH.","year":"2026","journal":"JMIR AI","doi":"10.2196/87360","pmid":"42054573","type":"research-article; journal article"},{"title":"Defensive medicine and advanced imaging overuse in emergency departments: A focused review of imaging stewardship and overcrowding.","authors":"Kudu E, Hizli N, Danış F, Altun M.","year":"2026","journal":"World J Radiol","doi":"10.4329/wjr.127912","pmid":"42964695","type":"review-article; review; journal article"},{"title":"Emergency medicine literature in the Web of Science category \"emergency medicine\": A bibliometric analysis (1980-2024).","authors":"Aykut A, Günsoy E, Yıldırım C, Öncül MV.","year":"2026","journal":"Turk J Emerg Med","doi":"10.4103/tjem.tjem_481_25","pmid":"42964890","type":"research-article; journal article"},{"title":"Artificial Intelligence in Healthcare: From Predictive Models to Generative, Multimodal, and Agentic AI.","authors":"Baydili İ, Tasci B, Tasci G, Dogan S, Tuncer T.","year":"2026","journal":"Bioengineering (Basel)","doi":"10.3390/bioengineering13101175","pmid":"42939030","type":"review-article; review; journal article"},{"title":"Artificial Intelligence Across the Radiology Workflow: A Nine-Stage Narrative Review.","authors":"Chendeb El Rai M, Beya Far A, Darweesh M, Dhou S, Aburaed N, El Rai S, ElKhazendar M, Ella","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16101485","pmid":"42196850","type":"review-article; review; journal article"}],"hitCount":238,"trialsTotal":0,"trials":[]},{"match":["retinopatia","retinopathy"],"papers":[{"title":"Advances in Multimodal Imaging and Artificial Intelligence for the Diagnosis and Management of Diabetic Retinopathy: From Biomarkers to Personalized Care.","authors":"Menna F, Meduri A, Lupo S, Luca L, Baldascino A, Vingolo EM.","year":"2026","journal":"Medicina (Kaunas)","doi":"10.3390/medicina62112099","pmid":"43091496","type":"review-article; review; journal article"},{"title":"Artificial intelligence in ischemic retinopathy: from diagnostic and predictive performance to clinical translation.","authors":"Alexandre FJ, Brokemond AJ, Amamoo R, Ajisegiri SB, Bailey B, Martin PM, Jadeja RN, Thouna","year":"2026","journal":"Front Artif Intell","doi":"10.3389/frai.2026.1994986","pmid":"43121611","type":"review-article; review; journal article"},{"title":"Artificial intelligence-driven diabetic retinopathy research: mapping the evolution, coupling, and global collaboration landscape (1996-2026).","authors":"He Y, Li D, Li D, Ma Y, Huang W.","year":"2026","journal":"Front Endocrinol (Lausanne)","doi":"10.3389/fendo.2026.1935040","pmid":"42787243","type":"research-article; review; journal article"},{"title":"Artificial intelligence in ophthalmology: From diagnostic accuracy to clinical application.","authors":"Zeppieri M, Capobianco M, Visalli F, Khouyyi M, Musa M, Avitabile A, Leandro I, Giglio R, ","year":"2026","journal":"World J Methodol","doi":"10.5662/wjm.115265","pmid":"42626053","type":"review-article; review; journal article"},{"title":"Current Trends in AI and Eye Disease Diagnostics.","authors":"Cruz MJ, Limaye S, Christopher M.","year":"2026","journal":"Ophthalmic Physiol Opt","doi":"10.1007/s44402-026-00193-2","pmid":"42806246","type":"review-article; review; journal article"},{"title":"Why aren't we using AI in eye clinics? A systematic review of barriers and solutions in AI-based fundus image diagnostics for ocular diseases.","authors":"Shehryar T, Fazal ZZ, Salam AA, Varada S, Jabran F, Akram MU.","year":"2026","journal":"Int J Ophthalmol","doi":"10.18240/ijo.2026.09.17","pmid":"42639196","type":"review-article; review; journal article"},{"title":"A Review of the Use of Artificial Intelligence in Ophthalmology Imaging: Approximation to Ocular Histopathology.","authors":"Hathaway JT, Stagner AM.","year":"2026","journal":"APMIS","doi":"10.1111/apm.70253","pmid":"42681550","type":"review-article; review; journal article"},{"title":"Performance Assessment of an Artificial Intelligence System Used for Case Detection in a Large Community-based Diabetic Retinopathy Screening Program: A Retrospective Diagnostic Accuracy Validation Study.","authors":"Eduardo MKD, Pajarillo JR.","year":"2026","journal":"Acta Med Philipp","doi":"10.47895/amp.v60i17.13381","pmid":"42952879","type":"research-article; journal article"},{"title":"Teleophthalmology and Remote Eye Care: A Bibliometric Analysis of the 50 Most Highly Cited Articles From 2000 to 2025.","authors":"Alshahrani NK, Alqudihi MB, Aboajmah AW, Alsubaie AR, Akram MA, Alghamdi TS, Alamri A.","year":"2026","journal":"Cureus","doi":"10.7759/cureus.112827","pmid":"42605336","type":"review-article; review; journal article"},{"title":"Systemic Diseases and the Eye: A Translational Perspective on Diabetes.","authors":"Capobianco M, Zeppieri M, Nicolosi SG, Castellino N, Cappellani F, Gattazzo I, Gagliano C.","year":"2026","journal":"Chronic Dis Transl Med","doi":"10.1002/cdt3.70071","pmid":"42851999","type":"review-article; review; journal article"},{"title":"Retinal Vasculature as a Non-Invasive Window for Preeclampsia Prediction and Assessment: From Fundoscopy to Artificial Intelligence-Assisted Retinal Imaging.","authors":"Baroutis D, Fanaki M, Koukoumpanis K, Fragiskos I, Sindos N, Sindos M, Theodora M, Pergial","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16213676","pmid":"43028547","type":"review-article; review; journal article"},{"title":"A decade of artificial intelligence research in ophthalmology: Global trends and transferable insights for medical AI.","authors":"Fan Z, Qin Y, Chen L, Yuan J, Xiong Z, Chen X, Lai S, Tham YC, Sheng B, Wang X, Grzybowski","year":"2026","journal":"PLOS Digit Health","doi":"10.1371/journal.pdig.0001347","pmid":"42640898","type":"research-article; journal article"}],"hitCount":778,"trialsTotal":35,"trials":[{"nct":"NCT05752045","title":"OphtAI Diagnostic Performance Validation for Automated Screening of Eye Diseases","status":"UNKNOWN"},{"nct":"NCT05704491","title":"AI Screening for Diabetic Retinopathy","status":"RECRUITING"},{"nct":"NCT07135570","title":"\"My Eyes, My Light\": Amar Chokh, Amar Alo","status":"RECRUITING"},{"nct":"NCT05471986","title":"Multicenter Diagnostic Clinical Performance Study For Automated Detection of Diabetic Retinopathy","status":"UNKNOWN"}]},{"match":["sepse","sepsis"],"papers":[{"title":"Artificial Intelligence in Intensive Care: From Clinical Applications to Ethical and Medico-Legal Challenges.","authors":"de Lazzaro F, Barletta G, Magnanimi E, Cirillo B, Frati P, Marinelli E, Pugliese F, De Pao","year":"2026","journal":"Healthcare (Basel)","doi":"10.3390/healthcare14203382","pmid":"42940427","type":"review-article; review; journal article"},{"title":"Early Risk Stratification of Severe Trauma in the Emergency Department: Integrating Clinical Scoring Systems, Dynamic Biomarkers, and Artificial Intelligence-A Narrative Review.","authors":"Sun X, Han J, Ni J, Shen Y.","year":"2026","journal":"Ther Clin Risk Manag","doi":"10.2147/tcrm.s619371","pmid":"42708063","type":"review-article; review; journal article"},{"title":"Integration, challenges, and future of artificial intelligence in critical care medicine: comprehensive applications from predictive models to clinical integration.","authors":"Ji Q, Wu Y, Yang M, Liu J, Zhang X, Lin Y, Hu W.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1874474","pmid":"42564754","type":"review-article; review; journal article"},{"title":"Development and Validation of an Interpretable Machine Learning Model to Predict Mortality in Patients With Sepsis-Induced Coagulopathy: Multicenter Cohort Study.","authors":"Sun J, Wang J, Dong Y, Liu J, Ding Y, Fan S, Chen D, Shou S.","year":"2026","journal":"JMIR Med Inform","doi":"10.2196/90285","pmid":"42766803","type":"research-article; validation study; multicenter study; journal article"},{"title":"Artificial Intelligence in Predicting Mortality Risk for Critically Ill Children in Pediatric Intensive Care Units: A Systematic Review.","authors":"Ahmadizadeh SN, Shamsi H, Izadi N, Dabbagh A, Ebrahimi M, Shahrabi M, Shabani F.","year":"2026","journal":"Health Sci Rep","doi":"10.1002/hsr2.72205","pmid":"42088659","type":"review-article; review; journal article"},{"title":"Association Between Early Nucleated Red Blood Cell Percentage and 28-Day Mortality in Adult ICU Patients With Sepsis: A Retrospective Cohort Study.","authors":"Zhang Y, Chen H, Xie Y, Li X.","year":"2026","journal":"J Cell Mol Med","doi":"10.1111/jcmm.71462","pmid":"43035408","type":"research-article; journal article"},{"title":"Early prediction of clinical deterioration in older adults with suspected infection admitted from the emergency department to general wards: a multicenter machine learning study.","authors":"Hung YL, Cheng CY, Hsu TY, Hsu TH, Lin CR, Chiu IM, Kung CT, Cheng CY.","year":"2026","journal":"BMC Geriatr","doi":"10.1186/s12877-026-08161-8","pmid":"43058499","type":"research-article; multicenter study; journal article"},{"title":"Systems Bioengineering of Septic Shock Metabolism: Citrulline, β-Hydroxybutyrate and Plasma Biomarker-Based Phenotyping.","authors":"Azamfirei L, Cehan VD, Cehan AR, Pui MC, Lazar A.","year":"2026","journal":"Biomolecules","doi":"10.3390/biom16081189","pmid":"42650855","type":"review-article; review; journal article"},{"title":"Development and internal validation of triage-stage prediction models for short-term critical outcomes among adult emergency department patients entering observation or hospital-based care: a retrospective study.","authors":"Wu M, Liu Y, Zhou C, Li J.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1921692","pmid":"42908943","type":"research-article; journal article"},{"title":"Development and validation of a prognostic prediction model for elderly patients with sepsis-associated acute kidney injury based on interpretable machine learning","authors":"Zhang N, Wang J, Ma Q, Tian J, Zhou W.","year":"","journal":"Front Med (Lausanne)","doi":"","pmid":"","type":"research-article; journal article"},{"title":"Management and Prediction of Acute Pancreatitis Severity Using AI: A Surgical Perspective.","authors":"Dumitrascu I, Zarnescu NO, Marchegiani G, Ilie A, Zarnescu EC, Costea RV.","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16091350","pmid":"42122053","type":"review-article; review; journal article"},{"title":"Time-Series modeling for predicting mortality risk in intensive care unit patients with pulmonary inflammation.","authors":"Zhai Y, Xu R, Lu H, Lv S, Mo L.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1852032","pmid":"42755582","type":"research-article; journal article"}],"hitCount":1244,"trialsTotal":9,"trials":[{"nct":"NCT05584098","title":"MEWS, qSOFA and Physiological Parameters Combination in the Emergency Room","status":"COMPLETED"},{"nct":"NCT05985057","title":"A Novel Approach to Antimicrobial Resistance: Machine Learning Predictions for Carbapenem-Resistant Klebsiella in ICUs","status":"COMPLETED"},{"nct":"NCT07047768","title":"Artificial Intelligence for Respiratory Infections SEverity Prediction","status":"ACTIVE_NOT_RECRUITING"},{"nct":"NCT06779617","title":"UMMS Sepsis Early Prediction Score (SEPSys) and RESCUE Score Combined Clinical Trial","status":"RECRUITING"}]},{"match":["pólipo","polipo","colonoscopia","colonoscopy","polyp"],"papers":[{"title":"Artificial Intelligence for Colorectal Cancer Diagnosis: A Comprehensive Survey of Modalities, Frameworks, and Clinical Tasks.","authors":"El-Mosalamy B, Balaha HM, El-Moursi S, Gondim D, Lweesy K, Yousaf J, Ghazal M, El-Baz A.","year":"2026","journal":"Cancers (Basel)","doi":"10.3390/cancers18213522","pmid":"43026843","type":"review-article; review; journal article"},{"title":"Deep Learning-Based Detection of Sessile Serrated Lesions in Colonoscopy Images: Optimization of a YOLOv3 Framework With Mucus Cap Feature Enhancement for Sessile Serrated Lesion Detection.","authors":"Lu H, Jiang P, Chen T, Hu Q, Wu J, Deng X, Ge M, Weng T, Zhang L, Guo W, Chen X, Xu F.","year":"2026","journal":"J Gastroenterol Hepatol","doi":"10.1111/jgh.70712","pmid":"42844151","type":"journal article"},{"title":"The Role of Computational Models in the Detection of Colorectal Carcinoma and Precancerous Lesions.","authors":"Zivic J, Jakovljevic S, Zivic M, Rancic A, Radojevic D, Maksic M, Ilic I, Milutinovic N, M","year":"2026","journal":"Int J Mol Sci","doi":"10.3390/ijms27177943","pmid":"42737839","type":"review-article; review; journal article"},{"title":"Artificial intelligence in colonoscopy for colorectal cancer prevention: a comprehensive narrative review of technology, evidence and clinical implementation.","authors":"Sharma A, Kumar H, Sisodia R, Bharadwaj HR, Mohamed I, Alsakarneh S, Hayat U, Sonaiya S, D","year":"2026","journal":"Transl Gastroenterol Hepatol","doi":"10.21037/tgh-2026-0069","pmid":"42866421","type":"review-article; review; journal article"},{"title":"Human-machine collaboration in colorectal cancer screening: a narrative review of artificial intelligence-assisted colonoscopy.","authors":"Zhang C, Liu J, Zhang Z, Yu L.","year":"2026","journal":"Front Med (Lausanne)","doi":"10.3389/fmed.2026.1824724","pmid":"42500530","type":"review-article; review; journal article"},{"title":"Development of a Novel Real-Time Computer-Assisted Colonoscopy Diagnostic Tool for Colorectal Neoplasia and Cancer to Enable Personalized Patient Management: Protocol for a Multicenter Proof-of-Concept Study.","authors":"Olabintan O, Brunori A, Halvorsen N, Andersen N, Zubiaurre VG, Mirzaei M, Pedersen ID, D'A","year":"2026","journal":"JMIR Res Protoc","doi":"10.2196/77277","pmid":"42905971","type":"research-article; multicenter study; journal article"},{"title":"Artificial Intelligence and AI-Adjacent Digital Technologies in Nursing Practice Within Gastroenterology: A Scoping Review of Current Applications, Challenges, and Future Directions.","authors":"Barros S, Carvalho A, Macedo G, Ferreira JC, Mascarenhas M.","year":"2026","journal":"Nurs Rep","doi":"10.3390/nursrep16100357","pmid":"42931330","type":"review-article; review; journal article"},{"title":"Artificial Intelligence in Gastroenterology: Towards Explainable, Generalisable and Clinically Actionable Decision Support.","authors":"Baydili İ, Tasci B, Dogan S, Tuncer T.","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16193182","pmid":"42882337","type":"review-article; review; journal article"},{"title":"Advances in Artificial Intelligence for Gastrointestinal Endoscopy: 2026 Update.","authors":"Lopez Dominici F, Wallace MB.","year":"2026","journal":"Diagnostics (Basel)","doi":"10.3390/diagnostics16142248","pmid":"42510111","type":"review-article; review; journal article"},{"title":"Beyond diagnostic accuracy: navigating the artificial intelligence data tsunami toward value-based implementation in gastroenterology","authors":"Ekmektzoglou K, Rokkas T.","year":"","journal":"Front Artif Intell","doi":"","pmid":"","type":"review-article; review; journal article"},{"title":"The role of artificial intelligence in gastroenterology: current perspectives and future directions-narrative review.","authors":"Gangwani MK, Priyanka F, Irfan O, Hasan F, Gilani J, Sadiq MW, Pinnam BSM, Ali H, Dahiya D","year":"2026","journal":"Transl Gastroenterol Hepatol","doi":"10.21037/tgh-25-10","pmid":"41675336","type":"review-article; review; journal article"},{"title":"Artificial Intelligence in Gastrointestinal Endoscopy: Current Advances, Clinical Integration, and Future Directions: A Narrative Review.","authors":"Yagnik VD, Choudhary PR, Garg P.","year":"2026","journal":"Clin Exp Gastroenterol","doi":"10.2147/ceg.s573930","pmid":"41913726","type":"review-article; review; journal article"}],"hitCount":1083,"trialsTotal":30,"trials":[{"nct":"NCT06062095","title":"Computer Aided Diagnosis (CADx) for Colorectal Polyps Resect-and-Discard Strategy","status":"ACTIVE_NOT_RECRUITING"},{"nct":"NCT04607083","title":"Impact of Computer-aided Optical Diagnosis (CAD) in Predicting Histology of Diminutive Rectosigmoid Polyps: a Multicenter Prospective Trial (ABC Study).","status":"COMPLETED"},{"nct":"NCT06799793","title":"Artificial Intelligence-based Screening Models for Prevention and Early Detection of Colorectal Cancer","status":"RECRUITING"},{"nct":"NCT04691401","title":"Impact of Artificial Intelligence (AI) on Adenoma Detection During Colonoscopy in FIT+ Patients.","status":"COMPLETED"}]},{"date":"10/12/2026","hitCount":901,"match":["câncer de pele","cancer de pele","cânceres de pele","skin cancer","melanoma","câmera do celular","camera do celular","câmera de celular","detecção de câncer de pele","deteccao de cancer de pele"],"papers":[{"authors":"Leema AA, Balakrishnan P, Gopichand G, Rajarajan G.","doi":"10.3389/frai.2025.1612502","journal":"Front Artif Intell","pmid":"40969169","title":"LMS-ViT: a multi-scale vision transformer approach for real-time smartphone-based skin cancer detection.","type":"research-article; journal article","year":"2025"},{"authors":"El Mertahi A, Ezzine H, Douzi S, Douzi K.","doi":"10.1371/journal.pone.0328402","journal":"PLoS One","pmid":"40720382","title":"AI-driven skin cancer detection from smartphone images: A hybrid model using ViT, adaptive thresholding, black-hat transformation, and XGBoost.","type":"research-article; journal article","year":"2025"},{"authors":"Kips J, Papeleu J, Shen A, Mylle S, Genouw E, Hoorens I, Verhaeghe E, Brochez L.","doi":"10.1093/bjd/ljag057","journal":"Br J Dermatol","pmid":"41701029","title":"Artificial intelligence-based smartphone application for skin cancer detection: a prospective diagnostic accuracy study.","type":"journal article","year":"2026"},{"authors":"Oda J, Takemoto K.","doi":"10.1038/s41598-025-03546-y","journal":"Sci Rep","pmid":"40413255","title":"Mobile applications for skin cancer detection are vulnerable to physical camera-based adversarial attacks.","type":"research-article; journal article","year":"2025"},{"authors":"Zakout S, Zaqout I.","doi":"10.31557/apjcp.2026.27.7.2437","journal":"Asian Pac J Cancer Prev","pmid":"42522804","title":"Artificial Intelligence in Skin Cancer Detection for Primary Care: A Review.","type":"review-article; review; journal article","year":"2026"},{"authors":"Sonune BS, Ramanathan U, Tulaskar DP, Nemane SG, Kulkarni MB, Rewatkar P, Bhaiyya M.","doi":"10.3390/bioengineering13080872","journal":"Bioengineering (Basel)","pmid":"42649762","title":"Automated Skin Lesion and Cancer Detection Using Computer Vision: A Comprehensive Review.","type":"review-article; review; journal article","year":"2026"},{"authors":"Meertens A, Brochez L, Coussens E, Decraene L, Dhooghe N, Jacobs C, Kips J.","doi":"10.1038/s41746-026-03126-y","journal":"NPJ Digit Med","pmid":"43078949","title":"Cost-effectiveness of an AI-based app compared to usual care for early skin cancer detection in Belgium.","type":"research-article; journal article","year":"2026"},{"authors":"Sangers T, Shifai AN, Pasqualini DGJ, Barata C, Braun R, Brinker TJ, Cartocci A.","doi":"10.1111/ijd.70582","journal":"Int J Dermatol","pmid":"42458765","title":"Smartphone Applications in Dermatology With Special Focus on AI: A European-Continent-Based Review.","type":"review-article; review; journal article","year":"2026"},{"authors":"Karimzadhagh S, Ghodous S, Robati RM, Abbaspour E, Goldust M, Zaresharifi N.","doi":"10.1111/ijd.17981","journal":"Int J Dermatol","pmid":"40745683","title":"Performance of Artificial Intelligence in Skin Cancer Detection: An Umbrella Review of Systematic Reviews and Meta-Analyses.","type":"systematic review; journal article","year":"2026"},{"authors":"Babu E, Murali S.","doi":"10.3389/frai.2026.1907266","journal":"Front Artif Intell","pmid":"43032600","title":"A comprehensive study of skin lesion segmentation and classification using deep learning techniques.","type":"review-article; review; journal article","year":"2026"},{"authors":"Wei ML, Tada M, So A, Torres R.","doi":"10.3389/fmed.2024.1331895","journal":"Front Med (Lausanne)","pmid":"38566925","title":"Artificial intelligence and skin cancer.","type":"review-article; review; journal article","year":"2024"},{"authors":"Armitage R.","doi":"10.3399/bjgp25x741177","journal":"Br J Gen Pract","pmid":"40147965","title":"Using AI to improve skin cancer detection in primary care: the vision and barriers.","type":"journal article","year":"2025"}],"trials":[{"nct":"NCT05246163","status":"UNKNOWN","title":"ARTIficial Intelligence-based Smartphone Application for Skin Cancer Detection"},{"nct":"NCT06654999","status":"COMPLETED","title":"How Consistent is the Output of DERM, When Used to Assess Images of Potentially Cancerous Skin Lesions"},{"nct":"NCT06221397","status":"COMPLETED","title":"AI-based Medical Device Validation for Early Melanoma Detection"},{"nct":"NCT04562168","status":"COMPLETED","title":"Using AI as a Diagnostic Decision Support Tool to Help the Diagnosis of Skin Disease in Primary Healthcare in Catalonia"}],"trialsTotal":8}];
 function findSnapshot(text){
   var t = " " + (text || "").toLowerCase() + " ";
   for(var i=0;i<SNAPSHOT.length;i++){
@@ -816,25 +1072,35 @@ $("form-analise").addEventListener("submit", function(ev){
   var notaCampos = "";
   var btn = $("btn-analisar"); btn.disabled = true;
   var st = $("status-analise"); st.className="status";
-  st.innerHTML = '<span class="spinner"></span>Buscando evidências atuais nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas)…';
+  st.innerHTML = '<span class="spinner"></span>Traduzindo os termos do problema e buscando evidências atuais nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas)…';
   $("resultado").style.display = "none";
 
-  var termos = englishTerms(problema);
   function buscar(qArt, qEns){
     return Promise.all([searchAllPapers(qArt, 25), searchTrialsRetry(qEns)]);
   }
-  /* Busca única e específica: se ela retornar zero artigos e zero
-     ensaios, nenhuma segunda busca com termos reduzidos ou genéricos
-     é feita e nenhuma ficha é gerada a partir de literatura genérica
-     — o resultado honesto é “sem evidência específica” (abaixo). */
-  buscar(termos, termos)
-  .then(function(res){
-    return { pr: res[0], tr: res[1] };
+  /* Primeiro a tradução (100% local, pelo glossário embutido — ver
+     resolveQuery). Sem termos em inglês, nenhuma busca é feita.
+     Depois, busca única e específica: se ela retornar zero artigos e
+     zero ensaios, nenhuma segunda busca com termos reduzidos ou
+     genéricos é feita e nenhuma ficha é gerada a partir de literatura
+     genérica — o resultado honesto é “sem evidência específica”. */
+  resolveQuery(problema)
+  .then(function(rq){
+    if(rq.mode === "failed"){
+      btn.disabled = false;
+      st.className = "status err";
+      st.textContent = "Não foi possível traduzir os termos centrais deste problema para o inglês técnico: o glossário embutido nesta página não cobre este tema, por isso não há evidência específica para apresentar. Nenhuma busca foi feita e nenhuma ficha foi gerada — buscar com palavras em português devolveria literatura de outros assuntos. Descreva o problema com outros termos médicos ou escreva os termos principais em inglês.";
+      return null;
+    }
+    notaCampos = rq.note || "";
+    return buscar(rq.query, rq.query).then(function(res){ return { pr: res[0], tr: res[1], termos: rq.query }; });
   })
   .then(function(out){
+    if(!out) return;
+    var termos = out.termos;
     var papers = out.pr.papers, trials = out.tr;
     btn.disabled = false;
-    var snapshotUsed = false, snapHit = 0;
+    var snapshotUsed = false, snapHit = 0, snapDateUsed = SNAPSHOT_DATE;
     if(out.pr.allFailed && out.tr.failed){
       /* Nenhuma base respondeu ao vivo neste navegador: só neste caso,
          para temas frequentes, a ficha é montada com as evidências
@@ -846,25 +1112,42 @@ $("form-analise").addEventListener("submit", function(ev){
         papers = snapPapers(snap);
         trials = snapTrials(snap);
         snapHit = snap.hitCount || papers.length;
+        snapDateUsed = snap.date || SNAPSHOT_DATE;
         out.pr = { papers:papers, failedSources:[], usedFallback:false, allFailed:false, bySource:{"Europe PMC (captura)":papers.length} };
         snapshotUsed = true;
       }
+    }
+    /* Filtro de pertinência sobre os resultados ao vivo (a captura é
+       reserva já curada e não passa pelo filtro): o que não contém os
+       termos centrais do tema no título/resumo é literatura alheia e
+       sai da ficha, mesmo que a base o tenha retornado. */
+    var core = coreTerms(termos);
+    var rawPapers = papers.length, rawTrials = trials.studies ? trials.studies.length : 0;
+    var filtrados = 0;
+    if(!snapshotUsed){
+      papers = filterRelevant(papers, core);
+      trials = { total:trials.total, failed:trials.failed, error:trials.error, studies:filterRelevantTrials(trials.studies, core) };
+      filtrados = (rawPapers - papers.length) + (rawTrials - (trials.studies ? trials.studies.length : 0));
     }
     if(!snapshotUsed && out.pr.allFailed && out.tr.failed){
       st.className="status err";
       st.textContent = "Não foi possível consultar nenhuma das bases agora. Detalhes — artigos: " + ((out.pr.failedSources || []).join("; ") || "sem resposta") + "; ensaios: ClinicalTrials.gov (" + (out.tr.error || "sem resposta") + "). Verifique a conexão e tente novamente. Temas frequentes funcionam mesmo assim, com evidências capturadas em " + SNAPSHOT_DATE + ".";
       return;
     }
-    if(!snapshotUsed && !papers.length && !trials.total){
+    if(!snapshotUsed && !papers.length && !(trials.studies && trials.studies.length)){
       st.className="status err";
       var falhasZero = (out.pr.failedSources || []).slice();
       if(out.tr.failed) falhasZero.push("ClinicalTrials.gov (" + (out.tr.error || "sem resposta") + ")");
-      st.textContent = notaCampos + "Não foi encontrada evidência específica para este tema: a busca ao vivo retornou 0 artigos e 0 ensaios clínicos para os termos deste problema, por isso nenhuma ficha foi gerada — uma ficha montada a partir de literatura genérica seria enganosa. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (falhasZero.length ? " Atenção: " + falhasZero.join("; ") + " não respondeu nesta tentativa; as demais fontes responderam, mas sem resultados para este tema." : "");
+      if(rawPapers || rawTrials){
+        st.textContent = notaCampos + "Não foi encontrada evidência específica para este tema: as bases retornaram " + rawPapers + " artigos e " + rawTrials + " ensaios para esta consulta, mas nenhum título/resumo continha os termos centrais do tema (" + (core.strong.join(", ") || termos) + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência, e nenhuma ficha foi gerada a partir dela. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (falhasZero.length ? " Atenção: " + falhasZero.join("; ") + " não respondeu nesta tentativa." : "");
+      } else {
+        st.textContent = notaCampos + "Não foi encontrada evidência específica para este tema: a busca ao vivo retornou 0 artigos e 0 ensaios clínicos para os termos deste problema, por isso nenhuma ficha foi gerada — uma ficha montada a partir de literatura genérica seria enganosa. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (falhasZero.length ? " Atenção: " + falhasZero.join("; ") + " não respondeu nesta tentativa; as demais fontes responderam, mas sem resultados para este tema." : "");
+      }
       return;
     }
     if(snapshotUsed){
       st.className="status warn";
-      st.textContent = notaCampos + "Aviso: nenhuma base respondeu ao vivo neste navegador, então esta ficha usa evidências reais capturadas em " + SNAPSHOT_DATE + " (Europe PMC e ClinicalTrials.gov), com as mesmas consultas da análise ao vivo.";
+      st.textContent = notaCampos + "Aviso: nenhuma base respondeu ao vivo neste navegador, então esta ficha usa evidências reais capturadas em " + snapDateUsed + " (Europe PMC e ClinicalTrials.gov), com as mesmas consultas da análise ao vivo.";
     } else {
       var fontesFalha = (out.pr.failedSources || []).slice();
       if(out.tr.failed) fontesFalha.push("ClinicalTrials.gov (" + (out.tr.error || "sem resposta") + ")");
@@ -905,7 +1188,7 @@ $("form-analise").addEventListener("submit", function(ev){
     $("r-resumo").textContent = problema;
     var vt = $("r-veredito"); vt.textContent = veredito; vt.className = "verdict-tag "+vcls;
     var fontesArtigos = Object.keys(out.pr.bySource || {}).map(function(k){ return k+" ("+out.pr.bySource[k]+")"; }).join(", ") || "nenhuma fonte de artigos";
-    $("r-base").textContent = "Contexto pretendido: "+CONTEXTO_LABEL[contexto]+" — a leitura de prontidão, os riscos regulatórios e os próximos passos abaixo foram escritos para esse contexto. Base da análise: "+total+" artigos recentes retornados ("+recent+" nos últimos 3 anos, "+strong+" revisões sistemáticas/meta-análises/ensaios randomizados) e "+trials.total+" ensaios clínicos registrados relacionados. Artigos via: "+fontesArtigos+"; ensaios via ClinicalTrials.gov"+(out.pr.usedFallback ? ". O Europe PMC não retornou artigos nesta consulta, então as fontes alternativas (OpenAlex, Semantic Scholar, PubMed e Crossref) foram usadas" : "")+". Busca feita em inglês técnico a partir do seu texto"+(termos ? " (“"+termos+"”)" : "")+(snapshotUsed ? ". Evidências da captura de "+SNAPSHOT_DATE+" (a busca completa retornou "+snapHit+" artigos na captura), porque as bases não responderam ao vivo neste navegador." : ". Consulta feita ao abrir esta análise.");
+    $("r-base").textContent = "Contexto pretendido: "+CONTEXTO_LABEL[contexto]+" — a leitura de prontidão, os riscos regulatórios e os próximos passos abaixo foram escritos para esse contexto. Base da análise: "+total+" artigos recentes retornados ("+recent+" nos últimos 3 anos, "+strong+" revisões sistemáticas/meta-análises/ensaios randomizados) e "+trials.total+" ensaios clínicos registrados relacionados. Artigos via: "+fontesArtigos+"; ensaios via ClinicalTrials.gov"+(out.pr.usedFallback ? ". O Europe PMC não retornou artigos nesta consulta, então as fontes alternativas (OpenAlex, Semantic Scholar, PubMed e Crossref) foram usadas" : "")+". Busca feita em inglês técnico a partir do seu texto"+(termos ? " (“"+termos+"”)" : "")+(snapshotUsed ? ". Evidências da captura de "+snapDateUsed+" (a busca completa retornou "+snapHit+" artigos na captura), porque as bases não responderam ao vivo neste navegador." : ". Consulta feita ao abrir esta análise.")+((filtrados && !snapshotUsed) ? " "+filtrados+" resultado(s) retornado(s) pelas bases foram descartados pelo filtro de pertinência (título/resumo sem os termos centrais do tema)." : "");
     $("r-scores").innerHTML = bar("Força da evidência", evScore)+bar("Maturidade técnica", matScore)+bar("Impacto potencial", impScore)+bar("Viabilidade de dados", viaScore);
 
     var pesqOk = matScore>=40;
@@ -1001,31 +1284,52 @@ $("form-busca").addEventListener("submit", function(ev){
   var q = $("q-busca").value.trim(); if(!q) return;
   var btn = $("btn-buscar"); btn.disabled = true;
   var st = $("status-busca"); st.className="status";
-  st.innerHTML = '<span class="spinner"></span>Buscando nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas)…';
+  st.innerHTML = '<span class="spinner"></span>Traduzindo os termos e buscando nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas)…';
   $("busca-resultados").innerHTML = "";
   $("sort-note-busca").textContent = "";
-  var qEn = englishTerms(q);
-  var query = qEn || q;
-  Promise.all([searchAllPapers(query, 20), searchTrialsRetry(query)]).then(function(res){
+  resolveQuery(q).then(function(rq){
+    if(rq.mode === "failed"){
+      btn.disabled = false; st.className = "status err";
+      st.textContent = "Não foi possível traduzir os termos centrais desta busca para o inglês técnico: o glossário embutido nesta página não cobre estes termos, por isso não há evidência específica para apresentar. Nenhuma busca foi feita — buscar em português devolveria literatura de outros temas. Use outros termos médicos ou escreva os termos principais em inglês.";
+      return null;
+    }
+    var query = rq.query;
+    return Promise.all([searchAllPapers(query, 20), searchTrialsRetry(query)]).then(function(res){
+      return { res: res, query: query, mode: rq.mode };
+    });
+  }).then(function(wrapped){
+    if(!wrapped) return;
+    var res = wrapped.res, qEn = wrapped.query, query = wrapped.query, buscaMode = wrapped.mode;
     btn.disabled = false; st.textContent = "";
     var papers = res[0].papers, trials = res[1];
-    var snapUsedBusca = false;
+    var snapUsedBusca = false, snapDateBusca = SNAPSHOT_DATE;
     if(res[0].allFailed && res[1].failed){
       var snapB = findSnapshot(q + " " + query);
       if(snapB){
         papers = snapPapers(snapB); trials = snapTrials(snapB);
         res[0] = { papers:papers, failedSources:[], usedFallback:false, allFailed:false, bySource:{"Europe PMC (captura)":papers.length} };
-        snapUsedBusca = true;
+        snapUsedBusca = true; snapDateBusca = snapB.date || SNAPSHOT_DATE;
       }
     }
     if(!snapUsedBusca && res[0].allFailed && res[1].failed){ st.className="status err"; st.textContent="Todas as fontes falharam nesta tentativa. Detalhes — artigos: " + ((res[0].failedSources || []).join("; ") || "sem resposta") + "; ensaios: ClinicalTrials.gov (" + (res[1].error || "sem resposta") + "). Verifique a conexão e tente novamente."; return; }
+    var coreB = coreTerms(query);
+    var rawBp = papers.length, rawBt = trials.studies ? trials.studies.length : 0, filtradosB = 0;
+    if(!snapUsedBusca){
+      papers = filterRelevant(papers, coreB);
+      trials = { total:trials.total, failed:trials.failed, error:trials.error, studies:filterRelevantTrials(trials.studies, coreB) };
+      filtradosB = (rawBp - papers.length) + (rawBt - (trials.studies ? trials.studies.length : 0));
+    }
+    if(!snapUsedBusca && !papers.length && !(trials.studies && trials.studies.length) && (rawBp || rawBt)){ st.className="status err"; st.textContent="Não foi encontrada evidência específica para esta busca: as fontes retornaram " + rawBp + " artigos e " + rawBt + " ensaios, mas nenhum título/resumo continha os termos centrais do tema (" + (coreB.strong.join(", ") || query) + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência. Tente termos mais específicos ou reformule a busca."; return; }
     if(!snapUsedBusca && !papers.length && !trials.total){ st.className="status err"; var falhasBuscaZero = (res[0].failedSources || []).slice(); if(res[1].failed) falhasBuscaZero.push("ClinicalTrials.gov (" + (res[1].error || "sem resposta") + ")"); st.textContent="Não foi encontrada evidência específica para esta busca: 0 artigos e 0 ensaios retornados pelas fontes que responderam. Tente termos mais específicos ou mais amplos — em português ou em inglês." + (falhasBuscaZero.length ? " Atenção: " + falhasBuscaZero.join("; ") + " não respondeu nesta tentativa." : ""); return; }
     var wrap = document.createElement("div");
-    var nota = (qEn && qEn !== q.toLowerCase()) ? ' <span>(busca feita em inglês técnico: “'+esc(qEn)+'”)</span>' : "";
+    var nota = (qEn && buscaMode !== "direct") ? ' <span>(busca feita em inglês técnico: “'+esc(qEn)+'”)</span>' : "";
     var fontesBusca = Object.keys(res[0].bySource || {}).map(function(k){ return k+" ("+res[0].bySource[k]+")"; }).join(", ");
     var htmlBusca = '<p class="count-line">'+papers.length+' artigos'+(fontesBusca ? ' — '+esc(fontesBusca) : '')+' e '+trials.total+' ensaios registrados (ClinicalTrials.gov) encontrados.'+nota+'</p>';
+    if(filtradosB){
+      htmlBusca += '<p class="hint">'+filtradosB+' resultado(s) retornado(s) pelas bases foram descartados pelo filtro de pertinência (título/resumo sem os termos centrais do tema).</p>';
+    }
     if(snapUsedBusca){
-      htmlBusca += '<p class="status warn">As bases não responderam ao vivo neste navegador; os resultados abaixo são evidências reais capturadas em '+SNAPSHOT_DATE+' (Europe PMC e ClinicalTrials.gov).</p>';
+      htmlBusca += '<p class="status warn">As bases não responderam ao vivo neste navegador; os resultados abaixo são evidências reais capturadas em '+snapDateBusca+' (Europe PMC e ClinicalTrials.gov).</p>';
     }
     var falhasBusca = (res[0].failedSources || []).slice();
     if(res[1].failed) falhasBusca.push("ClinicalTrials.gov (" + (res[1].error || "sem resposta") + ")");
