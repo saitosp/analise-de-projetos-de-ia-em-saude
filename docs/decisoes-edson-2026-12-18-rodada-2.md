@@ -13,6 +13,7 @@ o Rinzler pode ajustar.
 | 1 | Como mostrar a força da literatura de cada tema | Classificar cada artigo pelos **7 níveis de eficácia** (Fryback e Thornbury, mais o nível local da rubrica RADAR) |
 | 2 | Termo central perdido na tradução | O app **pede à pessoa que escreva o problema em inglês**, em vez de seguir com a busca incompleta |
 | 3 | Conjunto de reserva | **Criar uma reserva nova**; a atual foi usada no ajuste do código |
+| 4 | Artigos do campo vizinho | **A nota conta só os artigos com o termo do problema no título.** A pessoa pode abrir uma lista à parte com os artigos do campo vizinho, que não muda a nota |
 
 ## 1. Os 7 níveis de eficácia
 
@@ -43,9 +44,8 @@ Sugestões de implementação:
 
 - **Os níveis não substituem o filtro de pertinência.** Primeiro o app
   garante que o artigo é do tema; depois classifica o nível. Um artigo
-  rigoroso de outro assunto continua fora. A exigência do conceito
-  definidor no título, que recomendei na reavaliação, segue como
-  recomendação minha; o Edson não decidiu sobre ela separadamente.
+  rigoroso de outro assunto continua fora. A regra de pertinência
+  pelo título está na decisão 4.
 - **Mostrar a distribuição na ficha**, por exemplo: “dos 20 artigos,
   17 vão até o nível 2 (acurácia), 2 chegam ao nível 3 e 1 ao nível
   4”. É a informação de maturidade mais útil para quem prioriza.
@@ -106,6 +106,37 @@ Sugestões:
   manter uma reserva fora do repositório e publicar só os resultados.
   Essa escolha é do Edson.
 - Rodar a reserva em PT e em EN em toda medição.
+
+## 4. Artigos do campo vizinho e cálculo da nota
+
+Na reavaliação, vários temas mantinham 25 artigos com o termo do
+problema só no resumo (pneumotórax: 11 de 25 no título; fraude em
+contas hospitalares: 6 de 25; ocupação de leitos: 1 de 25), e esses
+artigos inflavam a nota.
+
+Decisão do Edson:
+
+- **Critério padrão:** a nota (evidência, maturidade, faixa e níveis de
+  eficácia) é calculada só com os artigos que trazem no título o termo
+  que define o problema, ou um sinônimo dele.
+- **Opção da pessoa:** um botão do tipo “mostrar também artigos do
+  campo vizinho” abre a lista ampla, com os artigos que citam o tema só
+  no resumo. Essa lista **não altera a nota**, para que o mesmo tema dê
+  a mesma nota para todos.
+- **Registro:** a ficha informa se a lista ampla foi aberta.
+
+Consequência esperada: em relação à build atual, as notas de temas
+diluídos devem cair (por exemplo, fraude e ocupação de leitos), e mais
+temas pequenos devem receber o selo de evidência escassa.
+
+Sugestões minhas:
+
+- Aceitar no título os sinônimos do termo definidor, não só a palavra
+  exata, para perder menos artigos bons.
+- O termo definidor é a doença ou o problema, não a modalidade nem o
+  local (em “pneumotórax na radiografia”, é “pneumotórax”).
+- Antes de adotar de vez, rodar a regra no painel e na reserva nova e
+  registrar quantos artigos cada tema perde e quais artigos bons saíram.
 
 ## Próximo passo
 
