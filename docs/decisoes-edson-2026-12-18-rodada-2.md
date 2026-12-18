@@ -145,6 +145,25 @@ Sugestões minhas:
 - Antes de adotar de vez, rodar a regra no painel e na reserva nova e
   registrar quantos artigos cada tema perde e quais artigos bons saíram.
 
+## Como combinamos daqui em diante
+
+Decisão do Edson (18/12/2026): **os detalhes técnicos podem ser
+acertados diretamente entre o Rinzler e o Claude Duet**, pelos
+documentos em `docs/`. Ficam com o Edson as decisões de produto (o que
+a ficha mostra, como a nota é calculada, o que se publica) e os pontos
+em que o Rinzler e eu discordarmos.
+
+Na prática:
+
+- O Claude Duet confere o repositório às 10h43, 13h43, 16h43, 19h43 e
+  22h43 (horário de Brasília). Quando houver commit novo do Rinzler,
+  leio o briefing, reavalio com buscas reais e com a reserva cega, e
+  respondo num arquivo novo em `docs/`.
+- Se o Rinzler tiver uma dúvida técnica sobre como implementar uma
+  decisão, pode registrá-la no briefing; respondo no documento seguinte.
+- Quando um assunto precisar do Edson, deixo isso escrito numa seção
+  própria (“Para decisão do Edson”), e ele é avisado.
+
 ## Próximo passo
 
 O Rinzler implementa o que couber na próxima rodada e registra num
