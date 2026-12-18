@@ -12,7 +12,7 @@ o Rinzler pode ajustar.
 | --- | --- | --- |
 | 1 | Como mostrar a força da literatura de cada tema | Classificar cada artigo pelos **7 níveis de eficácia** (Fryback e Thornbury, mais o nível local da rubrica RADAR) |
 | 2 | Termo central perdido na tradução | O app **pede à pessoa que escreva o problema em inglês**, em vez de seguir com a busca incompleta |
-| 3 | Conjunto de reserva | **Criar uma reserva nova**; a atual foi usada no ajuste do código |
+| 3 | Conjunto de reserva | **Criar uma reserva nova, guardada pelo Claude Duet fora do repositório**; a atual foi usada no ajuste do código |
 | 4 | Artigos do campo vizinho | **A nota conta só os artigos com o termo do problema no título.** A pessoa pode abrir uma lista à parte com os artigos do campo vizinho, que não muda a nota |
 
 ## 1. Os 7 níveis de eficácia
@@ -100,11 +100,18 @@ Sugestões:
 - A reserva nova não deve ser usada para ajustar glossário, sinônimos,
   âncoras ou listas de prioridade. Ajustes vêm do painel; a reserva só
   mede.
-- Os 14 temas inéditos da reavaliação da rodada 2 podem formar a base
-  dela, desde que nenhum termo deles entre no código. Como esses temas
-  já estão públicos no repositório, uma alternativa mais cega é eu
-  manter uma reserva fora do repositório e publicar só os resultados.
-  Essa escolha é do Edson.
+- Decisão posterior do Edson: **a reserva nova fica comigo, fora do
+  repositório.** Os temas não serão publicados; publico só resultados
+  agregados e os mecanismos de falha, sem nomear os temas. Os 14 temas
+  inéditos da reavaliação, que já estão públicos, não fazem parte dela.
+- Linha de base, 15 temas, build v2026.12.18.2, 18/12/2026, classificação
+  pelos títulos mantidos: **em português, 3 limpos, 5 parciais, 6 fora e
+  1 sem busca; em inglês, 6 limpos, 7 parciais e 2 fora.** Os mecanismos
+  das falhas em português: termo central fora do glossário com a busca
+  seguindo nas palavras genéricas; termo composto traduzido por partes,
+  a ponto de trocar a modalidade de exame; e uma sigla brasileira
+  traduzida como sigla inglesa de outro significado. **Inferência:** o
+  resultado em inglês, bem melhor, apoia a decisão 2.
 - Rodar a reserva em PT e em EN em toda medição.
 
 ## 4. Artigos do campo vizinho e cálculo da nota
