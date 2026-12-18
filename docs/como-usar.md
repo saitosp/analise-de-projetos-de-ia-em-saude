@@ -1,6 +1,6 @@
 # Como usar
 
-> Estado documentado em 18/12/2026, após as 10 correções aprovadas por Edson (ver `docs/briefing-2026-12-18-correcoes.md`).
+> Estado documentado em 18/12/2026, após as 10 correções aprovadas por Edson e a rodada 2 de 18/12/2026 (ver `docs/briefing-2026-12-18-rodada-2.md`).
 
 ## Versão pública
 

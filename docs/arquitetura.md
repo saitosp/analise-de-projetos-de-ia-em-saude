@@ -1,12 +1,12 @@
 # Arquitetura
 
-> Estado documentado em 18/12/2026, após as 10 correções aprovadas por Edson (ver `docs/briefing-2026-12-18-correcoes.md`).
+> Estado documentado em 18/12/2026, após as 10 correções aprovadas por Edson e a rodada 2 de 18/12/2026 (ver `docs/briefing-2026-12-18-correcoes.md` e `docs/briefing-2026-12-18-rodada-2.md`, com a seção de paridade pública↔completa).
 
 ## Visão geral
 
 O app tem duas versões, com nomes exibidos para distinguir de bate o olho:
 
-- **Pública — Análise de Projetos de IA em Saúde (estática):** página web que roda no navegador do visitante. Busca as bases de evidência direto do navegador, sem salvar projetos e sem atualizar o Radar sozinha. Código exportado em `app/public/index.html`: build nova de 18/12/2026 (`pública v2026.12.18`, correções 2–7), ainda **não publicada** — o link público continua servindo a versão anterior aprovada até Edson aprovar o compartilhamento.
+- **Pública — Análise de Projetos de IA em Saúde (estática):** página web que roda no navegador do visitante. Busca as bases de evidência direto do navegador, sem salvar projetos e sem atualizar o Radar sozinha. Código exportado em `app/public/index.html`: build nova de 18/12/2026 (`pública v2026.12.18.2`, correções 2–7), ainda **não publicada** — o link público continua servindo a versão anterior aprovada até Edson aprovar o compartilhamento.
 - **Completa — Análise de Projetos de IA em Saúde (no Muse):** app com servidor, sem link público, que salva os projetos, atualiza o Radar de Oportunidades semanalmente e busca as bases no servidor. O código da versão completa não foi exportado para este repositório; esta documentação descreve o comportamento.
 
 ## Fluxo de análise
