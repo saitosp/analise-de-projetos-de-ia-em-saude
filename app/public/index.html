@@ -123,8 +123,25 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 .sort-bar label{margin:0;flex:none}
 .sort-bar select{width:auto;min-width:210px;max-width:360px;flex:1}
 .sort-note{margin:6px 0 2px}
+.limit-banner{background:var(--warn-soft);border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
+.limit-banner strong{display:block;margin-bottom:2px}
+.confirm-box{background:var(--warn-soft);border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.94rem}
+.confirm-box[hidden]{display:none}
+.confirm-box .btn{margin-top:10px}
+.premises{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.premises h3{font-size:1rem;margin-bottom:8px}
+.premise-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.premise-grid p{margin:0;color:var(--muted);font-size:.93rem}
+.premise-grid strong{color:var(--ink)}
+.registry{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.registry h3{font-size:1rem;margin-bottom:8px}
+.registry dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;margin:0;font-size:.9rem}
+.registry dt{font-weight:600;color:var(--muted)}
+.registry dd{margin:0;overflow-wrap:anywhere}
+.registry .reg-item{display:grid;grid-template-columns:150px 1fr;gap:10px}
 @media (max-width:760px){
-  .grid2,.grid3,.split,.reg-grid,.scores{grid-template-columns:1fr}
+  .grid2,.grid3,.split,.reg-grid,.scores,.premise-grid,.registry dl{grid-template-columns:1fr}
+  .registry .reg-item{grid-template-columns:120px 1fr}
   .topbar-in{padding:4px 0}
   .brand{font-size:.88rem}
   .brand-dot{width:24px;height:24px}
@@ -180,7 +197,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
     <form id="form-analise" class="card pad">
       <div class="field">
         <label for="problema">Problema real <span>— o que você quer resolver, para quem e onde</span></label>
-        <textarea id="problema" rows="2" required placeholder="Descreva o problema com população, exame ou desfecho — ex.: segmentação automática de lesões em PET/CT para cálculo de TMTV em linfoma, hoje feita manualmente…"></textarea>
+        <textarea id="problema" rows="2" required placeholder="Descreva o problema com população, exame ou desfecho, e como ele é resolvido hoje…"></textarea>
+        <p class="hint" style="margin-top:5px"><strong>Confidencialidade:</strong> não inclua dados de paciente nem informação confidencial da instituição — o texto do problema pode conter informação sensível e a consulta em inglês derivada dele fica registrada na ficha. Descreva o problema, não um caso individual.</p>
       </div>
       <div class="grid2" style="margin-bottom:12px">
         <div class="field field-compact">
@@ -214,12 +232,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
       </div>
       <button class="btn" type="submit" id="btn-analisar">Analisar com evidências atuais</button>
       <p class="status" id="status-analise" role="status" aria-live="polite"></p>
-      <p class="hint">A análise consulta Europe PMC, PubMed e ClinicalTrials.gov em tempo real; se uma base falhar ou não retornar resultados, OpenAlex, Semantic Scholar e Crossref entram como fontes alternativas, e cada referência da ficha indica de qual fonte veio. Se nenhuma base responder ao vivo no seu navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Como essas bases indexam a literatura em inglês, o texto do seu problema é traduzido para o inglês antes da busca por um glossário técnico embutido nesta página, com centenas de termos médicos — sem nenhum serviço externo de tradução. Pode escrever em português: frases compostas são traduzidas primeiro (ex.: “câncer de pele” vira “skin cancer”), a correspondência ignora acentos e plurais, e palavra em português sem tradução no glossário é descartada, nunca enviada como se fosse inglês. Se nenhum termo central do problema for traduzido, você é avisado e nenhuma ficha é gerada, em vez de receber literatura de outro assunto. Depois da busca, um filtro de pertinência descarta resultados cujo título/resumo não contenha os termos centrais do tema. Os escores são uma leitura transparente dessa literatura — não substituem revisão sistemática nem avaliação de comitê.</p>
+      <div class="confirm-box" id="confirm-analise" hidden></div>
+      <p class="hint">A análise consulta Europe PMC, PubMed e ClinicalTrials.gov em tempo real; se uma base falhar ou não retornar resultados, OpenAlex, Semantic Scholar e Crossref entram como fontes alternativas, e cada referência da ficha indica de qual fonte veio. Se nenhuma base responder ao vivo no seu navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha — e o mesmo filtro de pertinência é aplicado à captura. Como essas bases indexam a literatura em inglês, o texto do seu problema é traduzido para o inglês antes da busca por um glossário técnico embutido nesta página, sem nenhum serviço externo de tradução. Siglas, nomes próprios (ex.: Hodgkin) e termos já em inglês (chatbot, burnout, neonatal) são mantidos; palavra em português sem tradução no glossário nunca é enviada como se fosse inglês — se um termo aparentemente central se perder, você é avisado e só busca após confirmar, e a consulta em inglês usada fica registrada na ficha. Depois da busca, um filtro de pertinência por conceito central descarta resultados de outro tema (um artigo só por conter “hospital” ou “outpatient” não entra); sem evidência específica, nenhuma ficha é gerada. O veredito usa só força da evidência e maturidade técnica; impacto e viabilidade de dados aparecem à parte, como premissas. Os escores são uma leitura transparente dessa literatura — não substituem revisão sistemática nem avaliação de comitê.</p>
     </form>
 
     <!-- RESULTADO -->
     <div id="resultado" style="margin-top:20px">
       <div class="card pad">
+        <div class="limit-banner" role="note">
+          <strong>Limite desta ficha</strong>
+          Rascunho de trabalho para priorização, gerado automaticamente a partir da literatura encontrada. Antes de apresentar a um cliente ou a uma instituição, exige revisão humana nomeada. Não é recomendação clínica, regulatória ou de investimento, e não autoriza uso em paciente.
+        </div>
         <div class="verdict">
           <div style="flex:1;min-width:240px">
             <h2 style="font-size:1.4rem" id="r-titulo">Ficha do projeto</h2>
@@ -229,6 +252,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
         </div>
         <p class="count-line" id="r-base"></p>
         <div class="scores" id="r-scores"></div>
+        <div class="premises">
+          <h3>Premissas — fora do veredito</h3>
+          <div class="premise-grid">
+            <p><strong>Impacto potencial.</strong> <span id="r-premissa-impacto"></span></p>
+            <p><strong>Viabilidade de dados.</strong> <span id="r-premissa-viabilidade"></span></p>
+          </div>
+        </div>
+        <div class="registry">
+          <h3>Registro da ficha</h3>
+          <dl id="r-registry"></dl>
+        </div>
       </div>
 
       <div class="split" style="margin-top:16px">
@@ -293,14 +327,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   <section id="evidencias">
     <div class="sec-head">
       <h2>Buscar evidências</h2>
-      <p>Busca livre e ao vivo em artigos (Europe PMC e PubMed, com OpenAlex, Semantic Scholar e Crossref como alternativas se a fonte principal falhar ou vier vazia) e ensaios clínicos (ClinicalTrials.gov). Cada resultado indica a fonte. Pode buscar em português: o texto é traduzido para o inglês técnico das bases pelo glossário embutido nesta página, sem nenhum serviço externo de tradução — e termos em inglês também funcionam. Um filtro de pertinência descarta resultados que não tratam do tema buscado.</p>
+      <p>Busca livre e ao vivo em artigos (Europe PMC e PubMed, com OpenAlex, Semantic Scholar e Crossref como alternativas se a fonte principal falhar ou vier vazia) e ensaios clínicos (ClinicalTrials.gov). Cada resultado indica a fonte. Pode buscar em português: o texto é traduzido para o inglês técnico das bases pelo glossário embutido nesta página, sem nenhum serviço externo de tradução — siglas, nomes próprios e termos já em inglês são mantidos, e termo central sem tradução gera aviso antes da busca. Um filtro de pertinência por conceito central descarta resultados de outro tema, e a contagem de ensaios mostrada é só a dos pertinentes após o filtro, nunca o total bruto retornado.</p>
     </div>
     <div class="card pad">
       <form id="form-busca" class="search-row">
-        <input type="text" id="q-busca" placeholder="Ex.: total metabolic tumor volume lymphoma PET deep learning" required />
+        <input type="text" id="q-busca" placeholder="Termos do tema, em português ou inglês técnico" required />
         <button class="btn" type="submit" id="btn-buscar">Buscar</button>
       </form>
       <p class="status" id="status-busca" role="status" aria-live="polite"></p>
+      <div class="confirm-box" id="confirm-busca" hidden></div>
       <div class="sort-bar" id="busca-sort-wrap">
         <label for="sort-busca">Ordenar referências por</label>
         <select id="sort-busca">
@@ -320,13 +355,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   <section id="criterios">
     <div class="sec-head">
       <h2>Como cada projeto é avaliado</h2>
-      <p>Quatro dimensões, calculadas a partir da literatura encontrada — e sempre lidas separadamente para pesquisa e para clínica.</p>
+      <p>Duas dimensões pontuadas a partir da literatura encontrada — força da evidência e maturidade técnica — formam o veredito. Impacto e viabilidade de dados são premissas do projeto, mostradas à parte: contexto e dados afetam prontidão, riscos e próximos passos, não a força da evidência. Pesquisa e uso clínico são sempre lidos separadamente.</p>
     </div>
     <div class="grid2">
       <div class="card pad crit"><span class="num">01</span><h3>Força da evidência</h3><p>Peso de revisões sistemáticas, meta-análises e ensaios randomizados sobre o tema, em relação ao total de publicações. Muitos estudos observacionais pequenos valem menos que poucos estudos bem desenhados.</p></div>
-      <div class="card pad crit"><span class="num">02</span><h3>Maturidade técnica</h3><p>Recência e volume da literatura, presença de validação externa/multicêntrica e de ensaios clínicos registrados testando a tecnologia em pacientes.</p></div>
-      <div class="card pad crit"><span class="num">03</span><h3>Impacto clínico potencial</h3><p>O problema muda uma decisão, um tempo de espera ou um desfecho? Projetos que apenas automatizam uma medida sem consequência prática pontuam menos.</p></div>
-      <div class="card pad crit"><span class="num">04</span><h3>Viabilidade de dados</h3><p>Volume, qualidade e rotulagem dos dados disponíveis, interoperabilidade (DICOM, HL7/FHIR) e custo de montar o conjunto de validação.</p></div>
+      <div class="card pad crit"><span class="num">02</span><h3>Maturidade técnica</h3><p>Recência e volume da literatura pertinente e ensaios clínicos pertinentes após o filtro de pertinência — nunca o total bruto retornado pela base, que inclui ensaios de outros temas.</p></div>
+      <div class="card pad crit"><span class="num">03</span><h3>Impacto potencial (premissa)</h3><p>O problema muda uma decisão, um tempo de espera ou um desfecho? Isso depende do contexto e do fluxo local, não da literatura: aparece na ficha como premissa, fora da média do veredito — sem número fixo por contexto.</p></div>
+      <div class="card pad crit"><span class="num">04</span><h3>Viabilidade de dados (premissa)</h3><p>Volume, qualidade e rotulagem dos dados disponíveis, interoperabilidade (DICOM, HL7/FHIR) e custo de montar o conjunto de validação. Os dados que você marca orientam prontidão e próximos passos; contar botões marcados não vira nota nem entra no veredito.</p></div>
     </div>
   </section>
 
@@ -346,7 +381,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 
   <footer>
     <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde”. Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
-    <p>Conteúdo informativo e de apoio à pesquisa. Não é recomendação clínica, regulatória ou de investimento. Confira sempre as fontes primárias.</p>
+    <p>Cada ficha é um rascunho para priorização, com registro de data, versão, consulta em inglês, fontes que falharam e resultados descartados pelo filtro de pertinência; antes de ir a um cliente, exige revisão humana nomeada. Conteúdo informativo e de apoio à pesquisa. Não é recomendação clínica, regulatória ou de investimento. Confira sempre as fontes primárias.</p>
   </footer>
 </div>
 
@@ -358,6 +393,9 @@ var $ = function(id){ return document.getElementById(id); };
 var CONTEXTO_LABEL = {
   pesquisa:"Pesquisa / estudo piloto", apoio:"Apoio à decisão (uso clínico futuro)"
 };
+/* Versão registrada em cada ficha (governança): muda quando a lógica de
+   tradução, filtro de pertinência ou escores muda. */
+var APP_VERSION = "pública v2026.12.18";
 
 /* ---------- Tradução PT -> termos técnicos em inglês (100% local) ----------
    As bases (Europe PMC, ClinicalTrials.gov) indexam quase tudo em inglês:
@@ -378,6 +416,13 @@ var CONTEXTO_LABEL = {
      consulta — nunca é enviada como se fosse inglês. Foi o vazamento de
      "pele" e "celular" sem tradução que fez um tema de câncer de pele
      devolver cardiologia.
+   - Siglas (PET/CT, TMTV), nomes próprios (Hodgkin) e termos já em
+     inglês (chatbot, burnout, neonatal, fraud, no-show) são MANTIDOS
+     como estão — não somem da consulta.
+   - Termo aparentemente central sem tradução não some em silêncio:
+     gera aviso e a busca só prossegue após confirmação de quem pediu.
+     Sem perda central, a consulta em inglês aparece auditável no
+     registro da ficha.
    - Se nenhum termo central do problema for traduzido, nenhuma busca é
      feita e nenhuma ficha é gerada: quem pediu é avisado. */
 function normPT(s){
@@ -387,6 +432,79 @@ function normPT(s){
 }
 /* Chaves já normalizadas (minúsculas, sem acentos). */
 var PHRASES_EN = [
+  ["faltas a consultas agendadas","no-show scheduled appointments"],
+  ["falta a consultas agendadas","no-show scheduled appointments"],
+  ["faltas em consultas agendadas","no-show scheduled appointments"],
+  ["faltas a consultas","no-show appointments"],
+  ["falta a consulta","no-show appointment"],
+  ["faltas em consultas","no-show appointments"],
+  ["falta em consulta","no-show appointment"],
+  ["faltas nas consultas","no-show appointments"],
+  ["ausencias em consultas","no-show appointments"],
+  ["ausencia em consulta","no-show appointment"],
+  ["consultas agendadas","scheduled appointments"],
+  ["consulta agendada","scheduled appointment"],
+  ["contas hospitalares","hospital billing accounts"],
+  ["conta hospitalar","hospital billing account"],
+  ["escalas de enfermagem","nurse staffing schedules"],
+  ["escala de enfermagem","nurse staffing schedule"],
+  ["dimensionamento de enfermagem","nurse staffing"],
+  ["transcricao de consultas","clinical consultation transcription"],
+  ["transcricao de consulta","clinical consultation transcription"],
+  ["transcricao clinica","clinical transcription"],
+  ["ditado medico","medical dictation"],
+  ["assistente virtual","virtual assistant"],
+  ["sepse neonatal","neonatal sepsis"],
+  ["choque septico","septic shock"],
+  ["linfoma de hodgkin","hodgkin lymphoma"],
+  ["volume metabolico tumoral","metabolic tumor volume"],
+  ["acido urico","uric acid"],
+  ["pre natal","prenatal"],
+  ["pos parto","postpartum"],
+  ["baixo peso ao nascer","low birth weight"],
+  ["mortalidade infantil","infant mortality"],
+  ["mortalidade materna","maternal mortality"],
+  ["parto normal","vaginal delivery"],
+  ["atividade fisica","physical activity"],
+  ["saude suplementar","supplementary health"],
+  ["sistema unico de saude","unified health system"],
+  ["estrategia saude da familia","family health strategy"],
+  ["agente comunitario de saude","community health worker"],
+  ["visita domiciliar","home visit"],
+  ["atendimento domiciliar","home care"],
+  ["cuidado domiciliar","home care"],
+  ["vigilancia epidemiologica","epidemiological surveillance"],
+  ["cobertura vacinal","vaccination coverage"],
+  ["infeccao hospitalar","healthcare-associated infection"],
+  ["higiene das maos","hand hygiene"],
+  ["lesao por pressao","pressure injury"],
+  ["ulcera por pressao","pressure ulcer"],
+  ["dor cronica","chronic pain"],
+  ["transtorno mental","mental disorder"],
+  ["esgotamento profissional","occupational burnout"],
+  ["funcao renal","kidney function"],
+  ["funcao hepatica","liver function"],
+  ["funcao pulmonar","lung function"],
+  ["nefropatia diabetica","diabetic nephropathy"],
+  ["neuropatia diabetica","diabetic neuropathy"],
+  ["doenca coronariana","coronary artery disease"],
+  ["centro cirurgico","operating room"],
+  ["evolucao clinica","clinical progress note"],
+  ["receita hospitalar","hospital revenue"],
+  ["onda de calor","heat wave"],
+  ["qualidade do ar","air quality"],
+  ["nodulos pulmonares","pulmonary nodules"],
+  ["nodulos de pulmao","lung nodules"],
+  ["nodulo de pulmao","lung nodule"],
+  ["foto de pele","skin photo"],
+  ["fotos de pele","skin photos"],
+  ["consulta medica","medical consultation"],
+  ["consultas medicas","medical consultations"],
+  ["modelo fundacional","foundation model"],
+  ["modelos fundacionais","foundation models"],
+  ["mensagens de texto","text messages"],
+  ["mensagem de texto","text message"],
+  ["parar de fumar","smoking cessation"],
   ["volume metabolico tumoral total","total metabolic tumor volume"],
   ["tomografia por emissao de positrons","positron emission tomography"],
   ["doenca pulmonar obstrutiva cronica","chronic obstructive pulmonary disease"],
@@ -547,13 +665,36 @@ var WORD_EN = {
   "detectar":"detect","diagnosticar":"diagnose","prever":"predict","predizer":"predict","classificar":"classify","segmentar":"segment","quantificar":"quantify","estimar":"estimate","avaliar":"evaluate","monitorar":"monitor","tratar":"treat","prevenir":"prevent","rastrear":"screen","priorizar":"prioritize","triar":"triage","encaminhar":"refer","internar":"hospitalize","operar":"operate","prescrever":"prescribe","administrar":"administer","aplicar":"apply","medir":"measure","analisar":"analyze","comparar":"compare","validar":"validate","treinar":"train","testar":"test","implementar":"implement","automatizar":"automate","reduzir":"reduce","aumentar":"increase","melhorar":"improve","antecipar":"anticipate","evitar":"avoid","identificar":"identify",
   "automatica":"automated","automatico":"automated","automaticas":"automated","automaticos":"automated","automatizada":"automated","automatizado":"automated","manual":"manual","precoce":"early","precoces":"early","tardio":"late","tardia":"late","agudo":"acute","aguda":"acute","cronico":"chronic","cronica":"chronic","grave":"severe","graves":"severe","leve":"mild","moderado":"moderate","moderada":"moderate","severo":"severe","severa":"severe","maligno":"malignant","maligna":"malignant","benigno":"benign","benigna":"benign","invasivo":"invasive","invasiva":"invasive","metastatico":"metastatic","metastatica":"metastatic","primario":"primary","primaria":"primary","secundario":"secondary","secundaria":"secondary","recorrente":"recurrent","refratario":"refractory","resistente":"resistant","sensivel":"sensitive","especifico":"specific","positivo":"positive","negativo":"negative","normal":"normal","anormal":"abnormal","elevado":"elevated","elevada":"elevated","baixo":"low","baixa":"low","alto":"high","suspeito":"suspected","suspeita":"suspected","provavel":"probable","possivel":"possible","raro":"rare","rara":"rare","comum":"common","frequente":"frequent","assintomatico":"asymptomatic","sintomatico":"symptomatic","febril":"febrile","estavel":"stable","instavel":"unstable","critico":"critical","critica":"critical","criticos":"critical","urgente":"urgent","eletivo":"elective","hospitalar":"hospital","domiciliar":"home","digital":"digital","digitais":"digital","virtual":"virtual","online":"online","movel":"mobile","portatil":"portable","vestivel":"wearable","inteligente":"intelligent","inteligentes":"intelligent","autonomo":"autonomous","autonoma":"autonomous","supervisionado":"supervised",
   "cardiovascular":"cardiovascular","respiratorio":"respiratory","respiratoria":"respiratory","digestivo":"digestive","urinario":"urinary","reprodutor":"reproductive","nervoso":"nervous","endocrino":"endocrine","imune":"immune","imunologico":"immunological","linfatico":"lymphatic","musculoesqueletico":"musculoskeletal","sistemico":"systemic","sistemica":"systemic","metabolico":"metabolic","metabolica":"metabolic","vascular":"vascular","coronariano":"coronary","coronariana":"coronary","cerebral":"cerebral","cerebrais":"cerebral","pulmonar":"pulmonary","pulmonares":"pulmonary","hepatico":"hepatic","hepatica":"hepatic","renal":"renal","renais":"renal","gastrico":"gastric","intestinal":"intestinal","colorretal":"colorectal","pancreatico":"pancreatic","esplenico":"splenic","osseo":"bone","ossea":"bone","muscular":"muscular","articular":"articular","cutaneo":"cutaneous","cutanea":"cutaneous","subcutaneo":"subcutaneous","intradermico":"intradermal","ocular":"ocular","auditivo":"auditory","visual":"visual","congenito":"congenital","congenita":"congenital","hereditario":"hereditary","geneticos":"genetic","genomico":"genomic","mutacao":"mutation","mutacoes":"mutations","polimorfismo":"polymorphism","biomarcador":"biomarker","biomarcadores":"biomarkers","marcador":"marker","marcadores":"markers","antigeno":"antigen","anticorpo":"antibody","anticorpos":"antibodies","sorologia":"serology","virus":"virus","bacteria":"bacteria","bacterias":"bacteria","fungo":"fungus","fungos":"fungi","parasita":"parasite","parasitas":"parasites",
-  "pet":"PET","spect":"SPECT","dicom":"DICOM","pacs":"PACS","suv":"SUV","tc":"computed tomography","rm":"magnetic resonance imaging","ecg":"electrocardiogram","eeg":"electroencephalogram","dpoc":"COPD","hiv":"HIV","hpv":"HPV","fhir":"FHIR","hl7":"HL7"
+  "pet":"PET","spect":"SPECT","dicom":"DICOM","pacs":"PACS","suv":"SUV","tc":"computed tomography","rm":"magnetic resonance imaging","ecg":"electrocardiogram","eeg":"electroencephalogram","dpoc":"COPD","hiv":"HIV","hpv":"HPV","fhir":"FHIR","hl7":"HL7",
+  /* Glossário operacional ampliado com curadoria (correções Duet):
+     gestão/assistência, tecnologia de voz/texto, população e termos
+     que antes se perdiam em silêncio — Hodgkin, neonatal, chatbot,
+     burnout, fraude, faltas, transcrição, eletrocardiograma etc. */
+  "hodgkin":"hodgkin","neonatal":"neonatal","neonato":"neonate","neonatos":"neonates","prenatal":"prenatal","antenatal":"antenatal","perinatal":"perinatal","gestacional":"gestational","puerperal":"puerperal","prematuro":"preterm","prematuros":"preterm","prematuridade":"prematurity","lactente":"infant","lactentes":"infants","infantil":"childhood","pediatrico":"pediatric","pediatrica":"pediatric","geriatrico":"geriatric","obstetrico":"obstetric","cirurgico":"surgical","cirurgica":"surgical","ocupacional":"occupational","chatbot":"chatbot","chatbots":"chatbots","assistente":"assistant","mensagem":"message","mensagens":"messages","lembrete":"reminder","lembretes":"reminders","teleconsulta":"teleconsultation","telemonitoramento":"telemonitoring","transcricao":"transcription","transcrever":"transcribe","ditado":"dictation","voz":"voice","fala":"speech","audio":"audio","gravacao":"recording","resumo":"summary","sumarizacao":"summarization","relatorio":"report","relatorios":"reports","eletrocardiograma":"electrocardiogram","eletrocardiogramas":"electrocardiograms","eletrocardiografia":"electrocardiography","interpretacao":"interpretation","interpretar":"interpret","burnout":"burnout","esgotamento":"exhaustion","exaustao":"exhaustion","profissional":"professional","profissionais":"professionals","trabalhador":"worker","trabalhadores":"workers","medico":"physician","medicos":"physicians","medica":"physician","medicas":"physicians","enfermeiro":"nurse","enfermeiros":"nurses","enfermeira":"nurse","enfermeiras":"nurses","tecnico":"technician","tecnicos":"technicians","equipe":"team","escala":"schedule","escalas":"schedules","dimensionamento":"staffing","plantao":"shift","turno":"shift","turnos":"shifts","absenteismo":"absenteeism","rotatividade":"turnover","sobrecarga":"overload","fraude":"fraud","fraudes":"fraud","fraudulento":"fraudulent","fraudulenta":"fraudulent","conta":"account","contas":"accounts","hospitalares":"hospital","faturamento":"billing","cobranca":"billing","glosa":"claim denial","glosas":"claim denials","auditoria":"audit","duplicidade":"duplicate","abuso":"abuse","desperdicio":"waste","falta":"absence","faltas":"absences","comparecimento":"attendance","ausencia":"absence","ausencias":"absences","cancelamento":"cancellation","cancelamentos":"cancellations","reagendamento":"rescheduling","agendamento":"scheduling","agendar":"schedule","agenda":"schedule","horario":"schedule","horarios":"schedules","consulta":"appointment","consultas":"appointments","agendado":"scheduled","agendada":"scheduled","agendados":"scheduled","agendadas":"scheduled","retorno":"follow-up","vaga":"vacancy","vagas":"vacancies","fila":"queue","espera":"waiting","leito":"bed","leitos":"beds","ocupacao":"occupancy","permanencia":"stay","readmissao":"readmission","reinternacao":"readmission","transferencia":"transfer","encaminhamento":"referral","encaminhamentos":"referrals","regulacao":"regulation","regulatorio":"regulatory","autorizacao":"authorization","aprovacao":"approval","queda":"fall","quedas":"falls","surto":"outbreak","surtos":"outbreaks","epidemia":"epidemic","pandemia":"pandemic","clima":"climate","climatico":"climatic","climatica":"climatic","temperatura":"temperature","calor":"heat","frio":"cold","poluicao":"pollution","desastre":"disaster","enchente":"flood","seca":"drought","incendio":"fire","fumaca":"smoke","urico":"uric","lactato":"lactate","antibiotico":"antibiotic","antibioticos":"antibiotics","antimicrobiano":"antimicrobial","mieloma":"myeloma","tmtv":"tmtv","ct":"ct","mri":"mri","fundacional":"foundation","fundacionais":"foundation","priorizacao":"prioritization","atendimento":"care","cuidado":"care","assistencia":"care","gestao":"management","processo":"process","fluxo":"workflow","trabalho":"work","problema":"problem","projeto":"project","solucao":"solution","ferramenta":"tool","plataforma":"platform","servico":"service","setor":"sector","unidade":"unit","centro":"center","instituicao":"institution","empresa":"company","cliente":"client","usuario":"user","pessoa":"person","pessoas":"people","caso":"case","casos":"cases","situacao":"situation","cenario":"scenario","objetivo":"objective","meta":"goal","tempo":"time","acesso":"access","qualidade":"quality","custo":"cost","custos":"costs","eficiencia":"efficiency","desempenho":"performance","produtividade":"productivity","decisao":"decision","decisoes":"decisions","apoio":"support","suporte":"support","ajuda":"help","sintoma":"symptom","sintomas":"symptoms","tratamento":"treatment","tratamentos":"treatments","terapia":"therapy","terapias":"therapies","medicamento":"medication","medicamentos":"medications","remedio":"medication","remedios":"medications","droga":"drug","drogas":"drugs","dispensacao":"dispensing","ambulancia":"ambulance","transporte":"transport","recuperacao":"recovery","cesarea":"cesarean","desmame":"weaning","deficiencia":"deficiency","vitamina":"vitamin","tabagismo":"smoking","tabagista":"smoker","alcool":"alcohol","alcoolismo":"alcoholism","dependencia":"dependence","vicio":"addiction","exercicio":"exercise","exercicios":"exercises","sono":"sleep","alimentacao":"diet","dieta":"diet","sofrimento":"suffering","suicidio":"suicide","automutilacao":"self-harm","violencia":"violence","negligencia":"neglect","delirium":"delirium","confusao":"confusion","lombalgia":"low back pain","cervicalgia":"neck pain","papanicolau":"pap smear","espirometria":"spirometry","cobertura":"coverage","equidade":"equity","desigualdade":"inequality","vulnerabilidade":"vulnerability","territorio":"territory","comunidade":"community","bairro":"neighborhood","municipio":"municipality","rural":"rural","urbano":"urban","indigena":"indigenous","jovem":"young","jovens":"young","nutricionista":"dietitian","psicologo":"psychologist","fisioterapeuta":"physiotherapist","farmaceutico":"pharmacist","dentista":"dentist","patologista":"pathologist","cirurgiao":"surgeon","anestesista":"anesthesiologist","intensivista":"intensivist","despesa":"expense","despesas":"expenses","orcamento":"budget","compras":"procurement","estoque":"inventory","logistica":"logistics","manutencao":"maintenance","equipamento":"equipment","equipamentos":"equipment","insumo":"supply","insumos":"supplies","material":"material","materiais":"materials","privacidade":"privacy","consentimento":"consent","etica":"ethics","transparencia":"transparency","explicabilidade":"explainability","governanca":"governance","incidente":"incident","erro":"error","erros":"errors","falha":"failure","falhas":"failures","letalidade":"lethality","referencia":"reference","referencias":"references","publico":"public","publica":"public","privado":"private","privada":"private","suplementar":"supplementary","comunitario":"community","comunitaria":"community","terciario":"tertiary","assistida":"assisted","assistido":"assisted","guiada":"guided","guiado":"guided","novo":"new","nova":"new","atual":"current","recente":"recent","grande":"large","maior":"greater","menor":"smaller","melhor":"better","rapido":"fast","lenta":"slow","dificil":"difficult","facil":"easy","importante":"important","necessario":"necessary","automaticamente":"automatically","manualmente":"manually","atualmente":"currently","resumir":"summarize","organizar":"organize","gerenciar":"manage","otimizar":"optimize","diminuir":"decrease","acompanhar":"follow","apoiar":"support","auxiliar":"assist","ajudar":"help","permitir":"allow","possibilitar":"enable","calculo":"calculation","calcular":"calculate","texto":"text","textos":"texts","fumar":"smoking","parar":"stop","cessacao":"cessation"
 };
 /* Termos já em inglês que podem aparecer misturados num texto em
-   português (ex.: "deep learning para câncer de pele"): são mantidos
-   como estão, porque já são inglês — não são português vazando. */
+   português (ex.: "deep learning para câncer de pele", "chatbot",
+   "burnout"): são mantidos como estão, porque já são inglês — não são
+   português vazando. Além desta lista, qualquer palavra que seja a
+   tradução inglesa de um termo do glossário (fraud, billing, staffing,
+   transcription, electrocardiogram, prenatal, outbreak, climate,
+   falls, accounts, neonatal, hodgkin…) também é mantida. */
 var EN_KEEP = {};
-["skin","cancer","cancers","melanoma","lymphoma","leukemia","sepsis","pneumonia","diabetes","hypertension","stroke","dementia","tumor","tumour","lesion","lesions","detection","diagnosis","diagnostic","imaging","screening","deep","learning","machine","neural","network","networks","artificial","intelligence","smartphone","camera","sensor","sensors","wearable","device","devices","software","application","applications","mobile","digital","clinical","patient","patients","treatment","disease","diseases","syndrome","chronic","acute","severe","blood","heart","lung","lungs","liver","kidney","brain","bone","cell","cells","data","model","models","prediction","classification","segmentation","analysis","health","medicine","medical","surgery","therapy","vaccine","virus","bacteria","gene","genes","protein","proteins","covid"].forEach(function(w){ EN_KEEP[w]=1; });
+["skin","cancer","cancers","melanoma","lymphoma","leukemia","sepsis","pneumonia","diabetes","hypertension","stroke","dementia","tumor","tumour","lesion","lesions","detection","diagnosis","diagnostic","imaging","screening","deep","learning","machine","neural","network","networks","artificial","intelligence","smartphone","camera","sensor","sensors","wearable","wearables","device","devices","software","application","applications","mobile","digital","clinical","patient","patients","treatment","disease","diseases","syndrome","chronic","acute","severe","blood","heart","lung","lungs","liver","kidney","brain","bone","cell","cells","data","model","models","prediction","classification","segmentation","analysis","health","medicine","medical","surgery","therapy","vaccine","virus","bacteria","gene","genes","protein","proteins","covid","hodgkin","neonatal","chatbot","chatbots","burnout","fraud","billing","accounts","transcription","electrocardiogram","prenatal","outbreak","climate","falls","staffing","nurse","nurses","appointment","appointments","scheduled","consultation","consultations","pulmonary","nodules","nodule","lymphoma","burden","pet","ct","mri","ecg","tmtv","suv","dicom","pacs","nlp","app","apps","online","virtual","assistant","speech","recognition","dictation","gout","uric","acid","septic","newborn","pregnant","pregnancy","maternal","antenatal","pediatric","paediatric","elderly","children","childhood","physicians","doctors","workers","professionals","waiting","queue","beds","occupancy","readmission","scheduling","cancellation","absenteeism","turnover","smoking","suicide","violence","anemia","delirium","retinopathy","dermoscopy","mammography","colonoscopy","echocardiogram","ultrasound","tomography","resonance","foundation","workflow","triage","prioritization","management","quality","safety","risk","cost","effectiveness","outcome","outcomes","survival","mortality","prevalence","incidence","validation","external","prospective","retrospective","multicenter","randomized","cohort","systematic","review","meta-analysis"].forEach(function(w){ EN_KEEP[w]=1; });
+var EN_VOCAB = {};
+Object.keys(WORD_EN).forEach(function(k){
+  String(WORD_EN[k]).toLowerCase().split(/[^a-z0-9-]+/).forEach(function(w){ if(w) EN_VOCAB[w]=1; });
+});
+PHRASES_EN.forEach(function(pair){
+  pair[1].toLowerCase().split(/[^a-z0-9-]+/).forEach(function(w){ if(w) EN_VOCAB[w]=1; });
+});
+var EN_COMPOUND = {"no-show":1,"follow-up":1,"speech-to-text":1,"x-ray":1,"check-up":1,"self-harm":1,"healthcare-associated":1,"meta-analysis":1,"cost-effectiveness":1,"low-dose":1};
+function isEnglishTerm(w){
+  if(!w) return false;
+  if(EN_KEEP[w] || EN_VOCAB[w] || EN_COMPOUND[w]) return true;
+  if(w.length>3 && w.charAt(w.length-1)==="s" && (EN_KEEP[w.slice(0,-1)] || EN_VOCAB[w.slice(0,-1)])) return true;
+  return false;
+}
 function lookupWord(w){
   if(!w) return null;
   if(WORD_EN[w]) return WORD_EN[w];
@@ -569,122 +710,470 @@ function lookupWord(w){
   return null;
 }
 function pushTerm(out, term){
-  term.toLowerCase().split(/\s+/).forEach(function(w){ if(w && out.indexOf(w)===-1 && out.length<16) out.push(w); });
+  term.toLowerCase().split(/\s+/).forEach(function(w){ if(w && out.indexOf(w)===-1 && out.length<20) out.push(w); });
 }
-function englishTerms(text){
+/* Palavras de ligação e termos genéricos em português: não entram na
+   consulta e não contam como perda central. */
+var PT_IGNORE = {};
+["de","da","do","das","dos","em","para","com","uma","um","que","pela","pelo","pelas","pelos","na","nas","nos","no","ao","aos","como","sobre","entre","quando","onde","sem","por","mas","seu","sua","seus","suas","meu","minha","isso","este","esta","esse","essa","sao","nao","mais","muito","muita","tambem","ainda","depois","antes","durante","atraves","usando","uso","pode","podem","deve","ser","ter","foi","vai","era","hoje","ontem","amanha","sempre","nunca","apenas","somente","mesmo","mesma","outro","outra","cada","todo","toda","todos","todas","algum","alguma","nenhum","nenhuma","qualquer","varios","varias","poucos","muitas","pouco","bastante","demais","menos","tanto","quanto","assim","entao","porque","pois","porem","contudo","todavia","entretanto","portanto","enfim","afinal","alias","inclusive","sobretudo","principalmente","especialmente","geralmente","normalmente","recentemente","frequentemente","raramente","quero","queremos","gostaria","preciso","precisamos","feita","feito","realizada","realizado","realizadas","realizados","problema","projeto","iniciativa","solucao","ferramenta","sistema","plataforma","servico","processo","fluxo","trabalho","area","setor","unidade","centro","instituicao","empresa","cliente","usuario","pessoa","pessoas","caso","casos","situacao","cenario","contexto","objetivo","meta","tempo","acesso","qualidade","eficiencia","desempenho","produtividade","gestao","atendimento","cuidado","assistencia","apoio","suporte","ajuda","equipe","e","a","o","as","os","se","lhe","me","te","ja","so","bem","mal","logo","cedo","tarde","aqui","ali","la"].forEach(function(w){ PT_IGNORE[w]=1; });
+function isCentralLost(w){
+  if(!w || w.length<4) return false;
+  if(/mente$/.test(w)) return false;              /* advérbio */
+  if(/(ar|er|ir)$/.test(w) && w.length>=6 && !/(cancer|pulmao)$/.test(w)) return false; /* verbo no infinitivo: a ação, não o conceito */
+  return true;
+}
+/* Traduz o texto em português SOMENTE pelo glossário embutido e devolve
+   também o que se perdeu: termo central sem tradução nunca some em
+   silêncio (gera aviso/confirmação) e nunca vai como se fosse inglês. */
+function analyzeTerms(text){
   var raw = text || "";
-  var out = [];
-  /* Siglas do texto original (PET/CT, TMTV, SUV…) entram como estão */
-  var sig = raw.match(/[A-Z][A-Z0-9]{1,}(?:\/[A-Z0-9]+)?/g) || [];
-  sig.forEach(function(a){ if(a==="IA") return; var m = lookupWord(normPT(a)); if(m) pushTerm(out, m); else pushTerm(out, a); });
-  var words = normPT(raw).replace(/[^a-z0-9\s\/]/g," ").split(/\s+/).filter(Boolean);
+  var origTokens = raw.match(/[A-Za-zÀ-ÿ0-9]+(?:[\/-][A-Za-zÀ-ÿ0-9]+)*/g) || [];
+  var origWords = [], normWords = [];
+  origTokens.forEach(function(tok){
+    var normTok = normPT(tok);
+    if(EN_COMPOUND[normTok]){ origWords.push(tok); normWords.push(normTok); return; }
+    var parts = tok.split(/[\/-]/);
+    parts.forEach(function(part){
+      if(!part) return;
+      origWords.push(part); normWords.push(normPT(part));
+    });
+  });
+  var out = [], lost = [], lostCentral = [], keptProper = [], overflow = [];
+  function pushChecked(term){
+    String(term).toLowerCase().split(/\s+/).forEach(function(w){
+      if(!w || out.indexOf(w)>-1) return;
+      if(out.length>=20){ overflow.push(w); return; }
+      out.push(w);
+    });
+  }
   var i = 0;
-  while(i < words.length){
-    /* Frases compostas primeiro, da mais longa para a mais curta */
+  while(i < normWords.length){
     var matched = null, mlen = 0;
-    for(var L = Math.min(MAXPH, words.length - i); L >= 2; L--){
-      var gram = words.slice(i, i+L).join(" ");
+    for(var L = Math.min(MAXPH, normWords.length - i); L >= 2; L--){
+      var gram = normWords.slice(i, i+L).join(" ");
       if(PHRASE_MAP[gram]){ matched = PHRASE_MAP[gram]; mlen = L; break; }
     }
-    if(matched){ pushTerm(out, matched); i += mlen; continue; }
-    var w = words[i];
-    if(w.indexOf("/") > -1){
-      w.split("/").forEach(function(p){ var mm = lookupWord(p); if(mm) pushTerm(out, mm); else if(EN_KEEP[p]) pushTerm(out, p); });
+    if(matched){ pushChecked(matched); i += mlen; continue; }
+    var w = normWords[i], orig = origWords[i] || w;
+    if(PT_IGNORE[w]){ i++; continue; }
+    if(/^[0-9]+$/.test(w)){ i++; continue; }
+    if(EN_COMPOUND[w]){ pushChecked(w); i++; continue; }
+    var m = lookupWord(w);
+    if(m){ pushChecked(m); i++; continue; }
+    if(isEnglishTerm(w)){ pushChecked(w); i++; continue; }
+    if(/^[A-Z0-9]{2,}$/.test(orig)){
+      if(orig !== "IA" && orig !== "AI") pushChecked(w);
       i++; continue;
     }
-    var m2 = lookupWord(w);
-    if(m2){ pushTerm(out, m2); i++; continue; }
-    if(EN_KEEP[w]){ pushTerm(out, w); i++; continue; }
-    /* Sem tradução conhecida no glossário: a palavra é DESCARTADA
-       (palavra de ligação ou português ainda não mapeado). Nada de
-       passar português como se fosse inglês. */
+    if(i>0 && /^[A-ZÀ-Þ][a-zà-ÿ]+$/.test(orig)){
+      /* Nome próprio no meio da frase (Hodgkin, Alzheimer…): mantido. */
+      pushChecked(w); keptProper.push(orig); i++; continue;
+    }
+    lost.push(orig);
+    if(isCentralLost(w)) lostCentral.push(orig);
     i++;
   }
-  return out.slice(0,14).join(" ");
+  overflow.forEach(function(w){ lostCentral.push(w); });
+  return { terms:out, query:out.join(" "), lost:lost, lostCentral:lostCentral, keptProper:keptProper };
+}
+function englishTerms(text){
+  return analyzeTerms(text).query;
 }
 /* ---------- Fluxo de tradução (sistêmico, 100% local) ----------
-   1) Texto que não parece português (já em inglês) é usado como está.
+   1) Texto que não parece português (já em inglês) é usado como está,
+      mantendo siglas e compostos como "no-show".
    2) Texto em português é traduzido SOMENTE pelo glossário embutido
-      acima (englishTerms, forma estrita). Não há serviço externo de
-      tradução nem API de terceiros neste fluxo.
-   3) Se o glossário não traduzir nenhum termo central (menos de 2
-      termos ou nenhum termo forte), a busca NÃO é feita: quem pediu é
-      avisado de que não foi possível traduzir os termos centrais e de
-      que não há evidência específica sem essa tradução. */
+      acima (analyzeTerms). Não há serviço externo de tradução.
+   3) Se um termo aparentemente central não for traduzido, a busca só
+      prossegue após aviso e confirmação de quem pediu — nunca há
+      perda central em silêncio. Sem perda central, a consulta em
+      inglês aparece auditável no registro da ficha.
+   4) Se nenhum conceito central for traduzido, nenhuma busca é feita
+      e nenhuma ficha é gerada: quem pediu é avisado. */
 var PT_FUNC = {};
-["de","da","do","das","dos","em","para","com","uma","um","que","pela","pelo","pelas","pelos","na","nas","nos","ao","aos","como","sobre","entre","quando","onde","sem","por","mas","seu","sua","seus","suas","meu","minha","isso","este","esta","esse","essa","sao","nao","mais","muito","muita","tambem","ainda","depois","antes","durante","atraves","usando","uso","pode","podem","deve","ser","ter","foi","vai","era"].forEach(function(w){ PT_FUNC[w]=1; });
+["de","da","do","das","dos","em","para","com","uma","um","que","pela","pelo","pelas","pelos","na","nas","nos","no","ao","aos","como","sobre","entre","quando","onde","sem","por","mas","seu","sua","seus","suas","meu","minha","isso","este","esta","esse","essa","sao","nao","mais","muito","muita","tambem","ainda","depois","antes","durante","atraves","usando","uso","pode","podem","deve","ser","ter","foi","vai","era"].forEach(function(w){ PT_FUNC[w]=1; });
 function looksPortuguese(text){
   var raw = text || "";
   if(/[à-ÿ]/.test(raw)) return true;
-  var tokens = normPT(raw).replace(/[^a-z0-9\s]/gi," ").split(/\s+/).filter(Boolean);
-  var markers = 0, dictHits = 0;
-  tokens.forEach(function(w){ if(PT_FUNC[w]) markers++; if(lookupWord(w) || EN_KEEP[w]) dictHits++; });
-  return markers >= 2 || (markers >= 1 && dictHits >= 1);
+  var norm = " " + normPT(raw).replace(/[^a-z0-9]+/g," ") + " ";
+  var tokens = norm.trim().split(/\s+/).filter(Boolean);
+  var markers = 0, ptOnly = 0;
+  tokens.forEach(function(w){
+    if(PT_FUNC[w]) markers++;
+    /* Palavra do glossário cuja tradução difere dela mesma é português
+       (sepse, linfoma, pele, fraude…); palavra idêntica nos dois
+       idiomas (cancer, camera, neonatal, chatbot, burnout, hodgkin)
+       não decide sozinha. */
+    if(WORD_EN[w] && String(WORD_EN[w]).toLowerCase() !== w && !EN_KEEP[w]) ptOnly++;
+  });
+  if(ptOnly >= 1) return true;
+  if(markers >= 2) return true;
+  if(markers >= 1 && tokens.some(function(w){ return !!lookupWord(w); })) return true;
+  /* Frase composta em português sem acento ("pre natal", "cancer de pele") */
+  for(var i=0;i<PHRASES_EN.length;i++){
+    if(norm.indexOf(" " + PHRASES_EN[i][0] + " ") > -1) return true;
+  }
+  return false;
 }
 var EN_STOP = {};
 ["the","a","an","of","in","on","for","with","and","or","to","by","from","at","as","is","are","was","were","be","been","being","using","use","used","uses","via","through","during","between","among","per","into","over","under","after","before","than","then","that","this","these","those","it","its","their","our","your","they","we","you","he","she","not","no","can","could","should","would","may","might","will","do","does","did","have","has","had","if","when","while","which","who","what","where","how","why","all","any","each","more","most","other","some","such","only","also","based"].forEach(function(w){ EN_STOP[w]=1; });
 /* Monta a consulta a partir de um texto JÁ em inglês (digitado em
-   inglês): remove palavras de ligação, mantém os termos de conteúdo
-   e as siglas do texto original (PET/CT, TMTV…). */
+   inglês): remove palavras de ligação, mantém termos de conteúdo,
+   siglas (PET/CT, TMTV) e compostos (no-show, follow-up). */
 function queryFromEnglish(enText, originalText){
   var out = [];
   var raw = originalText || enText || "";
-  var sig = raw.match(/[A-Z][A-Z0-9]{1,}(?:\/[A-Z0-9]+)?/g) || [];
-  sig.forEach(function(a){ if(a==="IA" || a==="AI") return; var m = lookupWord(normPT(a)); if(m) pushTerm(out, m); else pushTerm(out, a); });
-  var words = (enText || "").toLowerCase().replace(/[^a-z0-9\s\/]/g," ").split(/\s+/);
-  words.forEach(function(w){
-    if(!w) return;
-    if(w.indexOf("/")>-1){ w.split("/").forEach(function(p){ if(p && p.length>=2 && !EN_STOP[p]) pushTerm(out, p); }); return; }
-    if(EN_STOP[w] || w.length<3) return;
-    pushTerm(out, w);
+  var tokens = raw.match(/[A-Za-z0-9]+(?:[\/-][A-Za-z0-9]+)*/g) || [];
+  tokens.forEach(function(tok){
+    var low = tok.toLowerCase();
+    if(EN_COMPOUND[low]){ pushTerm(out, low); return; }
+    tok.split(/[\/-]/).forEach(function(part){
+      var w = part.toLowerCase();
+      if(!w || w.length<2) return;
+      if(w === "ai" || w === "ia") return;
+      if(EN_STOP[w]) return;
+      var m = lookupWord(w);
+      if(m && String(m).toLowerCase() !== w && !isEnglishTerm(w)) pushTerm(out, m);
+      else pushTerm(out, w);
+    });
   });
-  return out.slice(0,14).join(" ");
+  return out.join(" ");
+}
+function querySufficient(query){
+  var core = coreTerms(query);
+  var n = query ? query.split(/\s+/).filter(Boolean).length : 0;
+  return core.strong.length >= 1 && (n >= 2 || core.concepts.length >= 1);
 }
 function resolveQuery(text){
   if(!looksPortuguese(text)){
-    return Promise.resolve({ query: queryFromEnglish(text, text), mode:"direct", note:"" });
+    var qEn = queryFromEnglish(text, text);
+    if(!querySufficient(qEn)){
+      return Promise.resolve({ query:"", mode:"failed", note:"", lost:[], lostCentral:[], needsConfirm:false });
+    }
+    return Promise.resolve({ query:qEn, mode:"direct", note:"", lost:[], lostCentral:[], needsConfirm:false });
   }
-  var q = englishTerms(text);
-  var n = q ? q.split(/\s+/).filter(Boolean).length : 0;
-  var core = coreTerms(q);
-  if(n >= 2 && core.strong.length >= 1){
-    return Promise.resolve({ query:q, mode:"dict", note:"" });
+  var a = analyzeTerms(text);
+  if(!querySufficient(a.query)){
+    return Promise.resolve({ query:"", mode:"failed", note:"", lost:a.lost, lostCentral:a.lostCentral, needsConfirm:false, attemptedQuery:a.query });
   }
-  return Promise.resolve({ query:"", mode:"failed", note:"" });
+  return Promise.resolve({
+    query:a.query, mode:"dict", note:"",
+    lost:a.lost, lostCentral:a.lostCentral,
+    needsConfirm:a.lostCentral.length > 0
+  });
 }
+/* Aviso/confirmação só quando há perda central: mostra os termos que
+   não serão buscados e a consulta em inglês que seria usada. */
+function showLostTermConfirm(el, rq, onConfirm){
+  if(!el){ onConfirm(); return; }
+  el.hidden = false;
+  el.innerHTML = "<strong>Atenção: termo(s) aparentemente central(is) sem tradução no glossário:</strong> "+
+    esc(rq.lostCentral.join(", "))+
+    ". Eles não serão enviados como português nem entrarão na consulta em inglês (“"+esc(rq.query)+"”), então a busca pode ficar mais ampla ou de outro tema. Reformule o problema, escreva o termo principal em inglês — ou confirme para buscar mesmo assim sem esses termos."+
+    '<br><button type="button" class="btn btn-sm">Buscar mesmo assim sem esses termos</button>';
+  var b = el.querySelector("button");
+  if(b) b.addEventListener("click", function(){ el.hidden = true; el.innerHTML = ""; onConfirm(); });
+}
+function hideConfirm(el){ if(el){ el.hidden = true; el.innerHTML = ""; } }
 
-/* ---------- Filtro de pertinência (defesa em profundidade) ----------
+/* ---------- Filtro de pertinência por conceito central ----------
    Mesmo com a consulta certa, uma base pode devolver literatura alheia
-   ao tema (na ordenação por citações, o topo enche de artigos muito
-   citados de outros assuntos). Depois da busca, artigo e ensaio só
-   ficam se o título — e o resumo, quando a fonte o traz — contiver ao
-   menos um termo central do tema (os termos específicos da consulta,
-   fora os genéricos de método) ou dois termos quaisquer da consulta.
-   Se nada for pertinente, o resultado é “sem evidência específica”,
+   ao tema. Depois da busca, artigo e ensaio só ficam se o título — e o
+   resumo, quando a fonte o traz — satisfizer TODOS os conceitos
+   centrais do problema (AND entre conceitos, OR entre sinônimos do
+   mesmo conceito). Termo forte de cenário ("hospital", "outpatient",
+   "mental" isolado) nunca basta: "fraude em contas hospitalares" exige
+   fraud + billing/accounts/claims, e "faltas a consultas" exige
+   no-show/missed appointment — artigo de cardiologia não entra.
+   Sem conceito curado reconhecido, exige ao menos dois termos fortes
+   da consulta (ou o único termo forte, se só houver um).
+   Se nada for pertinente, o resultado é "sem evidência específica",
    nunca uma ficha montada com literatura de outro tema. */
 var GENERIC_EN = {};
-["detection","diagnosis","diagnostic","diagnostics","prediction","predicting","classification","treatment","treatments","clinical","patient","patients","health","healthcare","disease","diseases","automated","automatic","analysis","evaluation","assessment","management","early","model","models","system","systems","method","methods","approach","total","medical","medicine","care","study","studies","based","using","risk"].forEach(function(w){ GENERIC_EN[w]=1; });
+["detection","diagnosis","diagnostic","diagnostics","prediction","predicting","classification","segmentation","treatment","treatments","therapy","clinical","patient","patients","health","healthcare","disease","diseases","disorder","syndrome","automated","automatic","analysis","evaluation","assessment","management","early","model","models","system","systems","method","methods","approach","total","medical","medicine","care","study","studies","based","using","risk","interpretation","identification","recognition","quantification","estimation","monitoring","screening","triage","prioritization","support","decision","assistance","tool","platform","service","services","process","workflow","quality","performance","efficiency","productivity","access","time","cost","costs","new","current","recent","large","greater","smaller","better","fast","slow","difficult","easy","important","necessary","professional","professionals","workers","physicians","doctors","staff","team","students","scheduled","volume","imaging","image","images","machine","learning","deep","neural","network","networks","artificial","intelligence","algorithm","algorithms","data","technology","technologies","digital","online","virtual","remote","manual","assisted","guided","public","private","supplementary","community","primary","secondary","tertiary","problem","project","solution","area","sector","unit","center","institution","company","client","user","person","people","case","cases","situation","scenario","objective","goal","evaluate","assess","monitor","detect","diagnose","predict","classify","segment","quantify","estimate","identify","recognize","prioritize","refer","treat","help","text","texts","message","messages","department","calculation","effectiveness","efficacy","safety","outcome","outcomes"].forEach(function(w){ GENERIC_EN[w]=1; });
+/* Termos de cenário: descrevem onde, não o conceito do problema. */
+var SETTING_EN = {};
+["hospital","hospitals","outpatient","inpatient","clinic","clinics","emergency","intensive","ward","home","domiciliary","rural","urban"].forEach(function(w){ SETTING_EN[w]=1; });
 function normText(s){
   var t = (s || "").toLowerCase();
-  if(t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, " ");
-  return t;
+  if(t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return " " + t.replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim() + " ";
 }
+function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function termHit(text, term){
+  var t = normText(term).trim();
+  if(!t) return false;
+  var pattern = escapeRegExp(t).replace(/ /g, "\\s+");
+  if(new RegExp("(^|[^a-z0-9])" + pattern + "(s|es)?([^a-z0-9]|$)").test(text)) return true;
+  if(t.length>3 && t.charAt(t.length-1)==="s"){
+    var singular = escapeRegExp(t.slice(0,-1)).replace(/ /g, "\\s+");
+    if(new RegExp("(^|[^a-z0-9])" + singular + "([^a-z0-9]|$)").test(text)) return true;
+  }
+  return false;
+}
+var SYNONYMS = {
+  pulmonary:["pulmonary","lung"], lung:["lung","pulmonary"],
+  renal:["renal","kidney"], kidney:["kidney","renal"],
+  hepatic:["hepatic","liver"], liver:["liver","hepatic"],
+  cardiac:["cardiac","heart"], heart:["heart","cardiac"],
+  cerebral:["cerebral","brain"], brain:["brain","cerebral"],
+  elderly:["elderly","older","aged","geriatric"],
+  children:["children","child","pediatric","paediatric"],
+  pregnant:["pregnant","pregnancy","prenatal","antenatal","maternal"],
+  appointment:["appointment","appointments","consultation","consultations","visit","visits"],
+  appointments:["appointments","appointment","consultation","consultations","visit","visits"],
+  consultation:["consultation","consultations","encounter","visit","appointment"],
+  consultations:["consultations","consultation","encounter","visit","appointment"],
+  nurse:["nurse","nurses","nursing"], nurses:["nurses","nurse","nursing"],
+  physician:["physician","physicians","doctor","doctors"],
+  physicians:["physicians","physician","doctor","doctors"],
+  tmtv:["tmtv","metabolic tumor volume","metabolic tumour volume"],
+  lesion:["lesion","lesions"], lesions:["lesions","lesion"],
+  nodule:["nodule","nodules"], nodules:["nodules","nodule"],
+  fracture:["fracture","fractures"], wound:["wound","wounds","ulcer","ulcers"],
+  cancer:["cancer","carcinoma","malignancy","neoplasm","adenocarcinoma"],
+  tumor:["tumor","tumour","tumors","tumours"],
+  burden:["burden"],
+  chest:["chest","thoracic","thorax"],
+  breast:["breast","mammography","mammogram"],
+  skin:["skin","dermoscopy","melanoma","dermatology","dermatological"],
+  colon:["colon","colonic","colorectal","colonoscopy"],
+  colorectal:["colorectal","colon","rectal","colonoscopy"],
+  prostate:["prostate","prostatic"], thyroid:["thyroid"],
+  cervical:["cervical","cervix"], ovarian:["ovarian","ovary"],
+  gastric:["gastric","stomach"], pancreatic:["pancreatic","pancreas"],
+  bladder:["bladder"], bone:["bone","skeletal"],
+  blood:["blood","hematologic","haematologic"]
+};
 function coreTerms(query){
   var all = (query || "").toLowerCase().split(/\s+/).filter(Boolean);
-  var strong = all.filter(function(w){ return w.length>=3 && !GENERIC_EN[w]; });
-  return { all:all, strong:strong };
+  var has = {};
+  all.forEach(function(w){ has[w]=1; });
+  var strong = all.filter(function(w){ return w.length>=3 && !GENERIC_EN[w] && !SETTING_EN[w]; });
+  var required = [], consumed = {}, labels = {};
+  var techConcept = false, techniqueConcept = false;
+  function addConcept(label, groups, consume, flags){
+    if(labels[label]) return;
+    labels[label]=1;
+    required.push({ label:label, groups:groups });
+    (consume||[]).forEach(function(w){ consumed[w]=1; });
+    if(flags && flags.tech) techConcept = true;
+    if(flags && flags.technique) techniqueConcept = true;
+  }
+  function anyOf(){ return Array.prototype.slice.call(arguments); }
+
+  /* Conceitos específicos do painel crítico e de temas operacionais */
+  if(has["hodgkin"]) addConcept("Hodgkin", [anyOf("hodgkin")], ["hodgkin","lymphoma"]);
+  var sites = ["skin","breast","lung","prostate","colon","colorectal","liver","pancreatic","gastric","kidney","bladder","ovarian","cervical","thyroid","brain","bone","blood"];
+  var siteCancer = false;
+  if(has["cancer"] || has["carcinoma"] || has["melanoma"]){
+    sites.forEach(function(site){
+      if(has[site]){
+        siteCancer = true;
+        addConcept(site+" cancer", [SYNONYMS[site]||[site], anyOf("cancer","carcinoma","melanoma","malignancy","neoplasm","adenocarcinoma","lesion","lesions")], [site,"cancer","carcinoma","melanoma"]);
+      }
+    });
+    if(has["melanoma"] && !siteCancer) addConcept("melanoma", [anyOf("melanoma")], ["melanoma"]);
+    if(!siteCancer && !has["melanoma"]) addConcept("cancer", [anyOf("cancer","carcinoma","malignancy","neoplasm","adenocarcinoma")], ["cancer","carcinoma"]);
+  }
+  if((has["nodule"]||has["nodules"]) && (has["pulmonary"]||has["lung"])){
+    addConcept("pulmonary nodule", [anyOf("pulmonary","lung"), anyOf("nodule","nodules","lung rads")], ["pulmonary","lung","nodule","nodules"]);
+  } else if(has["nodule"]||has["nodules"]){
+    var noduleSite = sites.filter(function(s){ return has[s]; })[0];
+    if(noduleSite) addConcept(noduleSite+" nodule", [SYNONYMS[noduleSite]||[noduleSite], anyOf("nodule","nodules")], [noduleSite,"nodule","nodules"]);
+  }
+  if((has["lesion"]||has["lesions"]) && has["skin"] && !siteCancer){
+    addConcept("skin lesion", [anyOf("skin","dermoscopy","melanoma","dermatology"), anyOf("lesion","lesions","melanoma","nevus","nevi","cancer","carcinoma")], ["skin","lesion","lesions"]);
+  }
+  if(has["neonatal"] || has["neonate"] || has["neonates"] || has["newborn"]){
+    addConcept("neonatal", [anyOf("neonatal","newborn","neonate","neonates")], ["neonatal","neonate","neonates","newborn"]);
+  }
+  if(has["prenatal"] || has["antenatal"]){
+    addConcept("prenatal", [anyOf("prenatal","antenatal","pregnancy","pregnant","maternal")], ["prenatal","antenatal"]);
+  }
+  if(has["pediatric"] || has["paediatric"] || has["childhood"]){
+    addConcept("pediatric", [anyOf("pediatric","paediatric","children","child","childhood","infant","infants")], ["pediatric","paediatric","childhood"]);
+  }
+  if(has["sepsis"] || has["septic"]) addConcept("sepsis", [anyOf("sepsis","septic")], ["sepsis","septic"]);
+  if(has["fraud"] || has["fraudulent"]){
+    var fraudGroups = [anyOf("fraud","fraudulent")];
+    if(has["billing"]||has["accounts"]||has["account"]||has["claim"]||has["claims"]||has["hospital"]||has["healthcare"]){
+      fraudGroups.push(anyOf("billing","accounts","account","claim","claims","healthcare","hospital","medical","health insurance"));
+    }
+    addConcept("fraud", fraudGroups, ["fraud","fraudulent","billing","accounts","account","claim","claims"]);
+  }
+  if(has["no-show"] || ((has["absences"]||has["absence"]) && (has["appointments"]||has["appointment"])) || (has["missed"] && (has["appointments"]||has["appointment"]))){
+    addConcept("no-show", [anyOf("no show","missed appointment","missed appointments","nonattendance","non attendance","failed appointment","appointment attendance")], ["no-show","absences","absence","appointments","appointment","missed"]);
+  }
+  if(has["burnout"]){
+    var burnoutGroups = [anyOf("burnout")];
+    if(has["professionals"]||has["professional"]||has["workers"]||has["physicians"]||has["doctors"]||has["nurses"]||has["nursing"]||has["health"]||has["healthcare"]||has["clinicians"]||has["staff"]){
+      burnoutGroups.push(anyOf("professional","professionals","worker","workers","physician","physicians","doctor","doctors","nurse","nurses","nursing","clinician","clinicians","healthcare","health care","radiology","medical","hospital","staff","employee","employees","occupational"));
+    }
+    addConcept("burnout", burnoutGroups, ["burnout","professionals","professional","workers","physicians","doctors","health"]);
+  }
+  if(has["chatbot"] || has["chatbots"]){
+    addConcept("chatbot", [anyOf("chatbot","chatbots","chat bot","conversational agent","conversational agents","virtual assistant")], ["chatbot","chatbots","virtual","assistant"], {tech:true});
+  }
+  if(has["transcription"] || has["transcribe"] || (has["speech"] && has["recognition"])){
+    var trGroups = [anyOf("transcription","transcribe","transcribing","speech to text","speech recognition","dictation","scribe","scribes","ambient ai","ambient artificial intelligence","ambient documentation")];
+    var trConsume = ["transcription","transcribe","speech","recognition","dictation"];
+    if(has["consultation"]||has["consultations"]||has["appointment"]||has["appointments"]||has["clinical"]){
+      trGroups.push(anyOf("consultation","consultations","encounter","visit","clinical","medical note","medical notes","clinician","clinicians","clinic","clinics","patient","patients"));
+      trConsume = trConsume.concat(["consultation","consultations","appointment","appointments","clinical"]);
+    } else if(has["report"]||has["reports"]||has["radiology"]){
+      trGroups.push(anyOf("report","reports","radiology","clinical note","medical note"));
+      trConsume = trConsume.concat(["report","reports","radiology"]);
+    }
+    addConcept("transcription", trGroups, trConsume, {tech:true, technique:true});
+  }
+  if(has["electrocardiogram"]||has["electrocardiograms"]||has["electrocardiography"]||has["ecg"]){
+    addConcept("electrocardiogram", [anyOf("electrocardiogram","electrocardiograms","electrocardiography","ecg","ekg")], ["electrocardiogram","electrocardiograms","electrocardiography","ecg"]);
+  }
+  if(has["uric"] && has["acid"]) addConcept("uric acid", [anyOf("uric acid","hyperuricemia","hyperuricaemia")], ["uric","acid"]);
+  if(has["staffing"] || ((has["nurse"]||has["nurses"]||has["nursing"]) && (has["schedules"]||has["schedule"]||has["scheduling"]))){
+    addConcept("nurse staffing", [anyOf("nurse","nurses","nursing"), anyOf("staffing","staff","schedule","schedules","scheduling","roster","workload")], ["staffing","nurse","nurses","nursing","schedules","schedule","scheduling"]);
+  }
+  if(has["falls"] || has["fall"]) addConcept("falls", [anyOf("fall","falls","falling")], ["falls","fall"]);
+  if(has["outbreak"] || has["outbreaks"]) addConcept("outbreak", [anyOf("outbreak","outbreaks")], ["outbreak","outbreaks"]);
+  if(has["climate"] || has["climatic"]) addConcept("climate", [anyOf("climate","climatic","heatwave","heat wave")], ["climate","climatic"]);
+  if(!has["fraud"] && (has["billing"]||has["accounts"]||has["claim"]||has["claims"])){
+    addConcept("billing/accounts", [anyOf("billing","accounts","account","claim","claims")], ["billing","accounts","account","claim","claims"]);
+  }
+  if(has["prioritization"] || has["prioritisation"]){
+    addConcept("prioritization", [anyOf("prioritization","prioritisation","triage","queue","workflow","worklist","reporting","report")], ["prioritization","prioritisation","report","reports"]);
+  }
+  if(has["waiting"] || has["queue"]) addConcept("waiting list", [anyOf("waiting list","waiting time","queue","waitlist")], ["waiting","queue","list"]);
+  if(has["beds"]||has["bed"]||has["occupancy"]){
+    var bedGroups = [anyOf("bed","beds","occupancy")];
+    if(has["hospital"]||has["hospitals"]||has["inpatient"]||has["ward"]||has["emergency"]){
+      bedGroups.push(anyOf("hospital","hospitals","inpatient","inpatients","ward","wards","emergency department","healthcare"));
+    }
+    addConcept("beds/occupancy", bedGroups, ["beds","bed","occupancy","hospital","hospitals"]);
+  }
+  if(has["tmtv"] || (has["tumor"]&&has["burden"]) || (has["tumour"]&&has["burden"]) || (has["metabolic"]&&has["volume"])){
+    addConcept("tumor burden/TMTV", [anyOf("tmtv","metabolic tumor volume","metabolic tumour volume","metabolic tumor burden","metabolic tumour burden","tumor burden","tumour burden","total metabolic")], ["tmtv","tumor","tumour","burden","metabolic","volume","total"], {technique:true});
+  }
+  if(has["mental"] && has["health"]){
+    addConcept("mental health", [anyOf("mental","psychological","psychiatric","depression","anxiety")], ["mental","health"]);
+  }
+  if(has["home"] && has["care"]){
+    addConcept("home care", [anyOf("home care","home based","domiciliary","homecare")], ["home","care"]);
+  }
+  if(has["metabolic"] && has["syndrome"]){
+    addConcept("metabolic syndrome", [anyOf("metabolic syndrome")], ["metabolic","syndrome"]);
+  }
+  if(has["natural"] && has["language"] && has["processing"]){
+    addConcept("natural language processing", [anyOf("natural language processing","nlp")], ["natural","language","processing"], {tech:true, technique:true});
+  }
+  if(has["foundation"]){
+    addConcept("foundation model", [anyOf("foundation model","foundation models")], ["foundation"], {tech:true, technique:true});
+  }
+  /* Tecnologia/dispositivo e modalidade de imagem */
+  if(has["smartphone"]||has["wearable"]||has["wearables"]||has["smartwatch"]){
+    addConcept("smartphone/wearable", [anyOf("smartphone","mobile phone","mobile application","mobile app","wearable","wearables","smartwatch","fitness tracker","activity tracker","app")], ["smartphone","wearable","wearables","smartwatch","camera","mobile","phone","application","applications"], {tech:true});
+  } else if(has["camera"]){
+    addConcept("camera", [anyOf("camera","photography","photo","photos","image","images")], ["camera"], {tech:true});
+  }
+  if(has["pet"] && has["spect"]){
+    addConcept("PET/SPECT", [anyOf("pet","spect","positron emission tomography","single photon emission")], ["pet","spect","ct"], {tech:true});
+  } else if(has["pet"]){
+    addConcept("PET", [anyOf("pet","positron emission tomography","fdg","fluorodeoxyglucose","tmtv","metabolic tumor volume","metabolic tumour volume","metabolic tumor burden","metabolic tumour burden")], ["pet","ct"], {tech:true});
+  } else if(has["spect"]){
+    addConcept("SPECT", [anyOf("spect","single photon emission")], ["spect"], {tech:true});
+  }
+  if((has["ct"]||(has["computed"]&&has["tomography"])) && (has["mri"]||(has["magnetic"]&&has["resonance"]))){
+    addConcept("CT/MRI", [anyOf("ct","computed tomography","mri","magnetic resonance")], ["ct","computed","tomography","mri","magnetic","resonance"], {tech:true});
+  } else if(!has["pet"] && (has["ct"]||(has["computed"]&&has["tomography"]))){
+    addConcept("computed tomography", [anyOf("ct","computed tomography","tomography")], ["ct","computed","tomography"], {tech:true});
+  } else if(has["mri"]||(has["magnetic"]&&has["resonance"])){
+    addConcept("magnetic resonance", [anyOf("mri","magnetic resonance")], ["mri","magnetic","resonance"], {tech:true});
+  }
+  if(has["ultrasound"]||has["ultrasonography"]) addConcept("ultrasound", [anyOf("ultrasound","ultrasonography","sonography")], ["ultrasound","ultrasonography"], {tech:true});
+  if(has["radiograph"]||has["radiographs"]||has["radiography"]||has["x-ray"]){
+    addConcept("radiograph", [anyOf("radiograph","radiographs","radiography","x ray","chest x ray")], ["radiograph","radiographs","radiography","x-ray"], {tech:true});
+  }
+  /* Âncoras de doença/problema: termo distintivo presente na consulta
+     é obrigatório no título/resumo. Linfoma sozinho não é âncora
+     quando a técnica (TMTV/PET) é o centro — vira termo extra. */
+  if(has["smoking"] || has["cessation"] || has["tobacco"]){
+    addConcept("smoking", [anyOf("smoking","tobacco","smoker","cessation","quit smoking")], ["smoking","cessation","tobacco"]);
+  }
+  var ANCHORS = {
+    melanoma:["melanoma"], retinopathy:["retinopathy"], pneumonia:["pneumonia"],
+    tuberculosis:["tuberculosis"], dementia:["dementia"], alzheimer:["alzheimer"],
+    parkinson:["parkinson"], epilepsy:["epilepsy","seizure","seizures"], asthma:["asthma"],
+    diabetes:["diabetes","diabetic"], hypertension:["hypertension","hypertensive"],
+    depression:["depression","depressive"], anxiety:["anxiety"],
+    schizophrenia:["schizophrenia"], autism:["autism","autistic"], obesity:["obesity","obese"],
+    osteoporosis:["osteoporosis"], arthritis:["arthritis"], fracture:["fracture","fractures"],
+    fractures:["fracture","fractures"], wound:["wound","wounds"], wounds:["wound","wounds"],
+    ulcer:["ulcer","ulcers"], ulcers:["ulcer","ulcers"],
+    polyp:["polyp","polyps","adenoma","adenomas"], polyps:["polyp","polyps","adenoma","adenomas"],
+    colonoscopy:["colonoscopy","colonoscopic"], mammography:["mammography","mammogram"],
+    dermoscopy:["dermoscopy","dermoscopic"], echocardiogram:["echocardiogram","echocardiography"],
+    glaucoma:["glaucoma"], cataract:["cataract","cataracts"], psoriasis:["psoriasis"],
+    dermatitis:["dermatitis","eczema"], endometriosis:["endometriosis"],
+    preeclampsia:["preeclampsia","pre eclampsia"], dengue:["dengue"], malaria:["malaria"],
+    influenza:["influenza","flu"], covid:["covid","coronavirus"], hiv:["hiv"],
+    stroke:["stroke","cerebrovascular"], myocardial:["myocardial"],
+    leukemia:["leukemia","leukaemia"], sarcoma:["sarcoma"], adenoma:["adenoma","adenomas"],
+    gout:["gout"], smoking:["smoking","tobacco","smoker"], suicide:["suicide","suicidal"],
+    violence:["violence","violent"], malnutrition:["malnutrition","undernutrition"],
+    anemia:["anemia","anaemia"], sarcopenia:["sarcopenia"], frailty:["frailty","frail"],
+    delirium:["delirium"], incontinence:["incontinence"], constipation:["constipation"],
+    diarrhea:["diarrhea","diarrhoea"], vomiting:["vomiting","vomit"],
+    readmission:["readmission","readmissions","rehospitalization"],
+    absenteeism:["absenteeism","absence"], turnover:["turnover","attrition"],
+    cancellation:["cancellation","cancellations","cancelled","canceled"],
+    endoscopy:["endoscopy","endoscopic"], bronchoscopy:["bronchoscopy"],
+    cystoscopy:["cystoscopy"], laparoscopy:["laparoscopy"], arthroscopy:["arthroscopy"],
+    angiography:["angiography"], densitometry:["densitometry"], scintigraphy:["scintigraphy"],
+    spirometry:["spirometry"]
+  };
+  Object.keys(ANCHORS).forEach(function(term){
+    if(has[term] && !consumed[term]) addConcept(term, [ANCHORS[term]], [term]);
+  });
+  if(has["scheduling"] && !labels["no-show"] && !labels["nurse staffing"]){
+    addConcept("scheduling", [anyOf("scheduling","schedule","schedules","appointment","appointments")], ["scheduling","appointments","appointment"]);
+  }
+  var extraStrong = strong.filter(function(w){ return !consumed[w]; });
+  return {
+    all:all, strong:strong, concepts:required.map(function(c){ return c.label; }),
+    required:required, extraStrong:extraStrong,
+    techConcept:techConcept, techniqueConcept:techniqueConcept
+  };
 }
-function termHit(text, term){
-  if(text.indexOf(term) > -1) return true;
-  if(term.length>3 && term.charAt(term.length-1)==="s" && text.indexOf(term.slice(0,-1)) > -1) return true;
-  return false;
+function conceptHit(text, concept){
+  return concept.groups.every(function(group){
+    return group.some(function(term){ return termHit(text, term); });
+  });
 }
 function isRelevantText(text, core){
   if(!core.all.length) return true;
-  var hits = 0, strongHits = 0;
-  core.all.forEach(function(t){ if(termHit(text, t)){ hits++; if(core.strong.indexOf(t) > -1) strongHits++; } });
-  if(core.strong.length) return strongHits >= 1 || hits >= 2;
-  return hits >= 1;
+  if(core.required && core.required.length){
+    var ok = core.required.every(function(c){ return conceptHit(text, c); });
+    if(!ok) return false;
+    /* Tecnologia/modalidade + doença/população restante na consulta:
+       exige ao menos um termo extra (ex.: chatbot para diabetes não
+       aceita chatbot de saúde mental). Técnica central (TMTV,
+       transcrição) dispensa o contexto restante. */
+    if(core.techConcept && !core.techniqueConcept && core.extraStrong.length){
+      return core.extraStrong.some(function(t){
+        var syns = SYNONYMS[t] || [t];
+        return syns.some(function(s){ return termHit(text, s); });
+      });
+    }
+    return true;
+  }
+  if(!core.strong.length) return false;
+  var need = Math.min(2, core.strong.length);
+  var hits = 0;
+  core.strong.forEach(function(t){
+    var syns = SYNONYMS[t] || [t];
+    if(syns.some(function(s){ return termHit(text, s); })) hits++;
+  });
+  return hits >= need;
 }
 function filterRelevant(papers, core){
   return papers.filter(function(p){ return isRelevantText(normText((p.title || "")+" "+(p.abstract || "")), core); });
@@ -696,7 +1185,83 @@ function filterRelevantTrials(studies, core){
   });
 }
 
+/* Consulta às bases por conceitos: AND entre conceitos centrais, OR
+   entre sinônimos, restrita a título/resumo. Sem isso, os termos
+   soltos da consulta são tratados como OR pela base e o topo da
+   relevância enche de literatura diluída de outros temas, que o
+   filtro depois descarta — sobrando zero evidência mesmo havendo
+   literatura pertinente. */
+var SEARCH_PRUNE = {};
+["app","image","images","photo","photos","clinical","medical","visit","visits","encounter","staff","health","care","patient","patients","insurance","application","applications","mobile","phone","assistant","virtual","list","total","volume","metabolic","no show","no-show","dermatology","dermatological","mammography","colonoscopy","dermoscopy","lesion","lesions"].forEach(function(w){ SEARCH_PRUNE[w]=1; });
+function buildConceptQuery(query, source){
+  var core = coreTerms(query);
+  var groups = [];
+  function fmtGroup(syns){
+    var clean = [];
+    syns.forEach(function(syn){
+      var s = String(syn).toLowerCase();
+      if(SEARCH_PRUNE[s]) return;
+      if(source === "europepmc" && (s === "no-show" || s === "no show")) return;
+      if(clean.indexOf(s)===-1 && clean.length<7) clean.push(s);
+    });
+    if(!clean.length) return "";
+    var parts = clean.map(function(syn){
+      var term = syn.indexOf(" ")>-1 || syn.indexOf("-")>-1 ? '"'+syn+'"' : syn;
+      return source === "pubmed" ? term+"[Title/Abstract]" : term;
+    });
+    var joined = parts.length>1 ? "("+parts.join(" OR ")+")" : parts[0];
+    return source === "europepmc" ? "TITLE_ABS:"+joined : joined;
+  }
+  if(core.required.length){
+    core.required.forEach(function(concept){
+      /* PET é implícito no conceito de carga tumoral/TMTV: exigir PET
+         também na busca zera o retorno (a literatura de TMTV em
+         Hodgkin nem sempre escreve PET no título/resumo com IA). */
+      if(concept.label === "PET" && core.concepts.indexOf("tumor burden/TMTV")>-1) return;
+      concept.groups.forEach(function(group){
+        var g = fmtGroup(group);
+        if(g) groups.push(g);
+      });
+    });
+    if(core.techConcept && !core.techniqueConcept && core.extraStrong.length){
+      var extraSyns = [];
+      core.extraStrong.forEach(function(t){
+        (SYNONYMS[t]||[t]).forEach(function(syn){ if(extraSyns.indexOf(syn)===-1) extraSyns.push(syn); });
+      });
+      var eg = fmtGroup(extraSyns);
+      if(eg) groups.push(eg);
+    }
+  } else {
+    core.strong.slice(0,4).forEach(function(t){
+      var g = fmtGroup(SYNONYMS[t]||[t]);
+      if(g) groups.push(g);
+    });
+  }
+  if(!groups.length) return query;
+  return groups.join(" AND ");
+}
+
 function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML; }
+/* Títulos/autores vindos das bases podem trazer marcação HTML
+   (ex.: <sup>18</sup>F-FDG): vira texto limpo ("18F-FDG"), nunca
+   marcação renderizada nem código literal na ficha. */
+function cleanMarkup(s){
+  if(!s) return "";
+  var t = String(s).replace(/<[^>]*>/g, "");
+  var ta = document.createElement("textarea");
+  ta.innerHTML = t; t = ta.value;
+  t = t.replace(/<[^>]*>/g, "");
+  ta.innerHTML = t; t = ta.value;
+  return t.replace(/\s+/g, " ").trim();
+}
+/* Links só https e escapados na renderização: esquema diferente
+   (http, javascript:, data:) não vira link clicável. */
+function safeHttpsUrl(url){
+  var u = cleanMarkup(url || "");
+  if(!/^https:\/\//i.test(u)) return "";
+  if(/[\s"'<>]/.test(u)) return "";
+  return u;
+}
 
 function fetchJSON(url, timeoutMs){
   /* Sem headers customizados: requisição GET simples, sem preflight CORS
@@ -738,21 +1303,29 @@ function cleanType(raw, title){
   return "Artigo";
 }
 function paperLink(doi, pmid, fallback){
-  if(doi) return "https://doi.org/"+doi;
-  if(pmid) return "https://pubmed.ncbi.nlm.nih.gov/"+pmid+"/";
-  return fallback || "#";
+  var d = cleanMarkup(doi || "");
+  if(d) return "https://doi.org/"+encodeURIComponent(d).replace(/%2F/g, "/");
+  var pm = String(pmid || "").replace(/[^0-9]/g, "");
+  if(pm) return "https://pubmed.ncbi.nlm.nih.gov/"+pm+"/";
+  return safeHttpsUrl(fallback || "");
 }
+/* Cláusula de IA das buscas de artigos: chatbot, PLN e reconhecimento
+   de fala entram porque literatura dessas tecnologias nem sempre se
+   chama "machine learning" — o filtro de pertinência guarda o tema. */
+var AI_CLAUSE = "TITLE_ABS:(artificial intelligence OR machine learning OR deep learning OR neural network OR chatbot OR \"natural language processing\" OR \"speech recognition\" OR \"automated segmentation\" OR \"automatic segmentation\" OR convolutional)";
+var AI_CLAUSE_PUBMED = "(artificial intelligence[Title/Abstract] OR machine learning[Title/Abstract] OR deep learning[Title/Abstract] OR neural network[Title/Abstract] OR chatbot[Title/Abstract] OR natural language processing[Title/Abstract] OR speech recognition[Title/Abstract] OR automated segmentation[Title/Abstract])";
 /* Europe PMC — fonte primária de artigos. resultType=lite: a versão "core"
    devolvia centenas de KB por busca e demorava mais de 15s, derrubando a
    análise no navegador; a "lite" traz os mesmos campos usados na ficha. */
 function searchPapers(query, size){
-  var q = encodeURIComponent(query + " AND (artificial intelligence OR machine learning OR deep learning)");
+  var q = encodeURIComponent(buildConceptQuery(query, "europepmc") + " AND " + AI_CLAUSE);
   var url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query="+q+"&format=json&pageSize="+(size||25)+"&resultType=lite";
   return fetchJSON(url).then(function(j){
     var list = (j.resultList && j.resultList.result) || [];
     var papers = list.map(function(p){
       var type = p.pubType || "Artigo";
-      return { title:p.title||"Sem título", authors:(p.authorString||"").slice(0,90), year:p.pubYear||"", journal:p.journalTitle||"", doi:p.doi||"", pmid:p.pmid||"", citations:(typeof p.citedByCount==="number"?p.citedByCount:null), type:cleanType(type, p.title||""), typeStr:(type+" "+(p.title||"")), link:paperLink(p.doi||"", p.pmid||"", "https://europepmc.org/article/"+(p.source||"MED")+"/"+(p.id||"")), source:"Europe PMC" };
+      var tituloLimpo = cleanMarkup(p.title||"") || "Sem título";
+      return { title:tituloLimpo, authors:cleanMarkup(p.authorString||"").slice(0,90), year:p.pubYear||"", journal:cleanMarkup(p.journalTitle||""), doi:p.doi||"", pmid:p.pmid||"", citations:(typeof p.citedByCount==="number"?p.citedByCount:null), type:cleanType(type, tituloLimpo), typeStr:(type+" "+tituloLimpo), link:paperLink(p.doi||"", p.pmid||"", "https://europepmc.org/article/"+encodeURIComponent(p.source||"MED")+"/"+encodeURIComponent(p.id||"")), source:"Europe PMC" };
     });
     return {papers:papers, failed:false};
   }).catch(function(e){ return {papers:[], failed:true, error:errMsg(e)}; });
@@ -767,7 +1340,8 @@ function searchOpenAlex(query, size){
       var journal = (w.primary_location && w.primary_location.source && w.primary_location.source.display_name) || "";
       var doi = (w.doi||"").replace("https://doi.org/","");
       var type = w.type || "Artigo";
-      return { title:w.title||"Sem título", authors:authors.slice(0,90), year:w.publication_year?String(w.publication_year):"", journal:journal, doi:doi, pmid:"", citations:(typeof w.cited_by_count==="number"?w.cited_by_count:null), type:cleanType(type, w.title||""), typeStr:(type+" "+(w.title||"")), link:paperLink(doi, "", w.id||"#"), source:"OpenAlex" };
+      var tituloLimpo = cleanMarkup(w.title||"") || "Sem título";
+      return { title:tituloLimpo, authors:cleanMarkup(authors).slice(0,90), year:w.publication_year?String(w.publication_year):"", journal:cleanMarkup(journal), doi:doi, pmid:"", citations:(typeof w.cited_by_count==="number"?w.cited_by_count:null), type:cleanType(type, tituloLimpo), typeStr:(type+" "+tituloLimpo), link:paperLink(doi, "", w.id||""), source:"OpenAlex" };
     });
     return {papers:papers, failed:false};
   }).catch(function(e){ return {papers:[], failed:true, error:errMsg(e)}; });
@@ -782,7 +1356,8 @@ function searchSemanticScholar(query, size){
       var doi = (p.externalIds && p.externalIds.DOI) || "";
       var pmid = (p.externalIds && p.externalIds.PubMed) || "";
       var type = (p.publicationTypes && p.publicationTypes[0]) || "Artigo";
-      return { title:p.title||"Sem título", authors:authors.slice(0,90), year:p.year?String(p.year):"", journal:(p.journal && p.journal.name)||"", doi:doi, pmid:pmid, citations:(typeof p.citationCount==="number"?p.citationCount:null), type:cleanType(type, p.title||""), typeStr:(type+" "+(p.title||"")), link:paperLink(doi, pmid, p.url||"#"), source:"Semantic Scholar", abstract:(p.abstract||"") };
+      var tituloLimpo = cleanMarkup(p.title||"") || "Sem título";
+      return { title:tituloLimpo, authors:cleanMarkup(authors).slice(0,90), year:p.year?String(p.year):"", journal:cleanMarkup((p.journal && p.journal.name)||""), doi:doi, pmid:pmid, citations:(typeof p.citationCount==="number"?p.citationCount:null), type:cleanType(type, tituloLimpo), typeStr:(type+" "+tituloLimpo), link:paperLink(doi, pmid, p.url||""), source:"Semantic Scholar", abstract:cleanMarkup(p.abstract||"") };
     });
     return {papers:papers, failed:false};
   }).catch(function(e){ return {papers:[], failed:true, error:errMsg(e)}; });
@@ -790,7 +1365,7 @@ function searchSemanticScholar(query, size){
 /* PubMed via NCBI E-utilities — fonte primária adicional, domínio e
    operador diferentes do Europe PMC (ncbi.nlm.nih.gov), CORS aberto. */
 function searchPubMed(query, size){
-  var term = encodeURIComponent(query + " AND (artificial intelligence OR machine learning OR deep learning)");
+  var term = encodeURIComponent(buildConceptQuery(query, "pubmed") + " AND " + AI_CLAUSE_PUBMED);
   var url1 = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term="+term+"&retmax="+(size||15)+"&retmode=json&sort=relevance";
   return fetchJSON(url1).then(function(j){
     var ids = (j.esearchresult && j.esearchresult.idlist) || [];
@@ -805,8 +1380,8 @@ function searchPubMed(query, size){
         (it.articleids || []).forEach(function(a){ if(a.idtype === "doi") doi = a.value; });
         var authors = (it.authors || []).slice(0,6).map(function(a){ return a.name || ""; }).filter(Boolean).join(", ");
         var type = (it.pubtype && it.pubtype[0]) || "Artigo";
-        var title = it.title || "Sem título";
-        papers.push({ title:title, authors:authors.slice(0,90), year:(it.pubdate || "").slice(0,4), journal:it.fulljournalname || it.source || "", doi:doi, pmid:uid, citations:null, type:cleanType(type, title), typeStr:type+" "+title, link:paperLink(doi, uid, ""), source:"PubMed" });
+        var title = cleanMarkup(it.title || "") || "Sem título";
+        papers.push({ title:title, authors:cleanMarkup(authors).slice(0,90), year:(it.pubdate || "").slice(0,4), journal:cleanMarkup(it.fulljournalname || it.source || ""), doi:doi, pmid:uid, citations:null, type:cleanType(type, title), typeStr:type+" "+title, link:paperLink(doi, uid, ""), source:"PubMed" });
       });
       return {papers:papers, failed:false, total:totalCount};
     });
@@ -819,36 +1394,44 @@ function searchCrossref(query, size){
     var items = (j.message && j.message.items) || [];
     var papers = [];
     items.forEach(function(w){
-      var title = (w.title && w.title[0]) || "";
+      var title = cleanMarkup((w.title && w.title[0]) || "");
       if(!title || !w.DOI) return;
       var authors = (w.author || []).slice(0,6).map(function(a){ return ((a.given || "")+" "+(a.family || "")).trim(); }).filter(Boolean).join(", ");
       var dp = (w.published && w.published["date-parts"] && w.published["date-parts"][0]) || (w.issued && w.issued["date-parts"] && w.issued["date-parts"][0]);
       var type = (w.type === "journal-article") ? "Artigo" : (w.type || "Artigo");
-      papers.push({ title:title, authors:authors.slice(0,90), year:(dp && dp[0]) ? String(dp[0]) : "", journal:(w["container-title"] && w["container-title"][0]) || "", doi:w.DOI, pmid:"", citations:(typeof w["is-referenced-by-count"]==="number"?w["is-referenced-by-count"]:null), type:type, typeStr:type+" "+title, link:paperLink(w.DOI, "", "#"), source:"Crossref", abstract:((w.abstract || "").replace(/<[^>]+>/g, " ")) });
+      papers.push({ title:title, authors:cleanMarkup(authors).slice(0,90), year:(dp && dp[0]) ? String(dp[0]) : "", journal:cleanMarkup((w["container-title"] && w["container-title"][0]) || ""), doi:w.DOI, pmid:"", citations:(typeof w["is-referenced-by-count"]==="number"?w["is-referenced-by-count"]:null), type:type, typeStr:type+" "+title, link:paperLink(w.DOI, "", ""), source:"Crossref", abstract:cleanMarkup(w.abstract || "") });
     });
     return {papers:papers, failed:false};
   }).catch(function(e){ return {papers:[], failed:true, error:errMsg(e)}; });
 }
 /* Artigos com fallback em camadas: Europe PMC primeiro (com uma nova
-   tentativa em caso de falha); se falhar ou retornar 0, OpenAlex,
-   Semantic Scholar, PubMed e Crossref são consultados e os resultados
-   mesclados sem duplicar o mesmo artigo (mesmo DOI ou mesmo título).
+   tentativa em caso de falha); se falhar, retornar 0 ou trouxer menos
+   de 3 artigos pertinentes pelo conceito central, OpenAlex, Semantic
+   Scholar, PubMed e Crossref são consultados e os resultados mesclados
+   sem duplicar o mesmo artigo (mesmo DOI ou mesmo título).
    Cada fonte que falha é reportada com o motivo (HTTP ou rede). */
 function searchAllPapers(query, size){
   return withRetry(function(){ return searchPapers(query, size); }).then(function(ep){
-    if(!ep.failed && ep.papers.length){
+    /* Fontes alternativas entram se o Europe PMC falhar, vier vazio ou
+       trouxer menos de 3 artigos PERTINENTES pelo conceito central —
+       retorno bruto cheio de literatura de outro tema não conta. */
+    var core = coreTerms(query);
+    var pertinentesEP = ep.failed ? 0 : filterRelevant(ep.papers, core).length;
+    if(!ep.failed && pertinentesEP >= 3){
       return { papers:ep.papers, failedSources:[], usedFallback:false, allFailed:false, bySource:{"Europe PMC":ep.papers.length} };
     }
     return Promise.all([searchOpenAlex(query, size), searchSemanticScholar(query, size), withRetry(function(){ return searchPubMed(query, size); }), searchCrossref(query, size)]).then(function(res){
       var seen = {}, merged = [], bySource = {};
-      res.forEach(function(r){
-        r.papers.forEach(function(p){
+      function merge(papers){
+        papers.forEach(function(p){
           var key = p.doi ? "doi:"+p.doi.toLowerCase() : "t:"+normTitle(p.title);
           if(!key || seen[key]) return;
           seen[key] = 1; merged.push(p);
           bySource[p.source] = (bySource[p.source]||0)+1;
         });
-      });
+      }
+      if(!ep.failed) merge(ep.papers);
+      res.forEach(function(r){ merge(r.papers); });
       var failedSources = [];
       if(ep.failed) failedSources.push("Europe PMC ("+ep.error+")");
       var nomes = ["OpenAlex","Semantic Scholar","PubMed","Crossref"];
@@ -859,10 +1442,18 @@ function searchAllPapers(query, size){
   });
 }
 function shortTrialQuery(query){
-  var words = (query||"").split(/\s+/).filter(Boolean);
-  var seen = {}, out = [];
-  words.forEach(function(w){ var k = w.toLowerCase(); if(!seen[k]){ seen[k]=1; out.push(w); } });
-  return out.slice(0,4).join(" ") + " artificial intelligence";
+  /* Prioriza os termos do conceito central (Hodgkin, neonatal, fraud,
+     no-show, chatbot, prenatal…) em vez dos primeiros termos da
+     consulta, que podem ser genéricos ("detection", "prediction"). */
+  var words = (query||"").toLowerCase().split(/\s+/).filter(Boolean);
+  var has = {}; words.forEach(function(w){ has[w]=1; });
+  var priority = ["hodgkin","neonatal","sepsis","fraud","billing","no-show","chatbot","prenatal","transcription","electrocardiogram","pulmonary","nodules","skin","cancer","smartphone","burnout","staffing","falls","outbreak","climate","uric","acid","retinopathy","melanoma","lymphoma","tumor","burden","pet","diabetes","hypertension","dementia","pneumonia","tuberculosis","depression","anxiety","fracture","wound","polyp","colonoscopy","mammography","ultrasound","tomography","resonance","wearable","waiting","beds","occupancy","readmission","scheduling","appointments","consultation","nurse","gout","stroke","asthma","epilepsy","obesity","smoking","suicide","violence","anemia","delirium"];
+  var out = [];
+  priority.forEach(function(w){ if(has[w] && out.length<4 && out.indexOf(w)===-1) out.push(w); });
+  var core = coreTerms(query);
+  core.strong.forEach(function(w){ if(out.length<4 && out.indexOf(w)===-1) out.push(w); });
+  words.forEach(function(w){ if(out.length<4 && out.indexOf(w)===-1 && !GENERIC_EN[w] && !SETTING_EN[w]) out.push(w); });
+  return out.join(" ") + " artificial intelligence";
 }
 function searchTrials(query){
   /* O ClinicalTrials.gov rejeita consultas longas com HTTP 400
@@ -883,14 +1474,19 @@ function renderRefs(container, papers, trials){
       if(typeof p.fi === "number") extra += " · FI ≈ "+p.fi.toFixed(2)+" (OpenAlex)";
       else extra += " · sem FI disponível";
     }
-    html += '<div class="ref"><span class="tag">'+esc(p.type||"Artigo")+'</span><span class="tag">'+esc(p.source||"Europe PMC")+'</span><a href="'+(p.link||"#")+'" target="_blank" rel="noopener">'+esc(p.title||"Sem título")+'</a><div class="meta">'+esc(p.authors||"")+(p.year?' · '+esc(p.year):"")+(p.journal?' · '+esc(p.journal):"")+esc(extra)+'</div></div>';
+    var titulo = esc(cleanMarkup(p.title||"") || "Sem título");
+    var link = safeHttpsUrl(p.link || "");
+    var tituloHtml = link ? '<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+titulo+'</a>' : '<strong>'+titulo+'</strong>';
+    html += '<div class="ref"><span class="tag">'+esc(cleanMarkup(p.type||"Artigo"))+'</span><span class="tag">'+esc(cleanMarkup(p.source||"Europe PMC"))+'</span>'+tituloHtml+'<div class="meta">'+esc(cleanMarkup(p.authors||""))+(p.year?' · '+esc(cleanMarkup(p.year)):"")+(p.journal?' · '+esc(cleanMarkup(p.journal)):"")+esc(extra)+'</div></div>';
   });
   (trials||[]).slice(0,4).forEach(function(s){
     var pr = s.protocolSection||{}; var idm = pr.identificationModule||{}; var stm = pr.statusModule||{};
-    var nct = idm.nctId||"";
-    html += '<div class="ref"><span class="tag">Ensaio clínico</span><span class="tag">ClinicalTrials.gov</span><a href="https://clinicaltrials.gov/study/'+esc(nct)+'" target="_blank" rel="noopener">'+esc(idm.briefTitle||"Ensaio")+'</a><div class="meta">'+esc(nct)+' · '+esc(stm.overallStatus||"")+'</div></div>';
+    var nct = /^[A-Za-z0-9]+$/.test(idm.nctId||"") ? idm.nctId : "";
+    var titulo = esc(cleanMarkup(idm.briefTitle||"") || "Ensaio");
+    var tituloHtml = nct ? '<a href="https://clinicaltrials.gov/study/'+esc(encodeURIComponent(nct))+'" target="_blank" rel="noopener noreferrer">'+titulo+'</a>' : '<strong>'+titulo+'</strong>';
+    html += '<div class="ref"><span class="tag">Ensaio clínico</span><span class="tag">ClinicalTrials.gov</span>'+tituloHtml+'<div class="meta">'+esc(nct)+' · '+esc(cleanMarkup(stm.overallStatus||""))+'</div></div>';
   });
-  container.innerHTML = html || '<p class="hint">Nenhuma referência retornada. Tente reformular com outros termos técnicos, em português ou inglês.</p>';
+  container.innerHTML = html || '<p class="hint">Nenhuma referência pertinente retornada. Tente reformular com outros termos técnicos, em português ou inglês.</p>';
 }
 
 /* ---------- Ordenação das referências (escolha do pesquisador) ----------
@@ -1042,7 +1638,8 @@ function findSnapshot(text){
 }
 function snapPapers(snap){
   return snap.papers.map(function(p){
-    return { title:p.title, authors:p.authors, year:p.year, journal:p.journal, doi:p.doi, pmid:p.pmid, citations:null, type:cleanType(p.type, p.title), typeStr:p.type+" "+p.title, link:paperLink(p.doi, p.pmid, "https://europepmc.org/search?query="+encodeURIComponent(p.title)), source:"Europe PMC" };
+    var tituloLimpo = cleanMarkup(p.title||"") || "Sem título";
+    return { title:tituloLimpo, authors:cleanMarkup(p.authors||""), year:p.year, journal:cleanMarkup(p.journal||""), doi:p.doi, pmid:p.pmid, citations:null, type:cleanType(p.type, tituloLimpo), typeStr:p.type+" "+tituloLimpo, link:paperLink(p.doi, p.pmid, "https://europepmc.org/search?query="+encodeURIComponent(tituloLimpo)), source:"Europe PMC" };
   });
 }
 function snapTrials(snap){
@@ -1064,102 +1661,110 @@ function bar(label, val){
   return '<div class="score"><label><span>'+label+'</span><b>'+val+'/100</b></label><div class="bar"><i style="width:'+val+'%"></i></div></div>';
 }
 
+$("problema").addEventListener("input", function(){ hideConfirm($("confirm-analise")); });
 $("form-analise").addEventListener("submit", function(ev){
   ev.preventDefault();
   var problema = $("problema").value.trim();
   if(problema.length < 15){ $("status-analise").textContent = "Descreva o problema com um pouco mais de detalhe (mínimo de 15 caracteres)."; $("status-analise").className="status err"; return; }
   var contexto = $("contexto").value;
-  var notaCampos = "";
-  var btn = $("btn-analisar"); btn.disabled = true;
-  var st = $("status-analise"); st.className="status";
-  st.innerHTML = '<span class="spinner"></span>Traduzindo os termos do problema e buscando evidências atuais nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas)…';
+  var btn = $("btn-analisar");
+  var st = $("status-analise");
+  hideConfirm($("confirm-analise"));
   $("resultado").style.display = "none";
 
-  function buscar(qArt, qEns){
-    return Promise.all([searchAllPapers(qArt, 25), searchTrialsRetry(qEns)]);
+  function buscar(q){
+    return Promise.all([searchAllPapers(q, 25), searchTrialsRetry(q)]);
   }
   /* Primeiro a tradução (100% local, pelo glossário embutido — ver
-     resolveQuery). Sem termos em inglês, nenhuma busca é feita.
-     Depois, busca única e específica: se ela retornar zero artigos e
-     zero ensaios, nenhuma segunda busca com termos reduzidos ou
-     genéricos é feita e nenhuma ficha é gerada a partir de literatura
-     genérica — o resultado honesto é “sem evidência específica”. */
+     resolveQuery). Sem conceito central em inglês, nenhuma busca é
+     feita. Perda central gera aviso e confirmação antes de buscar.
+     Depois, busca única e específica: zero evidência pertinente não
+     gera ficha a partir de literatura genérica — o resultado honesto
+     é “Não foi encontrada evidência específica para este tema”. */
+  st.className = "status";
+  st.innerHTML = '<span class="spinner"></span>Traduzindo os termos do problema…';
   resolveQuery(problema)
   .then(function(rq){
     if(rq.mode === "failed"){
       btn.disabled = false;
       st.className = "status err";
-      st.textContent = "Não foi possível traduzir os termos centrais deste problema para o inglês técnico: o glossário embutido nesta página não cobre este tema, por isso não há evidência específica para apresentar. Nenhuma busca foi feita e nenhuma ficha foi gerada — buscar com palavras em português devolveria literatura de outros assuntos. Descreva o problema com outros termos médicos ou escreva os termos principais em inglês.";
+      st.textContent = "Não foi encontrada evidência específica para este tema: não foi possível traduzir os termos centrais deste problema para o inglês técnico" +
+        (rq.lostCentral && rq.lostCentral.length ? " (sem tradução no glossário: " + rq.lostCentral.join(", ") + ")" : "") +
+        ", por isso nenhuma busca foi feita e nenhuma ficha foi gerada — buscar com palavras em português devolveria literatura de outros assuntos. Descreva o problema com outros termos médicos ou escreva os termos principais em inglês.";
       return null;
     }
-    notaCampos = rq.note || "";
-    return buscar(rq.query, rq.query).then(function(res){ return { pr: res[0], tr: res[1], termos: rq.query }; });
+    function executar(){
+      btn.disabled = true;
+      st.className = "status";
+      st.innerHTML = '<span class="spinner"></span>Buscando evidências atuais nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas) com a consulta em inglês “'+esc(rq.query)+'”…';
+      return buscar(rq.query).then(function(res){ return { pr: res[0], tr: res[1], termos: rq.query, rq: rq }; });
+    }
+    if(rq.needsConfirm){
+      btn.disabled = false;
+      st.className = "status warn";
+      st.textContent = "A busca ainda não foi feita: confirme abaixo ou reformule o problema.";
+      return new Promise(function(resolve){
+        showLostTermConfirm($("confirm-analise"), rq, function(){ resolve(executar()); });
+      });
+    }
+    return executar();
   })
   .then(function(out){
     if(!out) return;
-    var termos = out.termos;
+    var termos = out.termos, rq = out.rq;
     var papers = out.pr.papers, trials = out.tr;
     btn.disabled = false;
-    var snapshotUsed = false, snapHit = 0, snapDateUsed = SNAPSHOT_DATE;
+    var fontesFalhaRegistro = (out.pr.failedSources || []).slice();
+    if(out.tr.failed) fontesFalhaRegistro.push("ClinicalTrials.gov (" + (out.tr.error || "sem resposta") + ")");
+    var snapshotUsed = false, snapDateUsed = SNAPSHOT_DATE;
     if(out.pr.allFailed && out.tr.failed){
       /* Nenhuma base respondeu ao vivo neste navegador: só neste caso,
-         para temas frequentes, a ficha é montada com as evidências
-         reais capturadas em SNAPSHOT_DATE, em vez de terminar em erro.
-         Zero resultados com as bases respondendo NÃO usa a captura —
-         é ausência de evidência específica, tratada logo abaixo. */
+         para temas frequentes, a ficha pode usar evidências reais
+         capturadas — passando pelo MESMO filtro de pertinência.
+         Zero resultados com as bases respondendo NÃO usa a captura. */
       var snap = findSnapshot(problema + " " + termos);
       if(snap){
         papers = snapPapers(snap);
         trials = snapTrials(snap);
-        snapHit = snap.hitCount || papers.length;
         snapDateUsed = snap.date || SNAPSHOT_DATE;
-        out.pr = { papers:papers, failedSources:[], usedFallback:false, allFailed:false, bySource:{"Europe PMC (captura)":papers.length} };
         snapshotUsed = true;
       }
     }
-    /* Filtro de pertinência sobre os resultados ao vivo (a captura é
-       reserva já curada e não passa pelo filtro): o que não contém os
-       termos centrais do tema no título/resumo é literatura alheia e
-       sai da ficha, mesmo que a base o tenha retornado. */
+    /* Filtro de pertinência por conceito central, ao vivo e na captura:
+       o que não satisfaz os conceitos do problema no título/resumo é
+       literatura alheia e sai da ficha, mesmo que a base o retorne. */
     var core = coreTerms(termos);
     var rawPapers = papers.length, rawTrials = trials.studies ? trials.studies.length : 0;
-    var filtrados = 0;
-    if(!snapshotUsed){
-      papers = filterRelevant(papers, core);
-      trials = { total:trials.total, failed:trials.failed, error:trials.error, studies:filterRelevantTrials(trials.studies, core) };
-      filtrados = (rawPapers - papers.length) + (rawTrials - (trials.studies ? trials.studies.length : 0));
-    }
+    papers = filterRelevant(papers, core);
+    var ensaiosFiltrados = filterRelevantTrials(trials.studies, core);
+    var descartadosArtigos = rawPapers - papers.length;
+    var descartadosEnsaios = rawTrials - ensaiosFiltrados.length;
+    trials = { failed:trials.failed, error:trials.error, studies:ensaiosFiltrados };
     if(!snapshotUsed && out.pr.allFailed && out.tr.failed){
       st.className="status err";
       st.textContent = "Não foi possível consultar nenhuma das bases agora. Detalhes — artigos: " + ((out.pr.failedSources || []).join("; ") || "sem resposta") + "; ensaios: ClinicalTrials.gov (" + (out.tr.error || "sem resposta") + "). Verifique a conexão e tente novamente. Temas frequentes funcionam mesmo assim, com evidências capturadas em " + SNAPSHOT_DATE + ".";
       return;
     }
-    if(!snapshotUsed && !papers.length && !(trials.studies && trials.studies.length)){
+    if(!papers.length && !ensaiosFiltrados.length){
       st.className="status err";
-      var falhasZero = (out.pr.failedSources || []).slice();
-      if(out.tr.failed) falhasZero.push("ClinicalTrials.gov (" + (out.tr.error || "sem resposta") + ")");
-      if(rawPapers || rawTrials){
-        st.textContent = notaCampos + "Não foi encontrada evidência específica para este tema: as bases retornaram " + rawPapers + " artigos e " + rawTrials + " ensaios para esta consulta, mas nenhum título/resumo continha os termos centrais do tema (" + (core.strong.join(", ") || termos) + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência, e nenhuma ficha foi gerada a partir dela. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (falhasZero.length ? " Atenção: " + falhasZero.join("; ") + " não respondeu nesta tentativa." : "");
+      var conceitoTxt = core.concepts.length ? core.concepts.join(" + ") : (core.strong.join(", ") || termos);
+      if(snapshotUsed){
+        st.textContent = "Não foi encontrada evidência específica para este tema: nenhuma base respondeu ao vivo neste navegador e, na captura de " + snapDateUsed + ", nenhum artigo ou ensaio satisfazia o conceito central do problema (" + conceitoTxt + ") — " + descartadosArtigos + " artigo(s) e " + descartadosEnsaios + " ensaio(s) da captura foram descartados pelo filtro de pertinência, e nenhuma ficha foi gerada a partir de literatura de outro tema. Consulta em inglês usada: “" + termos + "”.";
+      } else if(rawPapers || rawTrials){
+        st.textContent = "Não foi encontrada evidência específica para este tema: as bases retornaram " + rawPapers + " artigos e " + rawTrials + " ensaios para a consulta em inglês “" + termos + "”, mas nenhum título/resumo satisfazia o conceito central do problema (" + conceitoTxt + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência, e nenhuma ficha foi gerada a partir dela. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (fontesFalhaRegistro.length ? " Atenção: " + fontesFalhaRegistro.join("; ") + " não respondeu nesta tentativa." : "");
       } else {
-        st.textContent = notaCampos + "Não foi encontrada evidência específica para este tema: a busca ao vivo retornou 0 artigos e 0 ensaios clínicos para os termos deste problema, por isso nenhuma ficha foi gerada — uma ficha montada a partir de literatura genérica seria enganosa. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (falhasZero.length ? " Atenção: " + falhasZero.join("; ") + " não respondeu nesta tentativa; as demais fontes responderam, mas sem resultados para este tema." : "");
+        st.textContent = "Não foi encontrada evidência específica para este tema: a busca ao vivo retornou 0 artigos e 0 ensaios clínicos para a consulta em inglês “" + termos + "”, por isso nenhuma ficha foi gerada — uma ficha montada a partir de literatura genérica seria enganosa. Reformule o problema com outros termos ou use a busca livre abaixo para explorar a literatura." + (fontesFalhaRegistro.length ? " Atenção: " + fontesFalhaRegistro.join("; ") + " não respondeu nesta tentativa; as demais fontes responderam, mas sem resultados para este tema." : "");
       }
       return;
     }
     if(snapshotUsed){
       st.className="status warn";
-      st.textContent = notaCampos + "Aviso: nenhuma base respondeu ao vivo neste navegador, então esta ficha usa evidências reais capturadas em " + snapDateUsed + " (Europe PMC e ClinicalTrials.gov), com as mesmas consultas da análise ao vivo.";
+      st.textContent = "Aviso: nenhuma base respondeu ao vivo neste navegador, então esta ficha usa evidências reais capturadas em " + snapDateUsed + " (Europe PMC e ClinicalTrials.gov), filtradas pelo mesmo conceito central.";
+    } else if(fontesFalhaRegistro.length){
+      st.className="status warn";
+      st.textContent = "Aviso: a consulta a " + fontesFalhaRegistro.join("; ") + " falhou nesta tentativa — a ficha abaixo usa apenas as fontes que responderam.";
     } else {
-      var fontesFalha = (out.pr.failedSources || []).slice();
-      if(out.tr.failed) fontesFalha.push("ClinicalTrials.gov (" + (out.tr.error || "sem resposta") + ")");
-      if(fontesFalha.length){
-        st.className="status warn";
-        st.textContent = notaCampos + "Aviso: a consulta a " + fontesFalha.join("; ") + " falhou nesta tentativa — a ficha abaixo usa apenas as fontes que responderam.";
-      } else if(notaCampos){
-        st.className="status warn";
-        st.textContent = notaCampos.trim();
-      } else {
-        st.textContent = "";
-      }
+      st.textContent = "";
     }
     var now = new Date().getFullYear();
     var recent = papers.filter(function(p){ return parseInt(p.year||"0",10) >= now-2; }).length;
@@ -1169,16 +1774,15 @@ $("form-analise").addEventListener("submit", function(ev){
     var total = papers.length;
 
     var evScore = Math.min(95, Math.round(18 + (total? (strong/total)*90 : 0) + Math.min(20, strong*4)));
-    var matScore = Math.min(95, Math.round(15 + Math.min(35,total) + Math.min(25, recent*1.2) + Math.min(20, trials.total*3)));
-    /* Impacto potencial depende do estágio pretendido: no apoio à decisão
-       o modelo mira uma decisão clínica futura; na pesquisa, nenhum
-       paciente é afetado diretamente nesta fase. O tipo de problema
-       (triagem, gestão, diagnóstico…) vem da descrição do problema. */
-    var IMP_CONTEXTO = { pesquisa:64, apoio:78 };
-    var impScore = IMP_CONTEXTO[contexto] || 72;
-    var viaScore = Math.min(92, Math.round(30 + dadosSel.length*13 + (dadosSel.indexOf("Anotações de especialistas (ground truth)")>-1?8:0)));
-
-    var media = Math.round((evScore+matScore+impScore+viaScore)/4);
+    /* Maturidade e selo clínico usam SÓ ensaios filtrados por
+       pertinência — nunca o total bruto do ClinicalTrials.gov. */
+    var matScore = Math.min(95, Math.round(15 + Math.min(35,total) + Math.min(25, recent*1.2) + Math.min(20, ensaiosFiltrados.length*4)));
+    /* Veredito = força da evidência + maturidade técnica. Impacto fixo
+       por contexto e viabilidade-contagem-de-botões saíram da média:
+       contexto e dados afetam prontidão/próximos passos/riscos, não a
+       força da evidência. Impacto/Viabilidade vão à parte, como
+       premissas sem nota. */
+    var media = Math.round((evScore+matScore)/2);
     var veredito, vcls;
     if(media>=68){ veredito="Promissor — aprofundar"; vcls="v-high"; }
     else if(media>=48){ veredito="Potencial moderado — validar premissas"; vcls="v-mid"; }
@@ -1186,10 +1790,37 @@ $("form-analise").addEventListener("submit", function(ev){
 
     $("r-titulo").textContent = "Ficha do projeto";
     $("r-resumo").textContent = problema;
-    var vt = $("r-veredito"); vt.textContent = veredito; vt.className = "verdict-tag "+vcls;
-    var fontesArtigos = Object.keys(out.pr.bySource || {}).map(function(k){ return k+" ("+out.pr.bySource[k]+")"; }).join(", ") || "nenhuma fonte de artigos";
-    $("r-base").textContent = "Contexto pretendido: "+CONTEXTO_LABEL[contexto]+" — a leitura de prontidão, os riscos regulatórios e os próximos passos abaixo foram escritos para esse contexto. Base da análise: "+total+" artigos recentes retornados ("+recent+" nos últimos 3 anos, "+strong+" revisões sistemáticas/meta-análises/ensaios randomizados) e "+trials.total+" ensaios clínicos registrados relacionados. Artigos via: "+fontesArtigos+"; ensaios via ClinicalTrials.gov"+(out.pr.usedFallback ? ". O Europe PMC não retornou artigos nesta consulta, então as fontes alternativas (OpenAlex, Semantic Scholar, PubMed e Crossref) foram usadas" : "")+". Busca feita em inglês técnico a partir do seu texto"+(termos ? " (“"+termos+"”)" : "")+(snapshotUsed ? ". Evidências da captura de "+snapDateUsed+" (a busca completa retornou "+snapHit+" artigos na captura), porque as bases não responderam ao vivo neste navegador." : ". Consulta feita ao abrir esta análise.")+((filtrados && !snapshotUsed) ? " "+filtrados+" resultado(s) retornado(s) pelas bases foram descartados pelo filtro de pertinência (título/resumo sem os termos centrais do tema)." : "");
-    $("r-scores").innerHTML = bar("Força da evidência", evScore)+bar("Maturidade técnica", matScore)+bar("Impacto potencial", impScore)+bar("Viabilidade de dados", viaScore);
+    var vt = $("r-veredito"); vt.textContent = veredito+" · "+media+"/100"; vt.className = "verdict-tag "+vcls;
+    var bySourceFiltrado = {};
+    papers.forEach(function(p){
+      var fonte = snapshotUsed ? "Europe PMC (captura)" : (p.source || "Europe PMC");
+      bySourceFiltrado[fonte] = (bySourceFiltrado[fonte]||0)+1;
+    });
+    var fontesArtigos = Object.keys(bySourceFiltrado).map(function(k){ return k+" ("+bySourceFiltrado[k]+")"; }).join(", ") || "nenhuma fonte de artigos";
+    $("r-base").textContent = "Contexto pretendido: "+CONTEXTO_LABEL[contexto]+" — a leitura de prontidão, os riscos regulatórios e os próximos passos abaixo foram escritos para esse contexto. Base da análise: "+total+" artigo(s) pertinente(s) ("+recent+" nos últimos 3 anos, "+strong+" revisões sistemáticas/meta-análises/ensaios randomizados) e "+ensaiosFiltrados.length+" ensaio(s) clínico(s) pertinente(s) após o filtro de pertinência — o total bruto retornado pelas bases não é usado no selo clínico nem na maturidade. Artigos via: "+fontesArtigos+"; ensaios via ClinicalTrials.gov"+(out.pr.usedFallback && !snapshotUsed ? ". O Europe PMC não retornou artigos nesta consulta, então as fontes alternativas (OpenAlex, Semantic Scholar, PubMed e Crossref) foram usadas" : "")+". Busca feita em inglês técnico a partir do seu texto (“"+termos+"”); conceito central exigido pelo filtro: "+(core.concepts.length ? core.concepts.join(" + ") : core.strong.join(", "))+"."+(snapshotUsed ? " Evidências da captura de "+snapDateUsed+", porque as bases não responderam ao vivo neste navegador." : " Consulta feita ao abrir esta análise.")+((descartadosArtigos+descartadosEnsaios) ? " "+descartadosArtigos+" artigo(s) e "+descartadosEnsaios+" ensaio(s) retornados foram descartados pelo filtro de pertinência (título/resumo sem o conceito central do tema)." : "")+(total<3 ? " Evidência escassa: menos de 3 artigos pertinentes — leia o veredito como leitura inicial, não como consenso da literatura." : "");
+    $("r-scores").innerHTML = bar("Força da evidência", evScore)+bar("Maturidade técnica", matScore);
+    $("r-premissa-impacto").textContent = contexto === "apoio"
+      ? "Apoiar decisão clínica futura pode ter impacto direto se houver validação prospectiva e regularização, mas isso depende da decisão afetada, do fluxo e da adoção local — a literatura encontrada não mede esse impacto, por isso ele não vira nota nem entra no veredito. O contexto afeta prontidão, riscos e próximos passos."
+      : "No contexto de pesquisa/estudo piloto, impacto em paciente é indireto e futuro; a literatura encontrada não mede impacto local, por isso ele não vira nota nem entra no veredito. O contexto afeta prontidão, riscos e próximos passos.";
+    $("r-premissa-viabilidade").textContent = dadosSel.length
+      ? "Dados marcados por você: "+dadosSel.join("; ")+". Isso orienta dados necessários, prontidão e próximos passos — contar botões marcados não vira nota nem entra no veredito."
+      : "Nenhum dado marcado no formulário: viabilidade de dados não foi avaliada e não entra no veredito. Marcar dados orienta dados necessários e próximos passos, sem subir nem descer a nota.";
+    /* Registro por ficha (governança): data, versão, consulta em
+       inglês, fontes que falharam e descartados pelo filtro. */
+    var regItens = [
+      ["Data da ficha", new Date().toLocaleString("pt-BR")],
+      ["Versão", APP_VERSION],
+      ["Consulta em inglês", termos],
+      ["Conceito central", core.concepts.length ? core.concepts.join(" + ") : (core.strong.join(", ") || "—")],
+      ["Contexto", CONTEXTO_LABEL[contexto]],
+      ["Fontes que falharam", fontesFalhaRegistro.length ? fontesFalhaRegistro.join("; ") : "nenhuma"],
+      ["Descartados pelo filtro", descartadosArtigos+" artigo(s) e "+descartadosEnsaios+" ensaio(s) retornados"],
+      ["Termos não traduzidos", (rq.lost && rq.lost.length) ? rq.lost.join(", ")+(rq.lostCentral && rq.lostCentral.length ? " (central(is), confirmado(s) por você: "+rq.lostCentral.join(", ")+")" : "") : "nenhum"],
+      ["Origem das evidências", snapshotUsed ? "captura de "+snapDateUsed+" (bases sem resposta ao vivo neste navegador)" : "busca ao vivo nesta análise"]
+    ];
+    $("r-registry").innerHTML = regItens.map(function(item){
+      return '<div class="reg-item"><dt>'+esc(item[0])+'</dt><dd>'+esc(item[1])+'</dd></div>';
+    }).join("");
 
     var pesqOk = matScore>=40;
     var pp = $("r-pill-pesquisa"); pp.textContent = pesqOk?"Viável agora":"Viável com preparação"; pp.className="pill "+(pesqOk?"ok":"mid");
@@ -1197,18 +1828,15 @@ $("form-analise").addEventListener("submit", function(ev){
       ? "Há literatura ativa suficiente para desenhar um estudo retrospectivo de validação com seus próprios dados, seguindo para validação externa. Comece com protocolo e submissão ao CEP."
       : "A literatura ainda é escassa: o caminho de pesquisa é começar por revisão estruturada do tema e estudo de viabilidade de dados antes de treinar qualquer modelo.";
 
-    var clinOk = evScore>=65 && trials.total>=2;
+    var clinOk = evScore>=65 && ensaiosFiltrados.length>=2;
     var pc = $("r-pill-clinico"); pc.textContent = clinOk?"Em avaliação clínica ativa":"Não pronto"; pc.className="pill "+(clinOk?"mid":"no");
-    /* O texto de prontidão clínica muda com o contexto pretendido — antes
-       era o mesmo parágrafo qualquer que fosse o campo, o que fazia o
-       contexto parecer decorativo. */
     var clinPorContexto = {
       pesquisa: "O contexto pretendido é pesquisa: esta leitura é só informativa. O projeto não mira uso clínico nesta fase, então nada aqui autoriza aplicar a saída do modelo em paciente — a trilha é a de estudo, com CEP e validação, até existir evidência prospectiva.",
       apoio: "É neste contexto que a exigência é maior: apoiar decisão clínica em paciente real exige validação prospectiva local e, configurando apoio diagnóstico, regularização como SaMD na ANVISA antes de qualquer uso assistencial."
     };
     $("r-clinico").textContent = (clinOk
-      ? "Existem ensaios registrados e evidência mais forte sobre o tema. "
-      : "Sem evidência prospectiva suficiente para uso em pacientes. ") + clinPorContexto[contexto];
+      ? "Existem "+ensaiosFiltrados.length+" ensaios pertinentes após o filtro de pertinência e evidência mais forte sobre o tema (o total bruto de ensaios retornado pela base não entra neste selo). "
+      : "Sem evidência prospectiva suficiente para uso em pacientes: "+ensaiosFiltrados.length+" ensaio(s) pertinente(s) após o filtro de pertinência (o total bruto retornado pela base não entra neste selo). ") + clinPorContexto[contexto];
 
     var dadosBase = ["Conjunto retrospectivo representativo do seu serviço, com critérios de inclusão/exclusão documentados","Rótulos de referência (ground truth) definidos por especialistas, com medida de concordância entre observadores","Conjunto de teste separado — idealmente de outro período ou serviço — para validação externa","Registro de variáveis de contexto (equipamento, protocolo, população) para análise de viés e generalização"];
     var faltam = dadosBase.slice();
@@ -1279,64 +1907,99 @@ $("radar-grid").addEventListener("click", function(e){
 });
 
 /* ---------- Busca livre ---------- */
+$("q-busca").addEventListener("input", function(){ hideConfirm($("confirm-busca")); });
 $("form-busca").addEventListener("submit", function(ev){
   ev.preventDefault();
   var q = $("q-busca").value.trim(); if(!q) return;
-  var btn = $("btn-buscar"); btn.disabled = true;
-  var st = $("status-busca"); st.className="status";
-  st.innerHTML = '<span class="spinner"></span>Traduzindo os termos e buscando nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas)…';
+  var btn = $("btn-buscar");
+  var st = $("status-busca");
+  hideConfirm($("confirm-busca"));
   $("busca-resultados").innerHTML = "";
   $("sort-note-busca").textContent = "";
+  st.className = "status";
+  st.innerHTML = '<span class="spinner"></span>Traduzindo os termos…';
   resolveQuery(q).then(function(rq){
     if(rq.mode === "failed"){
       btn.disabled = false; st.className = "status err";
-      st.textContent = "Não foi possível traduzir os termos centrais desta busca para o inglês técnico: o glossário embutido nesta página não cobre estes termos, por isso não há evidência específica para apresentar. Nenhuma busca foi feita — buscar em português devolveria literatura de outros temas. Use outros termos médicos ou escreva os termos principais em inglês.";
+      st.textContent = "Não foi encontrada evidência específica para esta busca: não foi possível traduzir os termos centrais para o inglês técnico" +
+        (rq.lostCentral && rq.lostCentral.length ? " (sem tradução no glossário: " + rq.lostCentral.join(", ") + ")" : "") +
+        ", por isso nenhuma busca foi feita — buscar em português devolveria literatura de outros temas. Use outros termos médicos ou escreva os termos principais em inglês.";
       return null;
     }
-    var query = rq.query;
-    return Promise.all([searchAllPapers(query, 20), searchTrialsRetry(query)]).then(function(res){
-      return { res: res, query: query, mode: rq.mode };
-    });
+    function executar(){
+      btn.disabled = true;
+      st.className = "status";
+      st.innerHTML = '<span class="spinner"></span>Buscando nas bases científicas (Europe PMC, PubMed, ClinicalTrials.gov e alternativas) com a consulta em inglês “'+esc(rq.query)+'”…';
+      return Promise.all([searchAllPapers(rq.query, 20), searchTrialsRetry(rq.query)]).then(function(res){
+        return { res: res, query: rq.query, mode: rq.mode, rq: rq };
+      });
+    }
+    if(rq.needsConfirm){
+      btn.disabled = false;
+      st.className = "status warn";
+      st.textContent = "A busca ainda não foi feita: confirme abaixo ou reformule a busca.";
+      return new Promise(function(resolve){
+        showLostTermConfirm($("confirm-busca"), rq, function(){ resolve(executar()); });
+      });
+    }
+    return executar();
   }).then(function(wrapped){
     if(!wrapped) return;
-    var res = wrapped.res, qEn = wrapped.query, query = wrapped.query, buscaMode = wrapped.mode;
+    var res = wrapped.res, query = wrapped.query, buscaMode = wrapped.mode, rq = wrapped.rq;
     btn.disabled = false; st.textContent = "";
     var papers = res[0].papers, trials = res[1];
+    var falhasBusca = (res[0].failedSources || []).slice();
+    if(res[1].failed) falhasBusca.push("ClinicalTrials.gov (" + (res[1].error || "sem resposta") + ")");
     var snapUsedBusca = false, snapDateBusca = SNAPSHOT_DATE;
     if(res[0].allFailed && res[1].failed){
       var snapB = findSnapshot(q + " " + query);
       if(snapB){
         papers = snapPapers(snapB); trials = snapTrials(snapB);
-        res[0] = { papers:papers, failedSources:[], usedFallback:false, allFailed:false, bySource:{"Europe PMC (captura)":papers.length} };
         snapUsedBusca = true; snapDateBusca = snapB.date || SNAPSHOT_DATE;
       }
     }
     if(!snapUsedBusca && res[0].allFailed && res[1].failed){ st.className="status err"; st.textContent="Todas as fontes falharam nesta tentativa. Detalhes — artigos: " + ((res[0].failedSources || []).join("; ") || "sem resposta") + "; ensaios: ClinicalTrials.gov (" + (res[1].error || "sem resposta") + "). Verifique a conexão e tente novamente."; return; }
     var coreB = coreTerms(query);
-    var rawBp = papers.length, rawBt = trials.studies ? trials.studies.length : 0, filtradosB = 0;
-    if(!snapUsedBusca){
-      papers = filterRelevant(papers, coreB);
-      trials = { total:trials.total, failed:trials.failed, error:trials.error, studies:filterRelevantTrials(trials.studies, coreB) };
-      filtradosB = (rawBp - papers.length) + (rawBt - (trials.studies ? trials.studies.length : 0));
+    var rawBp = papers.length, rawBt = trials.studies ? trials.studies.length : 0;
+    papers = filterRelevant(papers, coreB);
+    var ensaiosFiltradosB = filterRelevantTrials(trials.studies, coreB);
+    var descartadosArtigosB = rawBp - papers.length;
+    var descartadosEnsaiosB = rawBt - ensaiosFiltradosB.length;
+    trials = { failed:trials.failed, error:trials.error, studies:ensaiosFiltradosB };
+    var conceitoTxtB = coreB.concepts.length ? coreB.concepts.join(" + ") : (coreB.strong.join(", ") || query);
+    if(!papers.length && !ensaiosFiltradosB.length){
+      st.className="status err";
+      if(snapUsedBusca){
+        st.textContent = "Não foi encontrada evidência específica para esta busca: nenhuma base respondeu ao vivo neste navegador e, na captura de " + snapDateBusca + ", nenhum artigo ou ensaio satisfazia o conceito central do tema (" + conceitoTxtB + ") — " + descartadosArtigosB + " artigo(s) e " + descartadosEnsaiosB + " ensaio(s) da captura foram descartados pelo filtro de pertinência. Consulta em inglês usada: “" + query + "”.";
+      } else if(rawBp || rawBt){
+        st.textContent = "Não foi encontrada evidência específica para esta busca: as fontes retornaram " + rawBp + " artigos e " + rawBt + " ensaios para a consulta em inglês “" + query + "”, mas nenhum título/resumo satisfazia o conceito central do tema (" + conceitoTxtB + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência. Tente termos mais específicos ou reformule a busca." + (falhasBusca.length ? " Atenção: " + falhasBusca.join("; ") + " não respondeu nesta tentativa." : "");
+      } else {
+        st.textContent = "Não foi encontrada evidência específica para esta busca: 0 artigos e 0 ensaios retornados pelas fontes que responderam para a consulta em inglês “" + query + "”. Tente termos mais específicos ou mais amplos — em português ou em inglês." + (falhasBusca.length ? " Atenção: " + falhasBusca.join("; ") + " não respondeu nesta tentativa." : "");
+      }
+      return;
     }
-    if(!snapUsedBusca && !papers.length && !(trials.studies && trials.studies.length) && (rawBp || rawBt)){ st.className="status err"; st.textContent="Não foi encontrada evidência específica para esta busca: as fontes retornaram " + rawBp + " artigos e " + rawBt + " ensaios, mas nenhum título/resumo continha os termos centrais do tema (" + (coreB.strong.join(", ") || query) + ") — era literatura de outros assuntos, descartada pelo filtro de pertinência. Tente termos mais específicos ou reformule a busca."; return; }
-    if(!snapUsedBusca && !papers.length && !trials.total){ st.className="status err"; var falhasBuscaZero = (res[0].failedSources || []).slice(); if(res[1].failed) falhasBuscaZero.push("ClinicalTrials.gov (" + (res[1].error || "sem resposta") + ")"); st.textContent="Não foi encontrada evidência específica para esta busca: 0 artigos e 0 ensaios retornados pelas fontes que responderam. Tente termos mais específicos ou mais amplos — em português ou em inglês." + (falhasBuscaZero.length ? " Atenção: " + falhasBuscaZero.join("; ") + " não respondeu nesta tentativa." : ""); return; }
     var wrap = document.createElement("div");
-    var nota = (qEn && buscaMode !== "direct") ? ' <span>(busca feita em inglês técnico: “'+esc(qEn)+'”)</span>' : "";
-    var fontesBusca = Object.keys(res[0].bySource || {}).map(function(k){ return k+" ("+res[0].bySource[k]+")"; }).join(", ");
-    var htmlBusca = '<p class="count-line">'+papers.length+' artigos'+(fontesBusca ? ' — '+esc(fontesBusca) : '')+' e '+trials.total+' ensaios registrados (ClinicalTrials.gov) encontrados.'+nota+'</p>';
-    if(filtradosB){
-      htmlBusca += '<p class="hint">'+filtradosB+' resultado(s) retornado(s) pelas bases foram descartados pelo filtro de pertinência (título/resumo sem os termos centrais do tema).</p>';
+    var nota = (query && buscaMode !== "direct") ? ' <span>(busca feita em inglês técnico: “'+esc(query)+'”; conceito central exigido: '+esc(conceitoTxtB)+')</span>' : ' <span>(conceito central exigido: '+esc(conceitoTxtB)+')</span>';
+    var bySourceB = {};
+    papers.forEach(function(p){
+      var fonte = snapUsedBusca ? "Europe PMC (captura)" : (p.source || "Europe PMC");
+      bySourceB[fonte] = (bySourceB[fonte]||0)+1;
+    });
+    var fontesBusca = Object.keys(bySourceB).map(function(k){ return k+" ("+bySourceB[k]+")"; }).join(", ");
+    var htmlBusca = '<p class="count-line">'+papers.length+' artigo(s) pertinente(s)'+(fontesBusca ? ' — '+esc(fontesBusca) : '')+' e '+ensaiosFiltradosB.length+' ensaio(s) pertinente(s) após o filtro de pertinência (ClinicalTrials.gov; total bruto não usado).'+nota+'</p>';
+    if(descartadosArtigosB+descartadosEnsaiosB){
+      htmlBusca += '<p class="hint">'+descartadosArtigosB+' artigo(s) e '+descartadosEnsaiosB+' ensaio(s) retornados foram descartados pelo filtro de pertinência (título/resumo sem o conceito central do tema).</p>';
+    }
+    if(rq.lost && rq.lost.length){
+      htmlBusca += '<p class="hint">Termo(s) sem tradução no glossário, fora da consulta: '+esc(rq.lost.join(", "))+'.</p>';
     }
     if(snapUsedBusca){
-      htmlBusca += '<p class="status warn">As bases não responderam ao vivo neste navegador; os resultados abaixo são evidências reais capturadas em '+snapDateBusca+' (Europe PMC e ClinicalTrials.gov).</p>';
+      htmlBusca += '<p class="status warn">As bases não responderam ao vivo neste navegador; os resultados abaixo são evidências reais capturadas em '+snapDateBusca+' (Europe PMC e ClinicalTrials.gov), filtradas pelo mesmo conceito central.</p>';
     }
-    var falhasBusca = (res[0].failedSources || []).slice();
-    if(res[1].failed) falhasBusca.push("ClinicalTrials.gov (" + (res[1].error || "sem resposta") + ")");
-    if(falhasBusca.length){
+    if(falhasBusca.length && !snapUsedBusca){
       htmlBusca += '<p class="status warn">Aviso: '+esc(falhasBusca.join("; "))+' não respondeu nesta tentativa; os resultados abaixo vêm das fontes que responderam.</p>';
     }
-    if(res[0].usedFallback){
+    if(res[0].usedFallback && !snapUsedBusca){
       htmlBusca += '<p class="hint">O Europe PMC não retornou artigos nesta busca — os artigos acima vieram das fontes alternativas (OpenAlex, Semantic Scholar, PubMed e Crossref).</p>';
     }
     wrap.innerHTML = htmlBusca;

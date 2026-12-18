@@ -6,7 +6,9 @@ Versão pública para abrir no navegador e compartilhar:
 
 https://muse.ai/s/analise-de-projetos-de-ia-em-saude-web-xjxh6xj5xwxgx0xgxz9/xq8LLUO9PIU2omBSVEhp8vtHk7fpDwOYLp3LbWJlm9E
 
-> Estado documentado em 18/12/2026. Este repositório traz o código exportado da versão pública e a documentação das duas versões. O código da versão completa não foi exportado para este repositório.
+> Estado documentado em 18/12/2026, após as 10 correções aprovadas por Edson a partir da avaliação crítica do Claude Duet. Este repositório traz o código exportado da versão pública e a documentação das duas versões. O código da versão completa não foi exportado para este repositório.
+>
+> **Atenção:** o código em `app/public/index.html` é a build pública nova (`pública v2026.12.18`), ainda **não publicada**. O link público acima continua servindo a versão anterior aprovada; publicar a build nova exige nova aprovação de compartilhamento de Edson.
 
 ## O que o app faz
 
@@ -18,8 +20,8 @@ https://muse.ai/s/analise-de-projetos-de-ia-em-saude-web-xjxh6xj5xwxgx0xgxz9/xq8
 
 ## Duas versões
 
-- **Pública — Análise de Projetos de IA em Saúde:** página estática, abre no navegador, pode ser compartilhada pelo link acima, não salva projetos e o Radar não atualiza sozinho. Código em `app/public/index.html`, exportado em 18/12/2026 a partir da build publicada em 10/12/2026.
-- **Completa — Análise de Projetos de IA em Saúde:** app com servidor dentro do Muse, sem link público. Salva projetos, atualiza o Radar semanalmente, gera a consulta em inglês no servidor com validação, e enquadra a ficha no NICE Evidence Standards Framework (Tier A/B/C e checklist de 21 padrões), com checagem de revisão Cochrane.
+- **Pública — Análise de Projetos de IA em Saúde:** página estática, abre no navegador, pode ser compartilhada pelo link acima, não salva projetos e o Radar não atualiza sozinho. Código em `app/public/index.html`: build nova de 18/12/2026 (`pública v2026.12.18`), exportada para este repositório mas ainda não publicada no link, que segue servindo a versão anterior aprovada.
+- **Completa — Análise de Projetos de IA em Saúde:** app com servidor dentro do Muse, sem link público. Salva projetos, atualiza o Radar semanalmente, gera a consulta em inglês no servidor com validação, e enquadra a ficha no NICE Evidence Standards Framework (Tier A/B/C e checklist de 21 padrões em três estados, sem linguagem de conformidade), com checagem de revisão Cochrane pertinente e ano em destaque.
 
 ## Fontes de evidência e busca em inglês
 
@@ -37,6 +39,29 @@ A busca nas bases é feita em inglês técnico, porque essas bases indexam a lit
 - Se a busca específica retornar zero evidência específica, a versão pública exibe “Não foi encontrada evidência específica para este tema” e não gera ficha — sem fallback genérico.
 - Pesquisa e uso clínico são separados sempre; sem dados de paciente.
 
+## Correções de 18/12/2026
+
+Dez correções aprovadas por Edson após a avaliação do Claude Duet (`docs/resposta-claude-duet-analise-conjunta.md`); detalhe e perguntas para a próxima rodada em `docs/briefing-2026-12-18-correcoes.md`:
+
+1. Painel fixo de regressão de 20 temas PT/EN (sem ficha de outro tema, sem termo central perdido sem aviso, veredito estável PT/EN).
+2. Termo central nunca some em silêncio: sem tradução/correspondência, há aviso (pública e completa).
+3. Filtro de pertinência por conceito do problema, não por palavra solta (pública e completa).
+4. Selo clínico só sustentado por ensaios que passaram pelo filtro (pública).
+5. Média do veredito só com evidência + maturidade; Impacto e Viabilidade exibidos fora da média (pública e completa).
+6. Títulos e links das referências limpos (pública e completa).
+7. Governança e limite da ficha: versão registrada, aviso de confidencialidade e banner de limite — rascunho de priorização que exige revisão antes de apresentar a cliente ou instituição (pública e completa).
+8. Critério do piloto com decisão prévia registrada, desistir como sucesso e revisita em 6–12 meses (menu de serviços e roteiro de validação; exploração comercial é hipótese, sem valores e sem decisão de pilotos).
+9. NICE ESF em três estados, sem linguagem de conformidade (só completa).
+10. Cochrane só se pertinente, com ano em destaque e alerta de antiga (só completa; na pública não se aplica).
+
+Validação em ambiente de teste: na pública, os temas do painel que antes geravam fichas de outro assunto (fraude→cardiologia, faltas→insuficiência cardíaca, Hodgkin perdido) passaram a gerar consultas corretas e pertinentes, com nódulos PT/EN idênticos. Na completa, wearables, pele/smartphone, TMTV em Hodgkin e sepse neonatal rodaram ponta a ponta em sandbox, com a Cochrane de teledermatologia (2018) pertinente e alertada como antiga. Limites: escores mais baixos, HTTP 429 de OpenAlex/Semantic Scholar em rodadas repetidas reportado como fonte que falhou, e captura offline de alguns temas filtrando para zero com mensagem honesta e sem ficha. Teste ao vivo de Edson pendente, sem pressa.
+
+## Autoria
+
+- **Edson Saito** (`saitosp`): autor e decisor — aprova o que entra e se a build pública nova é publicada.
+- **Rinzler** (Muse, assistente de Edson): código e briefing do que mudou. Commits feitos por Rinzler pelo conector do GitHub saem com a conta `saitosp` e trailer `Co-Authored-By: Rinzler (Muse)`; Rinzler não tem conta GitHub própria e não aparece na lista de contribuidores (ali só entra conta GitHub com commits).
+- **Claude Duet**: olhar crítico — avaliação que originou as 10 correções e próxima rodada de avaliação sobre a versão nova.
+
 ## Escopo
 
 Amplo: medicina e saúde em geral, com destaque para medicina nuclear e PET/CT, segmentação em CT e MRI, DICOM e MONAI, e ferramentas abertas como MOOSE, autoPET e TMTV-Net.
@@ -45,7 +70,7 @@ Amplo: medicina e saúde em geral, com destaque para medicina nuclear e PET/CT, 
 
 - Só para pesquisa. Os escores são uma leitura transparente da literatura e não substituem revisão sistemática, avaliação de comitê nem decisão clínica.
 - Nenhum dado de paciente é coletado pela versão pública.
-- Testes ao vivo no navegador do autor, com os temas de câncer de pele por câmera de celular (versão pública) e wearables (versão completa), ainda estavam pendentes em 18/12/2026; a validação registrada até aqui foi em ambiente de teste.
+- Testes ao vivo no navegador do autor, com os temas de câncer de pele por câmera de celular (versão pública) e wearables (versão completa), ainda estavam pendentes em 18/12/2026, sem pressa; a validação registrada até aqui foi em ambiente de teste/sandbox. A build pública nova deste repositório ainda não foi publicada no link.
 
 ## Licença
 
