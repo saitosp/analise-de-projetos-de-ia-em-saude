@@ -1,6 +1,6 @@
 # Fichas sintéticas de exemplo — Análise de Projetos de IA em Saúde
 
-> **EXPORTAÇÃO SINTÉTICA** (Ficha v7 — regra do título sem segundo termo indevido, níveis 5/7 corrigidos, tipo de publicação das fontes (dez/2026)): 3 fichas de temas inventados, com pacote de evidências sintético em vez de busca ao vivo — declarado aqui e em cada ficha. Nenhum projeto salvo foi lido, nenhum dado de cliente/paciente está incluído, e banco/Radar não foram alterados. Não cite os artigos/ensaios/revisões inventados como literatura real.
+> **EXPORTAÇÃO SINTÉTICA** (Ficha v8 — principal específico (modalidade/genérico nunca sozinhos), compostos como unidade, fase junto da doença, níveis 5/7 com IA implantada, conta reproduzível da fórmula (dez/2026)): 3 fichas de temas inventados, com pacote de evidências sintético em vez de busca ao vivo — declarado aqui e em cada ficha. Nenhum projeto salvo foi lido, nenhum dado de cliente/paciente está incluído, e banco/Radar não foram alterados. Não cite os artigos/ensaios/revisões inventados como literatura real.
 
 ---
 
@@ -14,7 +14,7 @@
 
 **Contexto / serviço (estágio):** Pesquisa / estudo piloto
 
-**Versão:** Ficha v7 — regra do título sem segundo termo indevido, níveis 5/7 corrigidos, tipo de publicação das fontes (dez/2026) · núcleo compartilhado v2026.12.18.6
+**Versão:** Ficha v8 — principal específico (modalidade/genérico nunca sozinhos), compostos como unidade, fase junto da doença, níveis 5/7 com IA implantada, conta reproduzível da fórmula (dez/2026) · núcleo compartilhado v2026.12.18.7
 
 **Consulta em inglês usada na busca:** `Hodgkin lymphoma AND lesion segmentation AND PET AND computed tomography AND artificial intelligence`
 
@@ -24,45 +24,53 @@ Termos mantidos como estão na consulta (já em inglês ou grafia idêntica segu
 
 ### Nota × campo vizinho — 4 de 5
 
-Regra da nota (Ficha v7): conceito principal (hodgkin; lymphoma) no título; qualificador(es)/modalidade (lesion; segmentation; pet; computed tomography (CT)) no título ou no resumo. Segundo conceito no título só doença, fase ou subtipo definidor; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
+Regra da nota (Ficha v8): conceito principal (hodgkin; lymphoma) no título; qualificador(es)/modalidade (lesion; segmentation; pet; computed tomography (CT)) no título ou no resumo. Modalidade, técnica e palavra genérica de achado/curso (lesão, risco, evolução) nunca são o principal sozinhas quando há conceito mais específico; segundo conceito no título só doença, fase ou subtipo definidor junto da doença; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
 
 A nota — evidência, maturidade, faixa, selo de evidência escassa e níveis de eficácia — vem só dos 4 artigo(s) da nota. Os 1 artigo(s) do campo vizinho (conceito principal só no resumo) estão listados à parte, sem nota, e não alteram a nota. Ensaios seguem a mesma regra para maturidade/selo clínico.
 
-Modalidade/qualificador no título: **0 de 4** títulos da nota trazem lesion; segmentation; pet; computed tomography (CT) também no título (nos demais, o qualificador está no resumo — continua contando para a nota). Mesma lógica para ensaios e pertinência Cochrane.
+lesion no título: **0 de 4** títulos da nota trazem esse qualificador também no título (nos demais, ele está no resumo — continua contando para a nota). Anatomia que já faz parte do nome do conceito principal não é contada como qualificador. Mesma lógica para ensaios e pertinência Cochrane.
+
+segmentation no título: **0 de 4** títulos da nota trazem esse qualificador também no título (nos demais, ele está no resumo — continua contando para a nota). Anatomia que já faz parte do nome do conceito principal não é contada como qualificador. Mesma lógica para ensaios e pertinência Cochrane.
+
+pet no título: **0 de 4** títulos da nota trazem esse qualificador também no título (nos demais, ele está no resumo — continua contando para a nota). Anatomia que já faz parte do nome do conceito principal não é contada como qualificador. Mesma lógica para ensaios e pertinência Cochrane.
+
+computed tomography (CT) no título: **0 de 4** títulos da nota trazem esse qualificador também no título (nos demais, ele está no resumo — continua contando para a nota). Anatomia que já faz parte do nome do conceito principal não é contada como qualificador. Mesma lógica para ensaios e pertinência Cochrane.
 
 ### Faixa do projeto: Potencial moderado
 
-Média 55 (evidência 58 + maturidade 52), na faixa de 48–67: a literatura pertinente a este tema é moderada e a maturidade técnica mostrada por ela é ainda inicial. A leitura se apoia em 4 artigos da nota — conceito principal no título. Uma revisão Cochrane pertinente considera a evidência insuficiente — tema já avaliado.
+Média 50 (evidência 71 + maturidade 28, pela conta reproduzível abaixo), faixa Potencial moderado pelos limiares 68/48. A literatura pertinente a este tema é moderada e a maturidade técnica mostrada por ela é ainda inicial. A leitura se apoia em 4 artigos da nota — conceito principal no título. Uma revisão Cochrane pertinente considera a evidência insuficiente — tema já avaliado.
 
 Exemplo sintético: a literatura inventada mostra acurácia de segmentação e um ensaio com desfecho, mas a revisão Cochrane sintética antiga considera a evidência insuficiente para uso clínico. Pesquisa separada de uso clínico.
 
 **A nota não compara temas diferentes entre si.** Ela resume como a literatura recuperada para este tema se apresentou nesta busca. Use a faixa para decidir o próximo passo deste projeto, não para ranquear temas. As faixas não foram recalibradas nesta rodada.
 
-Números — detalhe auditável (0–100; julgamento a partir das evidências, não métricas dos artigos):
+Números — detalhe auditável (0–100; evidência e maturidade geradas pela conta reproduzível abaixo, mesma fórmula da versão pública; impacto e viabilidade são julgamento de contexto):
 
-- Força da evidência: 58
-- Maturidade técnica: 52
-- **55 evidência + maturidade** — a média que define a faixa usa só esses dois escores.
+- Força da evidência: 71
+- Maturidade técnica: 28
+- **50 evidência + maturidade** — a média que define a faixa usa só esses dois escores.
 - Impacto potencial (contexto, fora da média): 70
 - Viabilidade (contexto, fora da média): 45
 
 Os níveis de eficácia abaixo são estimativa declarada por título/resumo, aparecem só na ficha e **não entram na nota nem na fórmula**.
 
-Faixa pelos limiares vigentes (não recalibrados): média ≥ 68 = Promissor (com evidência escassa, nunca Promissor); 48–67 = Potencial moderado; abaixo de 48 = Incubação. Média exibida: 55 → Potencial moderado.
+Faixa pelos limiares vigentes (não recalibrados): média ≥ 68 = Promissor (com evidência escassa, nunca Promissor); 48–67 = Potencial moderado; abaixo de 48 = Incubação. Média exibida: 50 → Potencial moderado.
 
-**Dados de entrada da média (conta reproduzível):**
+**Conta reproduzível (mesma fórmula da versão pública — os escores acima são gerados por esta conta):**
 
 - Artigos da nota: 4 (campo vizinho: 1, fora da nota)
-- Evidência forte na nota (revisão sistemática/meta-análise/ensaio randomizado pelo tipo de publicação da fonte, ou nível 5–7): 3
+- Evidência forte na nota (só revisão sistemática/meta-análise/ensaio randomizado pelo tipo de publicação da fonte, ou pelo título quando a fonte não dá tipo — níveis de eficácia não contam): 2
 - Artigos recentes da nota (desde 2024): 4
 - Ensaios da nota: 1
+- Força da evidência = mín(95, 18 + (2/4)×90 + mín(20, 2×4)) = 71
+- Maturidade técnica = mín(95, 15 + mín(35, 4) + mín(25, 4×1,2) + mín(20, 1×4)) = 28
 - Selo de evidência escassa: não
-- Cochrane: pertinente localizada (posição: insuficiente) — **não entra como componente numérico da média/faixa** (a média é só evidência + maturidade); pode influenciar o julgamento do escore de evidência e os próximos passos.
-- Componentes da média: força da evidência 58 + maturidade técnica 52 = 110; média = 55. Impacto (70) e viabilidade (45) são contexto, fora da média.
+- Cochrane: pertinente localizada (posição: insuficiente) — **não entra como componente numérico da média/faixa** (a média é só evidência + maturidade); orienta o texto e os próximos passos, sem mover os escores da fórmula.
+- Componentes da média: força da evidência 71 + maturidade técnica 28 = 99; média = 50. Impacto (70) e viabilidade (45) são contexto, fora da média.
 
 ### Níveis de eficácia — onde a literatura da nota está
 
-Estimativa por tipo de publicação da fonte, título e resumo de cada artigo da nota (texto completo não lido), Fryback & Thornbury 1–6 + 7 local. Nível 5 só com efeito comparado da IA (braço randomizado, com × sem IA, antes/depois da implantação) e desfecho medido — modelo que prevê mortalidade/reinternação/tempo de internação NÃO é nível 5, e protocolo sem resultado não tem nível. Nível 7 exige implantação, uso em rotina, antes/depois, deriva ou monitoramento pós-implantação — “real world data” sozinho não basta. Revisão/opinião (inclusive por padrão de título: bibliométrica, comentário, carta, perspectiva, editorial, “current applications”, “advances in”, “special report”, “state of the art”) não tem nível numérico.
+Estimativa por tipo de publicação da fonte, título e resumo de cada artigo da nota (texto completo não lido), Fryback & Thornbury 1–6 + 7 local. Nível 5 só com efeito comparado da IA (braço randomizado, com × sem IA, antes/depois da implantação) e desfecho medido — modelo que prevê mortalidade/reinternação/tempo de internação NÃO é nível 5, comparação de reconstrução de imagem e estudo de leitores com tempo não são nível 5, e protocolo sem resultado (incl. “rationale and design”/“design and rationale” e protocol no tipo da fonte) não tem nível. Nível 7 só com a IA como sujeito implantado — sinal no título ou frase do resumo tipo “after deployment of the AI”/“the AI tool was implemented in [serviço]”; antes/depois só com implantação perto (antes/depois de tratamento não é 7), “implemented” programando modelo não é 7, e “routine practice”/“real-world performance” soltos no resumo não contam (no título, contam); monitoramento pós-implantação, deriva e implantação em serviço contam. Revisão/opinião (inclusive por padrão de título: bibliométrica, comentário, carta, perspectiva, editorial, “current applications”, “advances in”, “special report”, “state of the art”) não tem nível numérico.
 
 - 1. Técnica: 0 artigo(s) da nota
 - 2. Acurácia: 1 artigo(s) da nota
@@ -93,11 +101,11 @@ Posição da revisão: tema já avaliado — evidência insuficiente segundo a r
 
 Conclusão: A revisão sintética conclui que a evidência é insuficiente para recomendar a medição automática na prática clínica.
 
-Identificação: número CD000000 [SINTÉTICO — número inventado] · DOI 10.1002/14651858.CD000000 [SINTÉTICO — DOI inventado, não cite] · data da busca: 2026-12-18.
+Identificação: número CD000000 [SINTÉTICO — número inventado] · DOI 10.1002/14651858.CD000000 [SINTÉTICO — DOI inventado, não cite] · data da busca: 2026-12-19.
 
 Como a posição foi definida: posição extraída do resumo sintético da revisão na geração da ficha (pacote sintético, não busca ao vivo).
 
-**A Cochrane não entra como componente numérico da média nem da faixa** (a média é só evidência + maturidade, limiares 68/48); ela pode influenciar o julgamento do escore de evidência e os próximos passos, e isso fica declarado aqui.
+**A Cochrane não entra como componente numérico da média nem da faixa** (a média é só evidência + maturidade, limiares 68/48); ela orienta o texto e os próximos passos, sem mover os escores da fórmula, e isso fica declarado aqui.
 
 Revisão que passou pelo filtro de pertinência e pela regra da nota (conceito principal no título; qualificador no título ou resumo), localizada antes da análise e lida sobre a evidência da nota.
 
@@ -142,7 +150,7 @@ O NICE ESF é referência de evidência — não substitui a regulação brasile
 - (2025, Revista Sintética de Exemplo, Journal Article, via Europe PMC (pacote sintético)) [SINTÉTICO] Deep learning assessment of Hodgkin lymphoma burden — Autores inventados (exemplo) — Nível 2 (Acurácia) [sinais: sensibilidade, AUC/ROC]
 - (2024, Revista Sintética de Exemplo, Randomized Controlled Trial, via Europe PMC (pacote sintético)) [SINTÉTICO] Hodgkin lymphoma response guided by automated measurement: a randomized trial — Autores inventados (exemplo) — Nível 5 (Desfecho) [sinais: ensaio randomizado (braço comparado), ensaio controlado, mortalidade, tempo de internação, desfecho medido/comparado]
 - (2025, Revista Sintética de Exemplo, Systematic Review, via Crossref (pacote sintético)) [SINTÉTICO] Artificial intelligence in Hodgkin lymphoma: a systematic review — Autores inventados (exemplo) — revisão/opinião — sem nível próprio
-- (2026, Revista Sintética de Exemplo, Journal Article, via Crossref (pacote sintético)) [SINTÉTICO] Hodgkin lymphoma measurement tool in routine practice — Autores inventados (exemplo) — Nível 7 (Local) [sinais: implantação no serviço (deployment), uso na rotina clínica, avaliado/monitorado após a implantação]
+- (2026, Revista Sintética de Exemplo, Journal Article, via Crossref (pacote sintético)) [SINTÉTICO] Hodgkin lymphoma measurement tool in routine practice — Autores inventados (exemplo) — Nível 7 (Local) [sinais: uso na rotina (título)]
 
 ### Artigos do campo vizinho — conceito principal só no resumo (1)
 
@@ -179,10 +187,10 @@ Exemplo: NICE ESF é referência de evidência e não substitui ANVISA (SaMD), L
 
 ### Registro da análise (governança)
 
-- Versão: Ficha v7 — regra do título sem segundo termo indevido, níveis 5/7 corrigidos, tipo de publicação das fontes (dez/2026) · núcleo compartilhado v2026.12.18.6
+- Versão: Ficha v8 — principal específico (modalidade/genérico nunca sozinhos), compostos como unidade, fase junto da doença, níveis 5/7 com IA implantada, conta reproduzível da fórmula (dez/2026) · núcleo compartilhado v2026.12.18.7
 - Consulta em inglês: `Hodgkin lymphoma AND lesion segmentation AND PET AND computed tomography AND artificial intelligence`
-- Regra da nota: Regra da nota (Ficha v7): conceito principal (hodgkin; lymphoma) no título; qualificador(es)/modalidade (lesion; segmentation; pet; computed tomography (CT)) no título ou no resumo. Segundo conceito no título só doença, fase ou subtipo definidor; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
-- Artigos: 5 pertinente(s) mantido(s) de 40 candidato(s) examinado(s); 35 descartado(s) pelo filtro de pertinência. Conjunto mantido no máximo 25, ordenado com o conceito principal no título primeiro; fontes alternativas só completam até o limite, com deduplicação.
+- Regra da nota: Regra da nota (Ficha v8): conceito principal (hodgkin; lymphoma) no título; qualificador(es)/modalidade (lesion; segmentation; pet; computed tomography (CT)) no título ou no resumo. Modalidade, técnica e palavra genérica de achado/curso (lesão, risco, evolução) nunca são o principal sozinhas quando há conceito mais específico; segundo conceito no título só doença, fase ou subtipo definidor junto da doença; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
+- Artigos: 5 pertinente(s) mantido(s) de 40 candidato(s) único(s) examinado(s) (40 registro(s) retornado(s) pelas fontes de artigos, somando Europe PMC/OpenAlex/Semantic Scholar/Crossref — duplicados entre fontes e registros além do teto de 25 foram retornados, não examinados; PubMed, ClinicalTrials.gov, Cochrane e contexto web não são candidatos a artigo); 35 descartado(s) pelo filtro de pertinência. Conjunto mantido no máximo 25, ordenado com o conceito principal no título primeiro; fontes alternativas só completam até o limite, com deduplicação.
 - Fontes consultadas (estado padronizado; quantos registros cada uma contribuiu para o conjunto mantido):
   - Europe PMC: respondeu — 3 registro(s) aproveitado(s) de 25 candidato(s) retornado(s)
   - OpenAlex: limitada por taxa (HTTP 429) — 0 registro(s) aproveitado(s) de 0 candidato(s) retornado(s)
@@ -209,7 +217,7 @@ Exemplo: NICE ESF é referência de evidência e não substitui ANVISA (SaMD), L
 
 **Contexto / serviço (estágio):** Pesquisa / estudo piloto
 
-**Versão:** Ficha v7 — regra do título sem segundo termo indevido, níveis 5/7 corrigidos, tipo de publicação das fontes (dez/2026) · núcleo compartilhado v2026.12.18.6
+**Versão:** Ficha v8 — principal específico (modalidade/genérico nunca sozinhos), compostos como unidade, fase junto da doença, níveis 5/7 com IA implantada, conta reproduzível da fórmula (dez/2026) · núcleo compartilhado v2026.12.18.7
 
 **Consulta em inglês usada na busca:** `type 2 diabetes AND chatbot AND artificial intelligence`
 
@@ -217,11 +225,11 @@ Termos mantidos como estão na consulta (já em inglês ou grafia idêntica segu
 
 ### Nota × campo vizinho — 2 de 3
 
-Regra da nota (Ficha v7): conceito principal (type 2; diabetes) no título; qualificador(es)/modalidade (chatbot) no título ou no resumo. Segundo conceito no título só doença, fase ou subtipo definidor; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
+Regra da nota (Ficha v8): conceito principal (type 2; diabetes) no título; qualificador(es)/modalidade (chatbot) no título ou no resumo. Modalidade, técnica e palavra genérica de achado/curso (lesão, risco, evolução) nunca são o principal sozinhas quando há conceito mais específico; segundo conceito no título só doença, fase ou subtipo definidor junto da doença; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
 
 A nota — evidência, maturidade, faixa, selo de evidência escassa e níveis de eficácia — vem só dos 2 artigo(s) da nota. Os 1 artigo(s) do campo vizinho (conceito principal só no resumo) estão listados à parte, sem nota, e não alteram a nota. Ensaios seguem a mesma regra para maturidade/selo clínico.
 
-Modalidade/qualificador no título: **1 de 2** títulos da nota trazem chatbot também no título (nos demais, o qualificador está no resumo — continua contando para a nota). Mesma lógica para ensaios e pertinência Cochrane.
+chatbot no título: **1 de 2** títulos da nota trazem esse qualificador também no título (nos demais, ele está no resumo — continua contando para a nota). Anatomia que já faz parte do nome do conceito principal não é contada como qualificador. Mesma lógica para ensaios e pertinência Cochrane.
 
 ### Selo de evidência escassa
 
@@ -229,37 +237,39 @@ Apenas 2 artigo(s) da nota foram localizados (o selo conta artigos da nota; limi
 
 ### Faixa do projeto: Incubação
 
-A literatura pertinente a este tema é fraca e a maturidade técnica mostrada por ela é baixa. Com apenas 2 artigo(s) da nota (conceito principal no título), a conclusão é provisória — por isso a faixa não chega a "Promissor", qualquer que seja o número.
+Média 19 (evidência 18 + maturidade 19, pela conta reproduzível abaixo), faixa Incubação pelos limiares 68/48. A literatura pertinente a este tema é fraca e a maturidade técnica mostrada por ela é baixa. Com apenas 2 artigo(s) da nota (conceito principal no título), a conclusão é provisória — por isso a faixa não chega a "Promissor", qualquer que seja o número.
 
 Exemplo sintético com evidência escassa: dois artigos da nota, protótipo e acurácia inicial; conclusão provisória, limitada a esses artigos.
 
 **A nota não compara temas diferentes entre si.** Ela resume como a literatura recuperada para este tema se apresentou nesta busca. Use a faixa para decidir o próximo passo deste projeto, não para ranquear temas. As faixas não foram recalibradas nesta rodada.
 
-Números — detalhe auditável (0–100; julgamento a partir das evidências, não métricas dos artigos):
+Números — detalhe auditável (0–100; evidência e maturidade geradas pela conta reproduzível abaixo, mesma fórmula da versão pública; impacto e viabilidade são julgamento de contexto):
 
-- Força da evidência: 34
-- Maturidade técnica: 30
-- **32 evidência + maturidade** — a média que define a faixa usa só esses dois escores.
+- Força da evidência: 18
+- Maturidade técnica: 19
+- **19 evidência + maturidade** — a média que define a faixa usa só esses dois escores.
 - Impacto potencial (contexto, fora da média): 55
 - Viabilidade (contexto, fora da média): 60
 
 Os níveis de eficácia abaixo são estimativa declarada por título/resumo, aparecem só na ficha e **não entram na nota nem na fórmula**.
 
-Faixa pelos limiares vigentes (não recalibrados): média ≥ 68 = Promissor (com evidência escassa, nunca Promissor); 48–67 = Potencial moderado; abaixo de 48 = Incubação. Média exibida: 32 → Incubação.
+Faixa pelos limiares vigentes (não recalibrados): média ≥ 68 = Promissor (com evidência escassa, nunca Promissor); 48–67 = Potencial moderado; abaixo de 48 = Incubação. Média exibida: 19 → Incubação.
 
-**Dados de entrada da média (conta reproduzível):**
+**Conta reproduzível (mesma fórmula da versão pública — os escores acima são gerados por esta conta):**
 
 - Artigos da nota: 2 (campo vizinho: 1, fora da nota)
-- Evidência forte na nota (revisão sistemática/meta-análise/ensaio randomizado pelo tipo de publicação da fonte, ou nível 5–7): 0
+- Evidência forte na nota (só revisão sistemática/meta-análise/ensaio randomizado pelo tipo de publicação da fonte, ou pelo título quando a fonte não dá tipo — níveis de eficácia não contam): 0
 - Artigos recentes da nota (desde 2024): 2
 - Ensaios da nota: 0
+- Força da evidência = mín(95, 18 + (0/2)×90 + mín(20, 0×4)) = 18
+- Maturidade técnica = mín(95, 15 + mín(35, 2) + mín(25, 2×1,2) + mín(20, 0×4)) = 19
 - Selo de evidência escassa: sim (1–2 artigos da nota)
-- Cochrane: nenhuma pertinente localizada — **não entra como componente numérico da média/faixa** (a média é só evidência + maturidade); pode influenciar o julgamento do escore de evidência e os próximos passos.
-- Componentes da média: força da evidência 34 + maturidade técnica 30 = 64; média = 32. Impacto (55) e viabilidade (60) são contexto, fora da média.
+- Cochrane: nenhuma pertinente localizada — **não entra como componente numérico da média/faixa** (a média é só evidência + maturidade); orienta o texto e os próximos passos, sem mover os escores da fórmula.
+- Componentes da média: força da evidência 18 + maturidade técnica 19 = 37; média = 19. Impacto (55) e viabilidade (60) são contexto, fora da média.
 
 ### Níveis de eficácia — onde a literatura da nota está
 
-Estimativa por tipo de publicação da fonte, título e resumo de cada artigo da nota (texto completo não lido), Fryback & Thornbury 1–6 + 7 local. Nível 5 só com efeito comparado da IA (braço randomizado, com × sem IA, antes/depois da implantação) e desfecho medido — modelo que prevê mortalidade/reinternação/tempo de internação NÃO é nível 5, e protocolo sem resultado não tem nível. Nível 7 exige implantação, uso em rotina, antes/depois, deriva ou monitoramento pós-implantação — “real world data” sozinho não basta. Revisão/opinião (inclusive por padrão de título: bibliométrica, comentário, carta, perspectiva, editorial, “current applications”, “advances in”, “special report”, “state of the art”) não tem nível numérico.
+Estimativa por tipo de publicação da fonte, título e resumo de cada artigo da nota (texto completo não lido), Fryback & Thornbury 1–6 + 7 local. Nível 5 só com efeito comparado da IA (braço randomizado, com × sem IA, antes/depois da implantação) e desfecho medido — modelo que prevê mortalidade/reinternação/tempo de internação NÃO é nível 5, comparação de reconstrução de imagem e estudo de leitores com tempo não são nível 5, e protocolo sem resultado (incl. “rationale and design”/“design and rationale” e protocol no tipo da fonte) não tem nível. Nível 7 só com a IA como sujeito implantado — sinal no título ou frase do resumo tipo “after deployment of the AI”/“the AI tool was implemented in [serviço]”; antes/depois só com implantação perto (antes/depois de tratamento não é 7), “implemented” programando modelo não é 7, e “routine practice”/“real-world performance” soltos no resumo não contam (no título, contam); monitoramento pós-implantação, deriva e implantação em serviço contam. Revisão/opinião (inclusive por padrão de título: bibliométrica, comentário, carta, perspectiva, editorial, “current applications”, “advances in”, “special report”, “state of the art”) não tem nível numérico.
 
 - 1. Técnica: 1 artigo(s) da nota
 - 2. Acurácia: 1 artigo(s) da nota
@@ -282,7 +292,7 @@ Não é apoio à decisão clínica; qualquer passo para diagnóstico/tratamento 
 
 ### Cochrane
 
-Sem revisão Cochrane pertinente a este tema localizada nesta busca (data da busca: 2026-12-18) (1 revisão(ões) de outro tema descartadas pelo filtro de pertinência) — a ausência não conta contra o projeto e **não entra na média/faixa**. Como a posição foi definida: sem revisão pertinente, não há posição.
+Sem revisão Cochrane pertinente a este tema localizada nesta busca (data da busca: 2026-12-19) (1 revisão(ões) de outro tema descartadas pelo filtro de pertinência) — a ausência não conta contra o projeto e **não entra na média/faixa**. Como a posição foi definida: sem revisão pertinente, não há posição.
 
 ### Enquadramento NICE ESF — Tier B (Apoiar o paciente)
 
@@ -360,20 +370,20 @@ Exemplo: NICE ESF não substitui ANVISA, LGPD nem CEP/CONEP.
 
 ### Registro da análise (governança)
 
-- Versão: Ficha v7 — regra do título sem segundo termo indevido, níveis 5/7 corrigidos, tipo de publicação das fontes (dez/2026) · núcleo compartilhado v2026.12.18.6
+- Versão: Ficha v8 — principal específico (modalidade/genérico nunca sozinhos), compostos como unidade, fase junto da doença, níveis 5/7 com IA implantada, conta reproduzível da fórmula (dez/2026) · núcleo compartilhado v2026.12.18.7
 - Consulta em inglês: `type 2 diabetes AND chatbot AND artificial intelligence`
-- Regra da nota: Regra da nota (Ficha v7): conceito principal (type 2; diabetes) no título; qualificador(es)/modalidade (chatbot) no título ou no resumo. Segundo conceito no título só doença, fase ou subtipo definidor; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
-- Artigos: 3 pertinente(s) mantido(s) de 55 candidato(s) examinado(s); 52 descartado(s) pelo filtro de pertinência. Conjunto mantido no máximo 25, ordenado com o conceito principal no título primeiro; fontes alternativas só completam até o limite, com deduplicação.
+- Regra da nota: Regra da nota (Ficha v8): conceito principal (type 2; diabetes) no título; qualificador(es)/modalidade (chatbot) no título ou no resumo. Modalidade, técnica e palavra genérica de achado/curso (lesão, risco, evolução) nunca são o principal sozinhas quando há conceito mais específico; segundo conceito no título só doença, fase ou subtipo definidor junto da doença; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
+- Artigos: 3 pertinente(s) mantido(s) de 55 candidato(s) único(s) examinado(s) (55 registro(s) retornado(s) pelas fontes de artigos, somando Europe PMC/OpenAlex/Semantic Scholar/Crossref — duplicados entre fontes e registros além do teto de 25 foram retornados, não examinados; PubMed, ClinicalTrials.gov, Cochrane e contexto web não são candidatos a artigo); 52 descartado(s) pelo filtro de pertinência. Conjunto mantido no máximo 25, ordenado com o conceito principal no título primeiro; fontes alternativas só completam até o limite, com deduplicação.
 - Fontes consultadas (estado padronizado; quantos registros cada uma contribuiu para o conjunto mantido):
   - Europe PMC: respondeu — 2 registro(s) aproveitado(s) de 25 candidato(s) retornado(s)
   - OpenAlex: respondeu — 1 registro(s) aproveitado(s) de 15 candidato(s) retornado(s)
-  - Semantic Scholar: falhou (HTTP 503) — 0 registro(s) aproveitado(s) de 0 candidato(s) retornado(s)
+  - Semantic Scholar: limitada (HTTP 503) — 0 registro(s) aproveitado(s) de 0 candidato(s) retornado(s)
   - Crossref: respondeu — 0 registro(s) aproveitado(s) de 15 candidato(s) retornado(s)
   - PubMed: respondeu — 0 registro(s) aproveitado(s) de 45 candidato(s) retornado(s)
   - ClinicalTrials.gov: respondeu — 1 registro(s) aproveitado(s) de 6 candidato(s) retornado(s)
   - Cochrane via Europe PMC: respondeu — 0 registro(s) aproveitado(s) de 1 candidato(s) retornado(s)
   - Contexto web (diretrizes/regulação): respondeu — 3 registro(s) aproveitado(s) de 3 candidato(s) retornado(s)
-- Fontes que falharam: Semantic Scholar (HTTP 503)
+- Fontes que falharam: Semantic Scholar (HTTP 503 — fonte limitada nesta análise, indisponibilidade temporária)
 - Pesquisa ≠ uso clínico: prontidão para pesquisa e prontidão clínica são leituras separadas nesta ficha. Sem dados de paciente.
 
 
@@ -389,7 +399,7 @@ Exemplo: NICE ESF não substitui ANVISA, LGPD nem CEP/CONEP.
 
 **Contexto / serviço (estágio):** Apoio à decisão (uso clínico futuro)
 
-**Versão:** Ficha v7 — regra do título sem segundo termo indevido, níveis 5/7 corrigidos, tipo de publicação das fontes (dez/2026) · núcleo compartilhado v2026.12.18.6
+**Versão:** Ficha v8 — principal específico (modalidade/genérico nunca sozinhos), compostos como unidade, fase junto da doença, níveis 5/7 com IA implantada, conta reproduzível da fórmula (dez/2026) · núcleo compartilhado v2026.12.18.7
 
 **Consulta em inglês usada na busca:** `worklist prioritization AND artificial intelligence`
 
@@ -397,53 +407,55 @@ Exemplo: NICE ESF não substitui ANVISA, LGPD nem CEP/CONEP.
 
 ### Nota × campo vizinho — 3 de 4
 
-Regra da nota (Ficha v7): conceito principal (worklist) no título; qualificador(es)/modalidade (prioritization) no título ou no resumo. Segundo conceito no título só doença, fase ou subtipo definidor; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
+Regra da nota (Ficha v8): conceito principal (worklist) no título; qualificador(es)/modalidade (prioritization) no título ou no resumo. Modalidade, técnica e palavra genérica de achado/curso (lesão, risco, evolução) nunca são o principal sozinhas quando há conceito mais específico; segundo conceito no título só doença, fase ou subtipo definidor junto da doença; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
 
 A nota — evidência, maturidade, faixa, selo de evidência escassa e níveis de eficácia — vem só dos 3 artigo(s) da nota. Os 1 artigo(s) do campo vizinho (conceito principal só no resumo) estão listados à parte, sem nota, e não alteram a nota. Ensaios seguem a mesma regra para maturidade/selo clínico.
 
-Modalidade/qualificador no título: **3 de 3** títulos da nota trazem prioritization também no título (nos demais, o qualificador está no resumo — continua contando para a nota). Mesma lógica para ensaios e pertinência Cochrane.
+prioritization no título: **3 de 3** títulos da nota trazem esse qualificador também no título (nos demais, ele está no resumo — continua contando para a nota). Anatomia que já faz parte do nome do conceito principal não é contada como qualificador. Mesma lógica para ensaios e pertinência Cochrane.
 
 ### Faixa do projeto: Incubação
 
-Média 46 (evidência 48 + maturidade 44), abaixo de 48: Incubação pelos limiares 68/48 — nunca Potencial moderado com esta média. A literatura pertinente a este tema é ainda inicial e a maturidade técnica mostrada por ela é ainda inicial. A leitura se apoia em 3 artigos da nota — conceito principal no título.
+Média 19 (evidência 18 + maturidade 20, pela conta reproduzível abaixo), faixa Incubação pelos limiares 68/48. A literatura pertinente a este tema é ainda inicial e a maturidade técnica mostrada por ela é ainda inicial. A leitura se apoia em 3 artigos da nota — conceito principal no título.
 
 Exemplo sintético operacional: há avaliação econômica e protótipos, sem demonstração de valor entregue em uso real.
 
 **A nota não compara temas diferentes entre si.** Ela resume como a literatura recuperada para este tema se apresentou nesta busca. Use a faixa para decidir o próximo passo deste projeto, não para ranquear temas. As faixas não foram recalibradas nesta rodada.
 
-Números — detalhe auditável (0–100; julgamento a partir das evidências, não métricas dos artigos):
+Números — detalhe auditável (0–100; evidência e maturidade geradas pela conta reproduzível abaixo, mesma fórmula da versão pública; impacto e viabilidade são julgamento de contexto):
 
-- Força da evidência: 48
-- Maturidade técnica: 44
-- **46 evidência + maturidade** — a média que define a faixa usa só esses dois escores.
+- Força da evidência: 18
+- Maturidade técnica: 20
+- **19 evidência + maturidade** — a média que define a faixa usa só esses dois escores.
 - Impacto potencial (contexto, fora da média): 62
 - Viabilidade (contexto, fora da média): 58
 
 Os níveis de eficácia abaixo são estimativa declarada por título/resumo, aparecem só na ficha e **não entram na nota nem na fórmula**.
 
-Faixa pelos limiares vigentes (não recalibrados): média ≥ 68 = Promissor (com evidência escassa, nunca Promissor); 48–67 = Potencial moderado; abaixo de 48 = Incubação. Média exibida: 46 → Incubação.
+Faixa pelos limiares vigentes (não recalibrados): média ≥ 68 = Promissor (com evidência escassa, nunca Promissor); 48–67 = Potencial moderado; abaixo de 48 = Incubação. Média exibida: 19 → Incubação.
 
-**Dados de entrada da média (conta reproduzível):**
+**Conta reproduzível (mesma fórmula da versão pública — os escores acima são gerados por esta conta):**
 
 - Artigos da nota: 3 (campo vizinho: 1, fora da nota)
-- Evidência forte na nota (revisão sistemática/meta-análise/ensaio randomizado pelo tipo de publicação da fonte, ou nível 5–7): 1
+- Evidência forte na nota (só revisão sistemática/meta-análise/ensaio randomizado pelo tipo de publicação da fonte, ou pelo título quando a fonte não dá tipo — níveis de eficácia não contam): 0
 - Artigos recentes da nota (desde 2024): 2
 - Ensaios da nota: 0
+- Força da evidência = mín(95, 18 + (0/3)×90 + mín(20, 0×4)) = 18
+- Maturidade técnica = mín(95, 15 + mín(35, 3) + mín(25, 2×1,2) + mín(20, 0×4)) = 20
 - Selo de evidência escassa: não
-- Cochrane: consulta indisponível — **não entra como componente numérico da média/faixa** (a média é só evidência + maturidade); pode influenciar o julgamento do escore de evidência e os próximos passos.
-- Componentes da média: força da evidência 48 + maturidade técnica 44 = 92; média = 46. Impacto (62) e viabilidade (58) são contexto, fora da média.
+- Cochrane: consulta indisponível — **não entra como componente numérico da média/faixa** (a média é só evidência + maturidade); orienta o texto e os próximos passos, sem mover os escores da fórmula.
+- Componentes da média: força da evidência 18 + maturidade técnica 20 = 38; média = 19. Impacto (62) e viabilidade (58) são contexto, fora da média.
 
 ### Níveis de eficácia — onde a literatura da nota está
 
-Estimativa por tipo de publicação da fonte, título e resumo de cada artigo da nota (texto completo não lido), Fryback & Thornbury 1–6 + 7 local. Nível 5 só com efeito comparado da IA (braço randomizado, com × sem IA, antes/depois da implantação) e desfecho medido — modelo que prevê mortalidade/reinternação/tempo de internação NÃO é nível 5, e protocolo sem resultado não tem nível. Nível 7 exige implantação, uso em rotina, antes/depois, deriva ou monitoramento pós-implantação — “real world data” sozinho não basta. Revisão/opinião (inclusive por padrão de título: bibliométrica, comentário, carta, perspectiva, editorial, “current applications”, “advances in”, “special report”, “state of the art”) não tem nível numérico.
+Estimativa por tipo de publicação da fonte, título e resumo de cada artigo da nota (texto completo não lido), Fryback & Thornbury 1–6 + 7 local. Nível 5 só com efeito comparado da IA (braço randomizado, com × sem IA, antes/depois da implantação) e desfecho medido — modelo que prevê mortalidade/reinternação/tempo de internação NÃO é nível 5, comparação de reconstrução de imagem e estudo de leitores com tempo não são nível 5, e protocolo sem resultado (incl. “rationale and design”/“design and rationale” e protocol no tipo da fonte) não tem nível. Nível 7 só com a IA como sujeito implantado — sinal no título ou frase do resumo tipo “after deployment of the AI”/“the AI tool was implemented in [serviço]”; antes/depois só com implantação perto (antes/depois de tratamento não é 7), “implemented” programando modelo não é 7, e “routine practice”/“real-world performance” soltos no resumo não contam (no título, contam); monitoramento pós-implantação, deriva e implantação em serviço contam. Revisão/opinião (inclusive por padrão de título: bibliométrica, comentário, carta, perspectiva, editorial, “current applications”, “advances in”, “special report”, “state of the art”) não tem nível numérico.
 
-- 1. Técnica: 1 artigo(s) da nota
+- 1. Técnica: 0 artigo(s) da nota
 - 2. Acurácia: 0 artigo(s) da nota
 - 3. Raciocínio diagnóstico: 0 artigo(s) da nota
 - 4. Terapêutica: 0 artigo(s) da nota
 - 5. Desfecho: 0 artigo(s) da nota
 - 6. Sociedade/custo-efetividade: 1 artigo(s) da nota
-- 7. Local: 0 artigo(s) da nota
+- 7. Local: 1 artigo(s) da nota
 - Revisão/opinião — sem nível próprio: 0 artigo(s) da nota
 - Errata/correção — sem nível: 0 artigo(s) da nota
 - Sem sinal suficiente (incl. protocolo sem resultado): 1 artigo(s) da nota
@@ -458,7 +470,7 @@ Não guia decisão clínica individual; se passar a influenciar conduta, o enqua
 
 ### Cochrane
 
-Não foi possível consultar a base Cochrane nesta análise (data da tentativa: 2026-12-18) — **não entra na média/faixa**; sem posição definida.
+Não foi possível consultar a base Cochrane nesta análise (data da tentativa: 2026-12-19) — **não entra na média/faixa**; sem posição definida.
 
 ### Enquadramento NICE ESF — Tier A (Serviço de sistema)
 
@@ -468,7 +480,7 @@ Justificativa da priorização: A priorização se baseia na finalidade e no ris
 
 #### O que um produto Tier A precisaria demonstrar — checklist NICE ESF (21 padrões)
 
-Dos 17 padrões aplicáveis ao Tier A: 4 com evidência publicada · 1 sem evidência publicada · 12 não dá para saber pela literatura. **Não é conformidade alcançada** — os três estados dizem o que a literatura publicada recuperada mostra para soluções deste tipo. Padrões fora do tier aparecem como “Não se aplica” (7–9 valem só para B e C; 14 só para C).
+Dos 17 padrões aplicáveis ao Tier A: 5 com evidência publicada · 1 sem evidência publicada · 11 não dá para saber pela literatura. **Não é conformidade alcançada** — os três estados dizem o que a literatura publicada recuperada mostra para soluções deste tipo. Padrões fora do tier aparecem como “Não se aplica” (7–9 valem só para B e C; 14 só para C).
 
 | Nº | Grupo | Padrão | Estado na literatura recuperada |
 |---|---|---|---|
@@ -487,7 +499,7 @@ Dos 17 padrões aplicáveis ao Tier A: 4 com evidência publicada · 1 sem evid�
 | 13 | Descrição de valor | Custos e recursos necessários descritos | Não dá para saber pela literatura |
 | 14 | Demonstração de desempenho | Desempenho técnico validado para a finalidade clínica (acurácia/segurança) | Não se aplica |
 | 15 | Demonstração de desempenho | Benefício demonstrado em estudo com desenho adequado (evidência de eficácia) | Não dá para saber pela literatura |
-| 16 | Demonstração de desempenho | Desempenho demonstrado no ambiente real de uso pretendido | Não dá para saber pela literatura |
+| 16 | Demonstração de desempenho | Desempenho demonstrado no ambiente real de uso pretendido | Há evidência publicada |
 | 17 | Entrega de valor | Valor entregue confirmado em uso real (resultados observados) | Não há evidência publicada |
 | 18 | Entrega de valor | Valor econômico demonstrado (custo-efetividade / economia de recursos) | Há evidência publicada |
 | 19 | Implantação | Plano de implantação e integração ao fluxo de trabalho | Não dá para saber pela literatura |
@@ -498,7 +510,7 @@ O NICE ESF é referência de evidência — não substitui a regulação brasile
 
 ### Evidências da nota (3 de 4)
 
-- (2025, Revista Sintética de Exemplo, Journal Article, via Europe PMC (pacote sintético)) [SINTÉTICO] Worklist prioritization with machine learning: pipeline evaluation — Autores inventados (exemplo) — Nível 1 (Técnica) [sinais: desempenho técnico, pipeline/modelo (desempenho técnico)]
+- (2025, Revista Sintética de Exemplo, Journal Article, via Europe PMC (pacote sintético)) [SINTÉTICO] Worklist prioritization with machine learning: pipeline evaluation — Autores inventados (exemplo) — Nível 7 (Local) [sinais: IA implantada no serviço (frase do resumo)]
 - (2024, Revista Sintética de Exemplo, Journal Article, via Europe PMC (pacote sintético)) [SINTÉTICO] Worklist prioritization: cost effectiveness analysis — Autores inventados (exemplo) — Nível 6 (Sociedade/custo-efetividade) [sinais: custo-efetividade, QALY, impacto orçamentário]
 - (2023, Revista Sintética de Exemplo, Journal Article, via Crossref (pacote sintético)) [SINTÉTICO] Worklist prioritization in radiology departments — Autores inventados (exemplo) — sem sinal suficiente para nível
 
@@ -536,19 +548,19 @@ Exemplo: NICE ESF não substitui ANVISA, LGPD nem CEP/CONEP.
 
 ### Registro da análise (governança)
 
-- Versão: Ficha v7 — regra do título sem segundo termo indevido, níveis 5/7 corrigidos, tipo de publicação das fontes (dez/2026) · núcleo compartilhado v2026.12.18.6
+- Versão: Ficha v8 — principal específico (modalidade/genérico nunca sozinhos), compostos como unidade, fase junto da doença, níveis 5/7 com IA implantada, conta reproduzível da fórmula (dez/2026) · núcleo compartilhado v2026.12.18.7
 - Consulta em inglês: `worklist prioritization AND artificial intelligence`
-- Regra da nota: Regra da nota (Ficha v7): conceito principal (worklist) no título; qualificador(es)/modalidade (prioritization) no título ou no resumo. Segundo conceito no título só doença, fase ou subtipo definidor; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
-- Artigos: 4 pertinente(s) mantido(s) de 40 candidato(s) examinado(s); 36 descartado(s) pelo filtro de pertinência. Conjunto mantido no máximo 25, ordenado com o conceito principal no título primeiro; fontes alternativas só completam até o limite, com deduplicação.
+- Regra da nota: Regra da nota (Ficha v8): conceito principal (worklist) no título; qualificador(es)/modalidade (prioritization) no título ou no resumo. Modalidade, técnica e palavra genérica de achado/curso (lesão, risco, evolução) nunca são o principal sozinhas quando há conceito mais específico; segundo conceito no título só doença, fase ou subtipo definidor junto da doença; anatomia, cenário, desfecho, campo e conceito desconhecido são qualificador. X de Y = artigos que cumprem a regra, de Y pertinentes; o campo vizinho (principal só no resumo) fica à parte, sem alterar a nota. Mesma lógica para ensaios e pertinência Cochrane.
+- Artigos: 4 pertinente(s) mantido(s) de 40 candidato(s) único(s) examinado(s) (55 registro(s) retornado(s) pelas fontes de artigos, somando Europe PMC/OpenAlex/Semantic Scholar/Crossref — duplicados entre fontes e registros além do teto de 25 foram retornados, não examinados; PubMed, ClinicalTrials.gov, Cochrane e contexto web não são candidatos a artigo); 36 descartado(s) pelo filtro de pertinência. Conjunto mantido no máximo 25, ordenado com o conceito principal no título primeiro; fontes alternativas só completam até o limite, com deduplicação.
 - Fontes consultadas (estado padronizado; quantos registros cada uma contribuiu para o conjunto mantido):
   - Europe PMC: respondeu — 2 registro(s) aproveitado(s) de 25 candidato(s) retornado(s)
   - OpenAlex: limitada por taxa (HTTP 429) — 0 registro(s) aproveitado(s) de 0 candidato(s) retornado(s)
   - Semantic Scholar: respondeu — 0 registro(s) aproveitado(s) de 15 candidato(s) retornado(s)
   - Crossref: respondeu — 2 registro(s) aproveitado(s) de 15 candidato(s) retornado(s)
-  - PubMed: falhou (HTTP 503) — 0 registro(s) aproveitado(s) de 0 candidato(s) retornado(s)
+  - PubMed: limitada (HTTP 503) — 0 registro(s) aproveitado(s) de 0 candidato(s) retornado(s)
   - ClinicalTrials.gov: respondeu — 0 registro(s) aproveitado(s) de 4 candidato(s) retornado(s)
   - Cochrane via Europe PMC: falhou (indisponível) — 0 registro(s) aproveitado(s) de 0 candidato(s) retornado(s)
   - Contexto web (diretrizes/regulação): respondeu — 2 registro(s) aproveitado(s) de 2 candidato(s) retornado(s)
-- Fontes que falharam: OpenAlex (HTTP 429 — fonte limitada por taxa de requisições; sem nova tentativa nesta análise); PubMed (HTTP 503); Cochrane via Europe PMC (indisponível)
+- Fontes que falharam: OpenAlex (HTTP 429 — fonte limitada por taxa de requisições; sem nova tentativa nesta análise); PubMed (HTTP 503 — fonte limitada nesta análise, indisponibilidade temporária); Cochrane via Europe PMC (indisponível)
 - Qualificadores secundários perdidos na consulta (aviso persistente): automática/automatizado (qualificador)
 - Pesquisa ≠ uso clínico: prontidão para pesquisa e prontidão clínica são leituras separadas nesta ficha. Sem dados de paciente.
