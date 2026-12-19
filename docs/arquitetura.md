@@ -6,7 +6,7 @@
 
 O app tem duas versões, com nomes exibidos para distinguir de bate o olho:
 
-- **Pública — Análise de Projetos de IA em Saúde (estática):** página web que roda no navegador do visitante. Busca as bases de evidência direto do navegador, sem salvar projetos e sem atualizar o Radar sozinha. Código exportado em `app/public/index.html`: build nova de 19/12/2026 (`pública v2026.12.19.3`, rodada 9), ainda **não publicada** — sai na publicação diária de hoje, no fim do dia, com aprovação de Edson; o link público serve a v2026.12.18.6, publicada em 19/12/2026 pela aprovação do cartão.
+- **Pública — Análise de Projetos de IA em Saúde (estática):** página web que roda no navegador do visitante. Busca as bases de evidência direto do navegador, sem salvar projetos e sem atualizar o Radar sozinha. Código exportado em `app/public/index.html`: build nova de 19/12/2026 (`pública v2026.12.19.4`, rodada 10), ainda **não publicada** — a publicação de hoje à noite é a v2026.12.19.3 exata, com aprovação de Edson, e a v4 aguarda a publicação diária de amanhã; o link público serve a v2026.12.18.6 até a publicação de hoje.
 - **Completa — Análise de Projetos de IA em Saúde (no Muse):** app com servidor, sem link público, que salva os projetos, atualiza o Radar de Oportunidades semanalmente e busca as bases no servidor. O código da versão completa não foi exportado para este repositório; esta documentação descreve o comportamento.
 
 ## Fluxo de análise

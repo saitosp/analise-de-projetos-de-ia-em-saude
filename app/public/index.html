@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
     <div class="badges">
       <span class="badge">Fontes: Europe PMC · PubMed · ClinicalTrials.gov + alternativas</span>
       <span class="badge">Busca ao vivo · Nenhum dado de paciente · Medicina e saúde em geral</span>
-      <span class="badge" id="version-badge">Versão pública v2026.12.19.3</span>
+      <span class="badge" id="version-badge">Versão pública v2026.12.19.4</span>
     </div>
   </div>
 
@@ -434,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   </section>
 
   <footer>
-    <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde” (versão pública v2026.12.19.3). Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
+    <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde” (versão pública v2026.12.19.4). Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
     <p>Cada ficha é um rascunho para priorização, com faixa e motivo a partir só dos artigos da nota (conceito principal no título, demais conceitos no título ou resumo, regra aplicada e X de Y mantidos, campo vizinho à parte e abertura registrada), selo de evidência escassa com 1 ou 2 artigos da nota, distribuição dos 7 níveis de eficácia estimados por título/resumo/tipo da fonte sobre os artigos da nota (revisão/opinião sem nível; fora da nota/fórmula), modalidade/qualificador no título X de Y da nota, episódio de termo central perdido com reescrita em inglês quando houver, aviso persistente de qualificador perdido quando houver, e registro de data, versão, consulta em inglês, conceitos obrigatórios, qualificadores opcionais/perdidos, termos mantidos por já serem inglês, termos compostos aplicados, fontes que responderam/falharam/limitaram e sua contribuição ao conjunto mantido (limitado a 25) e resultados descartados pelo filtro de pertinência/IA/ano; antes de ir a um cliente, exige revisão humana nomeada. Conteúdo informativo e de apoio à pesquisa. Não é recomendação clínica, regulatória ou de investimento. Confira sempre as fontes primárias.</p>
   </footer>
 </div>
@@ -449,7 +449,7 @@ var CONTEXTO_LABEL = {
 };
 /* Versão registrada em cada ficha (governança): muda quando a lógica de
    tradução, filtro de pertinência ou escores muda. */
-var APP_VERSION = "pública v2026.12.19.3";
+var APP_VERSION = "pública v2026.12.19.4";
 /* Limiar do selo de evidência escassa (decisões de 18/12/2026, rodada
    4): ficha é gerada mesmo com poucos artigos DA NOTA (definidor no
    título); com 1 ou 2 artigos da nota (menos de 3) ela traz selo
@@ -682,10 +682,37 @@ function faixaFor(media, totalArtigosNota){
       pós-implantação, "Implementation and early outcomes",
       antes/depois com período e escriba 12 meses no
       pronto-socorro; nível 5 como na rodada 8.
+  28. rodada 10 (reavaliação da rodada 9): a fronteira do composto
+      barra só palavra de curso/desfecho/tarefa e de modalidade
+      (lista fechada), mantendo o substantivo que faz parte do nome
+      da doença (spinal cord injury volta a ser principal composto,
+      sem absorver crises/surtos/flare, exacerbação, prediction ou
+      detection); palavra da modalidade (computed, magnetic,
+      resonance, tomography, optical, coherence e afins PT/EN)
+      nunca entra no composto de doença — nada de "pulmonary
+      computed disease", "arterial coronary computed disease" ou
+      "computed carcinoma", e a doença pulmonar intersticial na TC
+      mantém o intersticial (interstitial lung disease) sem
+      misturar; adjetivo na cadeia logo depois de "doença" (ou
+      síndrome/transtorno/insuficiência) fora do glossário é parte
+      do nome da doença: pede reescrita em inglês em vez de virar
+      qualificador perdido com aviso seguindo com a doença
+      genérica; nível 7: "develop/design and deploy" no objetivo
+      não é implantação avaliada e o objeto implantado tem de ser
+      a IA/modelo/ferramenta (MLOps genérico, desenho+deploy de
+      chatbot sem avaliação de implantação, comparação de modelos
+      e coorte sem IA não contam), preservando escriba ambiental,
+      embolia pulmonar antes/depois, monitoramento
+      pós-implantação, fluxo de nódulos, retinopatia real,
+      melanoma na atenção primária prospectivo, internações/leitos
+      e lesão renal aguda. Fórmula e limiares 68/48 sem mudança
+      (decisão de Edson); níveis fora da nota/evidência forte;
+      selo de evidência escassa nunca Promissor; zero evidência
+      específica sem ficha.
    Diferenças intencionais da pública: página estática, não salva
    projetos, não atualiza o Radar, sem NICE/Cochrane, capturas
    datadas só quando nenhuma base responde ao vivo. */
-var CORE_VERSION = "núcleo compartilhado v2026.12.19.9";
+var CORE_VERSION = "núcleo compartilhado v2026.12.19.10";
 var MAX_KEPT_PAPERS = 25;
 (function(){ var vb=$("version-badge"); if(vb) vb.textContent="Versão "+APP_VERSION; })();
 
@@ -802,6 +829,8 @@ var PHRASES_EN = [
   ["volume metabolico tumoral total","total metabolic tumor volume"],
   ["tomografia por emissao de positrons","positron emission tomography"],
   ["doenca pulmonar obstrutiva cronica","chronic obstructive pulmonary disease"],
+  ["doenca pulmonar intersticial","interstitial lung disease"],
+  ["doenca intersticial","interstitial disease"],
   ["acidente vascular encefalico","stroke"],
   ["acidente vascular cerebral","stroke"],
   ["infarto agudo do miocardio","acute myocardial infarction"],
@@ -1050,7 +1079,7 @@ var WORD_EN = {
   "paciente":"patient","pacientes":"patients","doente":"patient","individuo":"individual","individuos":"individuals","populacao":"population","populacoes":"populations","amostra":"sample","amostras":"samples","participante":"participant","participantes":"participants","voluntario":"volunteer","idoso":"elderly","idosos":"elderly","crianca":"child","criancas":"children","bebe":"baby","adolescente":"adolescent","adolescentes":"adolescents","adulto":"adult","adultos":"adults","homem":"man","homens":"men","mulher":"woman","mulheres":"women","gestante":"pregnant","gestantes":"pregnant women","gravida":"pregnant","gravidez":"pregnancy","parto":"childbirth","nascimento":"birth","puerperio":"postpartum","menopausa":"menopause","menstruacao":"menstruation","fertilidade":"fertility","infertilidade":"infertility","amamentacao":"breastfeeding","aleitamento":"breastfeeding",
   "detectar":"detect","diagnosticar":"diagnose","prever":"predict","predizer":"predict","classificar":"classify","segmentar":"segment","quantificar":"quantify","estimar":"estimate","avaliar":"evaluate","monitorar":"monitor","tratar":"treat","prevenir":"prevent","rastrear":"screen","priorizar":"prioritize","triar":"triage","encaminhar":"refer","internar":"hospitalize","operar":"operate","prescrever":"prescribe","administrar":"administer","aplicar":"apply","medir":"measure","analisar":"analyze","comparar":"compare","validar":"validate","treinar":"train","testar":"test","implementar":"implement","automatizar":"automate","reduzir":"reduce","aumentar":"increase","melhorar":"improve","antecipar":"anticipate","evitar":"avoid","identificar":"identify",
   "automatica":"automated","automatico":"automated","automaticas":"automated","automaticos":"automated","automatizada":"automated","automatizado":"automated","manual":"manual","precoce":"early","precoces":"early","tardio":"late","tardia":"late","agudo":"acute","aguda":"acute","cronico":"chronic","cronica":"chronic","grave":"severe","graves":"severe","leve":"mild","moderado":"moderate","moderada":"moderate","severo":"severe","severa":"severe","maligno":"malignant","maligna":"malignant","benigno":"benign","benigna":"benign","invasivo":"invasive","invasiva":"invasive","metastatico":"metastatic","metastatica":"metastatic","primario":"primary","primaria":"primary","secundario":"secondary","secundaria":"secondary","recorrente":"recurrent","refratario":"refractory","resistente":"resistant","sensivel":"sensitive","especifico":"specific","positivo":"positive","negativo":"negative","normal":"normal","anormal":"abnormal","elevado":"elevated","elevada":"elevated","baixo":"low","baixa":"low","alto":"high","suspeito":"suspected","suspeita":"suspected","provavel":"probable","possivel":"possible","raro":"rare","rara":"rare","comum":"common","frequente":"frequent","assintomatico":"asymptomatic","sintomatico":"symptomatic","febril":"febrile","estavel":"stable","instavel":"unstable","critico":"critical","critica":"critical","criticos":"critical","urgente":"urgent","eletivo":"elective","hospitalar":"hospital","domiciliar":"home","digital":"digital","digitais":"digital","virtual":"virtual","online":"online","movel":"mobile","portatil":"portable","vestivel":"wearable","inteligente":"intelligent","inteligentes":"intelligent","autonomo":"autonomous","autonoma":"autonomous","supervisionado":"supervised",
-  "cardiovascular":"cardiovascular","respiratorio":"respiratory","respiratoria":"respiratory","digestivo":"digestive","urinario":"urinary","reprodutor":"reproductive","nervoso":"nervous","endocrino":"endocrine","imune":"immune","imunologico":"immunological","linfatico":"lymphatic","musculoesqueletico":"musculoskeletal","sistemico":"systemic","sistemica":"systemic","metabolico":"metabolic","metabolica":"metabolic","vascular":"vascular","coronariano":"coronary","coronariana":"coronary","cerebral":"cerebral","cerebrais":"cerebral","pulmonar":"pulmonary","pulmonares":"pulmonary","hepatico":"hepatic","hepatica":"hepatic","renal":"renal","renais":"renal","gastrico":"gastric","intestinal":"intestinal","colorretal":"colorectal","pancreatico":"pancreatic","esplenico":"splenic","osseo":"bone","ossea":"bone","muscular":"muscular","articular":"articular","cutaneo":"cutaneous","cutanea":"cutaneous","subcutaneo":"subcutaneous","intradermico":"intradermal","ocular":"ocular","auditivo":"auditory","visual":"visual","congenito":"congenital","congenita":"congenital","hereditario":"hereditary","geneticos":"genetic","genomico":"genomic","mutacao":"mutation","mutacoes":"mutations","polimorfismo":"polymorphism","biomarcador":"biomarker","biomarcadores":"biomarkers","marcador":"marker","marcadores":"markers","antigeno":"antigen","anticorpo":"antibody","anticorpos":"antibodies","sorologia":"serology","virus":"virus","bacteria":"bacteria","bacterias":"bacteria","fungo":"fungus","fungos":"fungi","parasita":"parasite","parasitas":"parasites",
+  "cardiovascular":"cardiovascular","respiratorio":"respiratory","respiratoria":"respiratory","digestivo":"digestive","urinario":"urinary","reprodutor":"reproductive","nervoso":"nervous","endocrino":"endocrine","imune":"immune","imunologico":"immunological","linfatico":"lymphatic","musculoesqueletico":"musculoskeletal","sistemico":"systemic","sistemica":"systemic","metabolico":"metabolic","metabolica":"metabolic","vascular":"vascular","coronariano":"coronary","coronariana":"coronary","cerebral":"cerebral","cerebrais":"cerebral","pulmonar":"pulmonary","intersticial":"interstitial","intersticiais":"interstitial","pulmonares":"pulmonary","hepatico":"hepatic","hepatica":"hepatic","renal":"renal","renais":"renal","gastrico":"gastric","intestinal":"intestinal","colorretal":"colorectal","pancreatico":"pancreatic","esplenico":"splenic","osseo":"bone","ossea":"bone","muscular":"muscular","articular":"articular","cutaneo":"cutaneous","cutanea":"cutaneous","subcutaneo":"subcutaneous","intradermico":"intradermal","ocular":"ocular","auditivo":"auditory","visual":"visual","congenito":"congenital","congenita":"congenital","hereditario":"hereditary","geneticos":"genetic","genomico":"genomic","mutacao":"mutation","mutacoes":"mutations","polimorfismo":"polymorphism","biomarcador":"biomarker","biomarcadores":"biomarkers","marcador":"marker","marcadores":"markers","antigeno":"antigen","anticorpo":"antibody","anticorpos":"antibodies","sorologia":"serology","virus":"virus","bacteria":"bacteria","bacterias":"bacteria","fungo":"fungus","fungos":"fungi","parasita":"parasite","parasitas":"parasites",
   "pet":"PET","spect":"SPECT","dicom":"DICOM","pacs":"PACS","suv":"SUV","tc":"computed tomography","rm":"magnetic resonance imaging","ecg":"electrocardiogram","eeg":"electroencephalogram","dpoc":"COPD","hiv":"HIV","hpv":"HPV","fhir":"FHIR","hl7":"HL7",
   /* Glossário operacional ampliado com curadoria (correções Duet):
      gestão/assistência, tecnologia de voz/texto, população e termos
@@ -1355,6 +1384,27 @@ function isCompoundAdjectiveLost(w, prevWord, nextWord){
   }
   return false;
 }
+/* Rodada 10, item 3: adjetivo na cadeia logo depois de "doença"
+   (doença pulmonar <adjetivo>, doença <adjetivo>; idem síndrome,
+   transtorno, insuficiência) fora do glossário é parte do nome da
+   doença — perdê-lo pede reescrita em inglês, nunca vira
+   qualificador perdido com aviso seguindo com a doença genérica
+   ("pulmonary disease" sem o adjetivo central). A regra é geral
+   (posição na cadeia), não uma palavra a mais no glossário —
+   "intersticial" também entrou no glossário/frase por ser termo
+   consagrado (interstitial lung disease), mas adjetivo
+   desconhecido na mesma posição continua bloqueando. */
+function isAfterDiseaseNucleusPT(i, normWords){
+  var nuclei = {doenca:1, sindrome:1, transtorno:1, insuficiencia:1};
+  for(var j=i-1; j>=0 && j>=i-3; j--){
+    var prev = normWords[j] || "";
+    if(nuclei[prev]) return true;
+    if(PT_IGNORE[prev] || EN_FUNC_WORDS[prev]) return false;
+    if(isQualifierLost(prev)) return false;
+    if(!lookupWord(prev) && !isAdjectiveOrPopulationPT(prev)) return false;
+  }
+  return false;
+}
 function isAdjectiveOrPopulationPT(w){
   var n = normPT(w || "");
   if(!n) return false;
@@ -1440,7 +1490,8 @@ function analyzeTerms(text){
       pushChecked(w); keptProper.push(orig); i++; continue;
     }
     lost.push(orig);
-    if(isCentralSubjectPopulationPT(w) || isCompoundAdjectiveLost(w, normWords[i-1], normWords[i+1])){
+    if(isCentralSubjectPopulationPT(w) || isCompoundAdjectiveLost(w, normWords[i-1], normWords[i+1]) ||
+       (isAdjectiveOrPopulationPT(w) && !isQualifierExceptionPT(w) && isAfterDiseaseNucleusPT(i, normWords))){
       /* Rodada 7: sujeito que troca o problema e adjetivo de
          composto são centrais mesmo com a doença traduzida. */
       if(lostCentral.indexOf(orig)===-1) lostCentral.push(orig);
@@ -2057,6 +2108,19 @@ function coreTerms(query){
       {assembled:true, compound:true, titleGroups:[["renal cell carcinoma","kidney cell carcinoma","renal carcinoma","kidney carcinoma"]],
        candidates:["renal cell carcinoma","kidney cell carcinoma"]});
   }
+  /* Rodada 10, item 1: spinal cord injury é principal composto
+     (substantivo cord faz parte do nome), também na ordem
+     traduzida lesão da medula espinhal = lesion spinal cord —
+     nunca só "injury"/"lesion" genérico, que trazia lesão
+     cerebral/renal/medular misturada. */
+  if(has["spinal"] && has["cord"] && (has["injury"] || has["lesion"] || has["lesions"])){
+    addConcept("spinal cord injury",
+      [anyOf("spinal cord injury","spinal cord lesion","spinal cord injured","spinal cord injuries")],
+      ["spinal","cord","injury","lesion","lesions"],
+      {assembled:true, compound:true,
+       titleGroups:[["spinal cord injury","spinal cord lesion","spinal cord injured"]],
+       candidates:["spinal cord injury"]});
+  }
   /* Rodada 8: doença de várias palavras é UM conceito principal
      composto (adjetivo(s) + núcleo disease/failure/injury/
      syndrome/disorder/infection e afins), não o primeiro adjetivo
@@ -2099,7 +2163,11 @@ function coreTerms(query){
       "arterial peripheral disease":["peripheral artery disease","peripheral arterial disease"],
       "peripheral arterial disease":["peripheral artery disease"],
       "peripheral artery disease":["peripheral arterial disease"],
-      "renal cell carcinoma":["kidney cell carcinoma"]
+      "renal cell carcinoma":["kidney cell carcinoma"],
+      "spinal cord injury":["spinal cord lesion","spinal cord injured"],
+      "interstitial lung disease":["ild","interstitial pulmonary disease"],
+      "interstitial pulmonary disease":["interstitial lung disease","ild"],
+      "pulmonary interstitial disease":["interstitial lung disease","ild"]
     };
     var SWAP = {hepatic:"liver",liver:"hepatic",pulmonary:"lung",lung:"pulmonary",intestinal:"bowel",bowel:"intestinal",renal:"kidney",kidney:"renal",cardiac:"heart",heart:"cardiac",cerebral:"brain",brain:"cerebral",cutaneous:"skin",skin:"cutaneous",arterial:"artery",artery:"arterial"};
     /* Rodada 9 (fronteira do composto): o composto começa no primeiro
@@ -2110,23 +2178,46 @@ function coreTerms(query){
        ordem portuguesa traduzida). Substantivo só entra se for anatomia
        ou parte fixa do nome da doença (bowel, tract, ovary, spectrum,
        deficit, cell, epônimo). */
-    var MOD_LEXICON = {inflammatory:1,obstructive:1,coronary:1,ischemic:1,ischaemic:1,diabetic:1,hypertensive:1,macular:1,atrial:1,ventricular:1,arterial:1,artery:1,venous:1,metabolic:1,autoimmune:1,genetic:1,hereditary:1,congenital:1,traumatic:1,respiratory:1,urinary:1,digestive:1,nervous:1,mental:1,substance:1,attention:1,deficit:1,hyperactivity:1,autism:1,spectrum:1,polycystic:1,ovary:1,irritable:1,erectile:1,sexual:1,cognitive:1,visual:1,hearing:1,peripheral:1,fatty:1,associated:1,cell:1,cells:1,bowel:1,tract:1,kidney:1,liver:1,heart:1,lung:1,skin:1,bone:1,blood:1,brain:1,colon:1,breast:1,prostate:1,thyroid:1,joint:1,muscle:1,nerve:1,foot:1,eye:1,parkinson:1,alzheimer:1,crohn:1,huntington:1,squamous:1,hepatocellular:1,small:1,large:1,non:1};
+    var MOD_LEXICON = {inflammatory:1,obstructive:1,coronary:1,ischemic:1,ischaemic:1,diabetic:1,hypertensive:1,macular:1,atrial:1,ventricular:1,arterial:1,artery:1,venous:1,metabolic:1,autoimmune:1,genetic:1,hereditary:1,congenital:1,traumatic:1,respiratory:1,urinary:1,digestive:1,nervous:1,mental:1,substance:1,attention:1,deficit:1,hyperactivity:1,autism:1,spectrum:1,polycystic:1,ovary:1,irritable:1,erectile:1,sexual:1,cognitive:1,visual:1,hearing:1,peripheral:1,fatty:1,associated:1,cell:1,cells:1,bowel:1,tract:1,cord:1,urinary:1,interstitial:1,spinal:1,valve:1,vessel:1,kidney:1,liver:1,heart:1,lung:1,skin:1,bone:1,blood:1,brain:1,colon:1,breast:1,prostate:1,thyroid:1,joint:1,muscle:1,nerve:1,foot:1,eye:1,parkinson:1,alzheimer:1,crohn:1,huntington:1,squamous:1,hepatocellular:1,small:1,large:1,non:1};
+    /* Rodada 10, itens 1+2: a fronteira barra SÓ palavra de
+       curso/desfecho/tarefa (lista fechada abaixo, além do
+       STOP_MOD de cenário/população já existente) e palavra da
+       modalidade — nunca o substantivo que faz parte do nome da
+       doença (cord em spinal cord injury, tract, valve, vessel).
+       Palavra da modalidade (computed, magnetic, resonance,
+       tomography, optical, coherence e afins PT/EN) nunca entra
+       no composto: nada de "pulmonary computed disease",
+       "arterial coronary computed disease", "computed
+       carcinoma" ou "magnetic" idem — a modalidade fica conceito
+       próprio (qualificador), fora do nome da doença. */
+    var COURSE_TASK_WORDS = {crise:1,crises:1,surto:1,surtos:1,flare:1,flares:1,exacerbation:1,exacerbations:1,relapse:1,relapses:1,progression:1,prediction:1,predictions:1,predictive:1,detection:1,detecting:1,diagnosis:1,diagnostic:1,classification:1,screening:1,segmentation:1,identification:1,recognition:1,estimation:1,monitoring:1,triage:1,prioritization:1,forecasting:1,forecast:1,assessment:1,evaluation:1,validation:1,management:1,treatment:1,therapy:1,prevention:1,outcome:1,outcomes:1,mortality:1,recurrence:1,recurrences:1,outbreak:1,outbreaks:1,attack:1,attacks:1,worsening:1,deterioration:1,episode:1,episodes:1,onset:1,decompensation:1,response:1,severity:1,admission:1,admissions:1,readmission:1,readmissions:1};
+    var MODALITY_WORDS = {computed:1,magnetic:1,resonance:1,tomography:1,tomographic:1,optical:1,coherence:1,positron:1,emission:1,photon:1,ultrasound:1,ultrasonography:1,sonography:1,sonographic:1,radiograph:1,radiographs:1,radiography:1,radiographic:1,mammography:1,mammographic:1,angiography:1,angiographic:1,colonoscopy:1,endoscopy:1,dermoscopy:1,echocardiography:1,scintigraphy:1,spirometry:1,densitometry:1,imaging:1,image:1,images:1,ct:1,mri:1,oct:1,ecg:1,pet:1,spect:1,computadorizada:1,computadorizado:1,magnetica:1,magnetico:1,tomografia:1,ressonancia:1,optica:1,optico:1,coerencia:1,ultrassom:1,radiografia:1,mamografia:1,angiotomografia:1};
     function isCompoundModifier(w){
       return !!(PHASE_ONLY[w] || SWAP[w] || MOD_LEXICON[w] ||
         /(ic|ical|al|ar|ary|ous|ive|ory|ent|ant|ed)$/.test(w));
     }
-    function eligibleMod(w){
-      return w && w.length>=3 && !consumed[w] && !GENERIC_EN[w] && !STOP_MOD[w] && !QUALIFIER_EN[w] && isCompoundModifier(w);
+    function eligibleMod(w, isImmediate){
+      if(!w || w.length<3 || consumed[w] || GENERIC_EN[w] || STOP_MOD[w] ||
+         COURSE_TASK_WORDS[w] || MODALITY_WORDS[w] || QUALIFIER_EN[w]) return false;
+      if(isCompoundModifier(w)) return true;
+      /* Substantivo do nome da doença: só colado no núcleo
+         (cord injury, tract infection, valve disease) — nunca
+         palavra solta antes do composto inteiro (chatbot chronic
+         disease não vira composto). */
+      return !!isImmediate && /^[a-z]+$/.test(w) && !/ing$/.test(w);
     }
     function eligibleAfter(w){
-      return eligibleMod(w);
+      /* Ordem portuguesa traduzida (disease + adjetivos): adjetivo
+         sim, modalidade/curso nunca, substantivo solto depois do
+         núcleo não entra (disease chatbot não é composto). */
+      return eligibleMod(w, false);
     }
     for(var ni=0; ni<all.length; ni++){
       var nucleus = all[ni];
       if(!NUCLEI[nucleus] || consumed[nucleus]) continue;
       var mods = [];
       for(var li=ni-1; li>=0 && mods.length<4; li--){
-        if(!eligibleMod(all[li])) break;
+        if(!eligibleMod(all[li], li===ni-1)) break;
         mods.unshift(all[li]);
       }
       if(!mods.length){
@@ -3114,8 +3205,34 @@ function classifyEfficacyDetail(title, abstract, typeStr){
   var GENERIC_IMPLANT_RE = /\b(gradually|increasingly|progressively) (being )?(integrated|adopted|implemented|introduced)\b|\bbeing integrated into clinical practice\b|\bintegrated into clinical practice\b|\bintegration into clinical practice\b|\bsafe adoption\b|\badoption of (ai|artificial intelligence) in (healthcare|clinical practice|medicine)\b|\bbridge the gap\b|\bbridging the gap\b|\bgap between\b[^.]{0,80}\bclinical implementation\b|\bdevelop and evaluate\b[^.]{0,80}\b(mlops|framework|platform)\b|\bclinical implementation of (ai|artificial intelligence)\b/;
   var IMPLANT_GUARD_RE = /\b(future|planned|planning|proposed|potential|challenges|barriers|barrier|discuss\w*|may|might|could|should|foundation for|supporting|enabling|prior to implementation|before implementation|pre implementation|preimplementation|easy to implement|first steps|proof of concept|feasibility of implementation|recommended|recommendations?|is needed|are needed|will be implemented|will be deployed)\b/;
   var contextServiceOrPeriod = SERVICE_RE.test(t+" "+a) || PERIOD_RE.test(t+" "+a);
+  /* Rodada 10, item 4: o objeto implantado tem de ser a
+     IA/modelo/ferramenta — coorte/programa sem IA não é nível 7
+     mesmo com "implementation ... in [serviço]" no título.
+     "Develop/design and deploy" no objetivo não é implantação
+     avaliada; MLOps genérico (framework/pipeline) e comparação
+     de modelos também não. Preservados os acertos da rodada 9:
+     escriba ambiental, embolia pulmonar antes/depois,
+     monitoramento pós-implantação, fluxo de nódulos,
+     retinopatia real, melanoma atenção primária prospectivo,
+     internações/leitos, lesão renal aguda. */
+  var AI_OBJECT_RE = /\b(ai|artificial intelligence|machine learning|deep learning|neural networks?|algorithms?|models?|chatbots?|software|systems?|tools?|platforms?|decision support|scribe|ambient|applications?|app|automated|automation|natural language processing|nlp|large language models?|llms?|predictive analytics|radiomics|computer aided|computer assisted)\b/;
+  var hasAIObject = AI_OBJECT_RE.test(all);
+  var designDeployTitle = /\b(design|development|developing|designing)\b[^.]{0,80}\b(deploy|deployment|deploying)\b|\b(deploy|deployment)\b[^.]{0,40}\b(design|development)\b/.test(t) &&
+    !/\b(early outcomes|outcomes|evaluation|experience|results|monitoring|surveillance)\b/.test(t);
+  var modelComparisonTitle = /\b(comparison|comparing|compared|comparative)\b[^.]{0,80}\b(models|algorithms)\b/.test(t) &&
+    !/\b(implementation|deployment|implemented|deployed|early outcomes)\b/.test(t);
+  var postImplantEvalAll = /\b(after|following|since) (the )?(deployment|implementation|introduction)\b|\bpost (deployment|implementation)\b|\bmonitoring after\b|\boutcomes? after\b|\b[0-9]+ (months?|years?) of (use|deployment|implementation|operation)\b|\b(evaluated|assessed|measured) after (deployment|implementation)\b|\bearly outcomes\b/.test(a);
+  var designOnlyStudy = !postImplantEvalAll &&
+    (designDeployTitle || /\b(mlops|machine learning operations)\b/.test(all) ||
+     /\b(aim|aimed|aims|objective|purpose|goal)\b[^.]{0,120}\b(develop and deploy|design and deploy|design develop and deploy|development and deployment)\b/.test(a));
   function sentenceIsLevel7(sentence, isTitle){
-    if(!sentence || level7Excluded) return false;
+    if(!sentence || level7Excluded || !hasAIObject) return false;
+    if(modelComparisonTitle || designOnlyStudy) return false;
+    if(isTitle && designDeployTitle) return false;
+    var postImplantEval = /\b(after|following|since) (the )?(deployment|implementation|introduction)\b|\bpost (deployment|implementation)\b|\bmonitoring after\b|\b[0-9]+ (months?|years?) of (use|deployment|implementation|operation)\b/.test(sentence);
+    if(/\b(aim|aimed|aims|objective|purpose|goal|intended to|designed to|develop and deploy|design and deploy|design develop and deploy|development and deployment|design and development|designed and developed|developing and deploying|designing and deploying)\b/.test(sentence) && !postImplantEval) return false;
+    if(/\b(mlops|machine learning operations)\b/.test(sentence) && !postImplantEval) return false;
+    if(/\b(comparison|comparing|compared) of\b[^.]{0,60}\b(models|algorithms)\b/.test(sentence) && !postImplantEval) return false;
     if(isTitle && /^\s*implementation and early outcomes\b/.test(sentence)) return true;
     var hasService = SERVICE_RE.test(sentence);
     var hasPeriod = PERIOD_RE.test(sentence);
