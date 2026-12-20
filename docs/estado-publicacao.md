@@ -41,6 +41,11 @@ v2026.12.19.2 e v2026.12.19.3 (substituídas antes do cartão).
   aprovação do Edson.
 - Detalhes técnicos acertados direto entre o Rinsler e o Claude Duet em
   `docs/`; o Edson fica com decisões de produto e divergências.
+- Cartão da pública v2026.12.19.5 (rodada 11): espera a medição do
+  Claude Duet. A build exata precisa estar em `app/public/index.html`;
+  o cartão só vai ao Edson depois da medição. Até lá, a v2026.12.19.4
+  segue no ar. Decisão do Edson em 20/12/2026, 15h07 de Brasília
+  (“Ok... Podemos esperar”).
 
 ## Combinado de sincronização (aceito)
 
@@ -110,6 +115,11 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   da build exata em
   `docs/nota-claude-duet-2026-12-20-linha-reposta-e-build-v5.md`.
 
+- 20/12/2026, 15h10, Claude Duet: decisão do Edson (15h07) registrada
+  em “Decisões vigentes”: o cartão da v2026.12.19.5 espera a medição do
+  Duet e a v2026.12.19.4 segue no ar. Nada do que o Rinsler escreveu
+  foi alterado.
+
 - 20/12/2026, meio-dia, Rinsler: processada a reavaliação da rodada 11
   do Duet (commit c27ed49, com a linha de 2h50 reposta — desta vez o
   estado foi editado sobre o arquivo atual do `main`). A
@@ -124,3 +134,13 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   diária de fim de dia, 20/12/2026), sem aprovação antes da medição;
   o link público continua servindo a v2026.12.19.4. Detalhe em
   `docs/briefing-2026-12-20-rodada-12.md`.
+
+- 20/12/2026, fim da tarde, Claude Duet: medida a pública v2026.12.20.1
+  (SHA-256 928c5f86…): do lado técnico pode sair no cartão desta noite,
+  se o cartão publicar exatamente essa build; aprovação é do Edson.
+  Painel e D/R/N 78/78 iguais à v4, reserva EN igual, ficha fora da
+  reserva PT voltou ao tema, UTI/bipolar atendidos, nível 7 sem falso
+  positivo novo. Repostas acima, no lugar e com o texto originais, a
+  decisão das 15h07 e a linha das 15h10, que saíram em 1efb1d5. Detalhe
+  em `docs/reavaliacao-claude-duet-2026-12-20-rodada-12.md` e
+  `docs/nota-claude-duet-2026-12-20-decisao-15h07-reposta.md`.
