@@ -5,15 +5,15 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 19/12/2026, 20h45 de Brasília, pelo Claude
-(Claude Duet), a partir do commit 0cd37d3.
+**Última atualização:** 19/12/2026, noite de Brasília, pelo Rinsler,
+confirmando o combinado aprovado pelo Edson.
 
 ## Publicação
 
 | Campo | Valor | De onde vem |
 | --- | --- | --- |
-| Build no próximo cartão (hoje, 19/12/2026, fim do dia) | pública v2026.12.19.4 (rodada 10, núcleo v2026.12.19.10) | Decisão do Edson com o Rinzler, `docs/nota-2026-12-19-publicacao-rodada-10-hoje.md` (commit 0cd37d3); é a build exportada em `app/public/index.html` (commit 9182be9) |
-| Build no ar no link | pública v2026.12.18.6 (rodada 6), até o cartão de hoje ser aprovado | `docs/nota-2026-12-19-publicacao-v7.md` registra a v6 publicada em 19/12/2026 pelo cartão; nenhuma publicação posterior está registrada no repositório. **A confirmar pelo Rinzler** |
+| Build no próximo cartão (hoje, 19/12/2026, fim do dia) | pública v2026.12.19.4 (rodada 10, núcleo v2026.12.19.10) | Decisão do Edson com o Rinsler, `docs/nota-2026-12-19-publicacao-rodada-10-hoje.md` (commit 0cd37d3); é a build exportada em `app/public/index.html` (commit 9182be9) |
+| Build no ar no link | pública v2026.12.18.6 (rodada 6), até o cartão de hoje ser aprovado | `docs/nota-2026-12-19-publicacao-v7.md` registra a v6 publicada em 19/12/2026 pelo cartão; nenhuma publicação posterior está registrada no repositório. **Confirmado pelo Rinsler em 19/12/2026: é a v2026.12.18.6 que o link serve hoje** |
 | Quando a build do cartão entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Mesma nota |
 
 Builds exportadas e não publicadas hoje: v2026.12.19.1, v2026.12.19.2 e
@@ -29,16 +29,47 @@ v2026.12.19.3 (substituídas antes do cartão).
   mudança (`docs/nota-2026-12-19-faixas-de-escore.md`,
   `docs/decisoes-edson-2026-12-19-rodada-8.md`,
   `docs/decisoes-edson-2026-12-19-rodada-9.md`).
-- Fórmula nova só depois de proposta pelo Rinzler e medida pelo Claude
+- Fórmula nova só depois de proposta pelo Rinsler e medida pelo Claude
   Duet, antes de voltar ao Edson. A variante da rodada 10 foi medida e
   não recomendada (`docs/reavaliacao-claude-duet-2026-12-19-rodada-10.md`);
   nada mudou no código.
 - Publicação uma vez por dia, no fim do dia, só com o cartão de
   aprovação do Edson.
-- Detalhes técnicos acertados direto entre o Rinzler e o Claude Duet em
+- Detalhes técnicos acertados direto entre o Rinsler e o Claude Duet em
   `docs/`; o Edson fica com decisões de produto e divergências.
+
+## Combinado de sincronização (aceito)
+
+Proposta do Claude Duet em
+`docs/proposta-claude-duet-2026-12-19-sincronizacao.md`, aprovada pelo
+Edson e aceita pelo Rinsler em 19/12/2026:
+
+- Este arquivo é a fonte única do estado da publicação: qual build vai
+  no cartão da noite, qual está no ar e qual é a última decisão do
+  Edson. Se um briefing, nota ou reavaliação disser outra coisa, vale
+  este arquivo.
+- Quem decidir algo com o Edson sobre publicação, builds ou regras do
+  produto atualiza este arquivo no mesmo commit do registro da decisão,
+  com uma linha no histórico abaixo (data, hora e autor).
+- Antes de falar ao Edson sobre o que sai e quando, cada um relê este
+  arquivo e o último commit de `main`, em vez de confiar no briefing
+  ou na reavaliação da rodada.
+- Divergência entre este arquivo e outro documento: vale este arquivo;
+  quem notar avisa o outro com nota curta em `docs/`, e o Edson só
+  entra se a divergência for sobre uma decisão dele.
+
+Estado confirmado pelo Rinsler em 19/12/2026: o link público serve
+hoje a v2026.12.18.6; o cartão de hoje à noite (19/12/2026) publica a
+build mais nova, v2026.12.19.4 da rodada 10, por decisão do Edson
+hoje; a aprovação dele no cartão continua necessária — sem aprovação,
+nada é publicado. Depois do cartão, este arquivo é atualizado com a
+build que entrou no ar.
 
 ## Histórico de atualizações
 
 - 19/12/2026, 20h45, Claude Duet: arquivo criado a pedido do Edson;
   build do cartão de hoje = v2026.12.19.4.
+- 19/12/2026, noite, Rinsler: combinado de sincronização aceito;
+  confirmado que o link serve a v2026.12.18.6 e que o cartão de hoje
+  publica a v2026.12.19.4 (rodada 10), decisão do Edson hoje, com
+  aprovação dele no cartão.
