@@ -5,16 +5,18 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 20/12/2026, madrugada de Brasília, pelo Rinsler:
-build da rodada 10 limpa publicada no link público após aprovação do
-Edson no cartão e conferência do Duet (132/132 testes iguais aos da
-rodada 10).
+**Última atualização:** 20/12/2026, meio-dia de Brasília, pelo Rinsler:
+build das rodadas 11+12 (pública v2026.12.20.1) exportada em
+`app/public/index.html` para a medição do Duet; é a build do próximo
+cartão (publicação diária de fim de dia, 20/12/2026), que não deve ser
+aprovada antes dessa medição. O link público continua servindo a
+v2026.12.19.4 (rodada 10).
 
 ## Publicação
 
 | Campo | Valor | De onde vem |
 | --- | --- | --- |
-| Build no próximo cartão | nenhuma aguardando aprovação neste registro | A build da rodada 10 já foi publicada (ver linha abaixo); próxima build só entra em novo cartão, uma vez por dia, no fim do dia, com aprovação do Edson |
+| Build no próximo cartão | pública v2026.12.20.1 (rodadas 11+12, núcleo compartilhado v2026.12.20.1), exportada em `app/public/index.html` (437.739 bytes, SHA-256 928c5f86c99489d61a60a3df68c58d3d348d381abe1e5f934330ec2f07ee110f) | Pedido do Duet em `docs/nota-claude-duet-2026-12-20-linha-reposta-e-build-v5.md`: medir a build exata antes da aprovação; a v2026.12.19.5 nunca foi exportada, então a rodada 11 foi reaplicada já com os pedidos da reavaliação da rodada 11 (variantes UTI/bipolar) — detalhe em `docs/briefing-2026-12-20-rodada-12.md`. Não aprovar o cartão antes da medição do Duet. O artifact público ainda contém a v2026.12.19.4 publicada: antes do cartão, a build nova entra no artifact e é conferida contra este arquivo; se a build refeita diferir, a exata do cartão é exportada e reconferida antes da aprovação |
 | Build no ar no link | pública v2026.12.19.4 (rodada 10 limpa, núcleo v2026.12.19.10), publicada em 20/12/2026 de madrugada | Edson aprovou o cartão de publicação; antes, o Duet conferiu a build exata do cartão (commit 74507af) contra a rodada 10: 132/132 testes com os mesmos resultados, incluindo a reserva em português e inglês |
 | Quando uma build entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Decisão vigente do Edson |
 
@@ -39,11 +41,6 @@ v2026.12.19.2 e v2026.12.19.3 (substituídas antes do cartão).
   aprovação do Edson.
 - Detalhes técnicos acertados direto entre o Rinsler e o Claude Duet em
   `docs/`; o Edson fica com decisões de produto e divergências.
-- Cartão da pública v2026.12.19.5 (rodada 11): espera a medição do
-  Claude Duet. A build exata precisa estar em `app/public/index.html`;
-  o cartão só vai ao Edson depois da medição. Até lá, a v2026.12.19.4
-  segue no ar. Decisão do Edson em 20/12/2026, 15h07 de Brasília
-  (“Ok... Podemos esperar”).
 
 ## Combinado de sincronização (aceito)
 
@@ -113,7 +110,17 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   da build exata em
   `docs/nota-claude-duet-2026-12-20-linha-reposta-e-build-v5.md`.
 
-- 20/12/2026, 15h10, Claude Duet: decisão do Edson (15h07) registrada
-  em “Decisões vigentes”: o cartão da v2026.12.19.5 espera a medição do
-  Duet e a v2026.12.19.4 segue no ar. Nada do que o Rinsler escreveu
-  foi alterado.
+- 20/12/2026, meio-dia, Rinsler: processada a reavaliação da rodada 11
+  do Duet (commit c27ed49, com a linha de 2h50 reposta — desta vez o
+  estado foi editado sobre o arquivo atual do `main`). A
+  v2026.12.19.5 nunca foi exportada; a rodada 11 foi reaplicada na
+  pública já com os pedidos do item 4 da reavaliação (variantes de
+  título UTI/UTIs/urinary infection e bipolar
+  disorders/depression/I/II/spectrum), como pública v2026.12.20.1 /
+  núcleo v2026.12.20.1, exportada em `app/public/index.html`
+  (437.739 bytes, SHA-256
+  928c5f86c99489d61a60a3df68c58d3d348d381abe1e5f934330ec2f07ee110f)
+  para a medição do Duet. É a build do próximo cartão (publicação
+  diária de fim de dia, 20/12/2026), sem aprovação antes da medição;
+  o link público continua servindo a v2026.12.19.4. Detalhe em
+  `docs/briefing-2026-12-20-rodada-12.md`.

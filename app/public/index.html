@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
     <div class="badges">
       <span class="badge">Fontes: Europe PMC · PubMed · ClinicalTrials.gov + alternativas</span>
       <span class="badge">Busca ao vivo · Nenhum dado de paciente · Medicina e saúde em geral</span>
-      <span class="badge" id="version-badge">Versão pública v2026.12.19.4</span>
+      <span class="badge" id="version-badge">Versão pública v2026.12.20.1</span>
     </div>
   </div>
 
@@ -434,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   </section>
 
   <footer>
-    <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde” (versão pública v2026.12.19.4). Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
+    <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde” (versão pública v2026.12.20.1, rodadas 11+12). Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
     <p>Cada ficha é um rascunho para priorização, com faixa e motivo a partir só dos artigos da nota (conceito principal no título, demais conceitos no título ou resumo, regra aplicada e X de Y mantidos, campo vizinho à parte e abertura registrada), selo de evidência escassa com 1 ou 2 artigos da nota, distribuição dos 7 níveis de eficácia estimados por título/resumo/tipo da fonte sobre os artigos da nota (revisão/opinião sem nível; fora da nota/fórmula), modalidade/qualificador no título X de Y da nota, episódio de termo central perdido com reescrita em inglês quando houver, aviso persistente de qualificador perdido quando houver, e registro de data, versão, consulta em inglês, conceitos obrigatórios, qualificadores opcionais/perdidos, termos mantidos por já serem inglês, termos compostos aplicados, fontes que responderam/falharam/limitaram e sua contribuição ao conjunto mantido (limitado a 25) e resultados descartados pelo filtro de pertinência/IA/ano; antes de ir a um cliente, exige revisão humana nomeada. Conteúdo informativo e de apoio à pesquisa. Não é recomendação clínica, regulatória ou de investimento. Confira sempre as fontes primárias.</p>
   </footer>
 </div>
@@ -449,7 +449,7 @@ var CONTEXTO_LABEL = {
 };
 /* Versão registrada em cada ficha (governança): muda quando a lógica de
    tradução, filtro de pertinência ou escores muda. */
-var APP_VERSION = "pública v2026.12.19.4";
+var APP_VERSION = "pública v2026.12.20.1";
 /* Limiar do selo de evidência escassa (decisões de 18/12/2026, rodada
    4): ficha é gerada mesmo com poucos artigos DA NOTA (definidor no
    título); com 1 ou 2 artigos da nota (menos de 3) ela traz selo
@@ -709,10 +709,34 @@ function faixaFor(media, totalArtigosNota){
       (decisão de Edson); níveis fora da nota/evidência forte;
       selo de evidência escassa nunca Promissor; zero evidência
       específica sem ficha.
+  29. rodadas 11+12 (reavaliações das rodadas 10 e 11): nível 7
+      só com a IA como objeto da frase de uso/implantação — uso
+      de dados (prontuário/dados de unidades, "health system" da
+      instituição) e comparação de modelos ("comparative machine
+      learning approach/study") não marcam; pre-post/pre-
+      intervention/before-and-after com implantação da IA no
+      cuidado/serviço marca, inclusive no objetivo, sem contar
+      ensino sobre IA, antes/depois de cirurgia/tratamento
+      medido com IA, vídeo educativo feito com IA nem opinião.
+      Composto no plural = composto do singular na tradução
+      (frase do glossário procurada também singularizada, sem
+      singularizar diabetes/vírus/herpes/lúpus/pâncreas/tórax e
+      afins que já terminam em s no singular). "Carcinoma"
+      sozinho mantém principal carcinoma (título casa carcinoma/
+      adenocarcinoma, não cancer/melanoma; câncer segue largo;
+      hepatocelular e de células escamosas não se perdem).
+      Reescrita falsa: infecção do trato urinário e transtorno
+      bipolar são compostos únicos, sem reescrita; no título,
+      UTI/UTIs e urinary infection(s) contam como o mesmo
+      composto (respiratory tract infection fora) e bipolar
+      disorder(s)/depression/I/II/spectrum contam ("bipolar"
+      sozinho, não). Fórmula e limiares 68/48 inalterados;
+      níveis fora da nota; selo de evidência escassa nunca
+      Promissor; zero evidência específica sem ficha.
    Diferenças intencionais da pública: página estática, não salva
    projetos, não atualiza o Radar, sem NICE/Cochrane, capturas
    datadas só quando nenhuma base responde ao vivo. */
-var CORE_VERSION = "núcleo compartilhado v2026.12.19.10";
+var CORE_VERSION = "núcleo compartilhado v2026.12.20.1";
 var MAX_KEPT_PAPERS = 25;
 (function(){ var vb=$("version-badge"); if(vb) vb.textContent="Versão "+APP_VERSION; })();
 
@@ -1059,11 +1083,38 @@ var PHRASES_EN = [
  ["avc isquemico","ischemic stroke"],
  ["acidente vascular cerebral isquemico","ischemic stroke"]
 ].forEach(function(pair){ PHRASES_EN.push(pair); });
+/* Frases das rodadas 11+12: composto único cujo nome inclui a
+   palavra que antes se perdia (trato, como cord em spinal cord
+   injury) e transtorno cuja grafia do adjetivo é idêntica em
+   inglês — nenhum dos dois pede reescrita. */
+[["infeccao do trato urinario","urinary tract infection"],
+ ["infeccoes do trato urinario","urinary tract infection"],
+ ["transtorno bipolar","bipolar disorder"],
+ ["transtornos bipolares","bipolar disorder"]
+].forEach(function(pair){ PHRASES_EN.push(pair); });
 var PHRASE_MAP = {}, MAXPH = 2;
 PHRASES_EN.forEach(function(pair){
   PHRASE_MAP[pair[0]] = pair[1];
   var n = pair[0].split(/\s+/).length;
   if(n > MAXPH) MAXPH = n;
+});
+/* Rodada 11, item 2: composto no plural = composto do singular.
+   Mapa auxiliar com a chave de cada frase singularizada palavra a
+   palavra ("doencas inflamatorias intestinais" e "carcinomas de
+   celulas renais" acham a frase do singular, com a mesma consulta).
+   A frase já no singular manda na colisão ("consulta agendada"
+   continua appointment, não appointments). singularizePT protege
+   as palavras que já terminam em s no singular. */
+function singularPhraseKey(s){
+  return String(s || "").split(/\s+/).map(function(w){ return singularizePT(w); }).join(" ");
+}
+var PHRASE_MAP_SING = {};
+PHRASES_EN.forEach(function(pair){
+  if(singularPhraseKey(pair[0]) === pair[0]) PHRASE_MAP_SING[pair[0]] = pair[1];
+});
+PHRASES_EN.forEach(function(pair){
+  var k = singularPhraseKey(pair[0]);
+  if(!PHRASE_MAP_SING[k]) PHRASE_MAP_SING[k] = pair[1];
 });
 /* Chaves já normalizadas (minúsculas, sem acentos). Centenas de termos:
    anatomia, doenças, sintomas, exames, imagem, dispositivos e tecnologia,
@@ -1169,6 +1220,17 @@ Object.assign(WORD_EN, {
   "perifericas":"peripheral","perifericos":"peripheral",
   "coronaria":"coronary","coronario":"coronary",
   "arterial":"arterial"
+});
+/* Palavras das rodadas 11+12: bipolar (grafia idêntica em inglês,
+   não é termo perdido), trato (parte do nome do composto) e os
+   adjetivos de carcinoma que não podem se perder (hepatocelular,
+   escamoso) ganham tradução. */
+Object.assign(WORD_EN, {
+  "bipolar":"bipolar","bipolares":"bipolar",
+  "trato":"tract","tratos":"tract",
+  "hepatocelular":"hepatocellular","hepatocelulares":"hepatocellular",
+  "escamoso":"squamous","escamosa":"squamous",
+  "escamosos":"squamous","escamosas":"squamous"
 });
 /* Termos já em inglês que podem aparecer misturados num texto em
    português (ex.: "deep learning para câncer de pele", "chatbot",
@@ -1276,9 +1338,15 @@ var PT_QUALIFIER_WORDS = {};
    não escapa da regra do singular (nódulos/lesões mamárias). */
 function singularizePT(w){
   var n = normPT(w || "");
+  /* Rodada 12: palavra que já termina em s no singular não
+     singulariza — diabetes, vírus, herpes, lúpus, pâncreas, tórax
+     (e afins) não podem virar outra palavra nem pedir reescrita
+     falsa ao singularizar a frase do glossário. */
+  if(["diabetes","virus","herpes","lupus","pancreas","torax","sifilis","caries","ascites"].indexOf(n)>-1) return n;
   if(/oes$/.test(n)) return n.slice(0,-3)+"ao";
-  if(/ais$/.test(n)) return n.slice(0,-3)+"al";
-  if(/eis$/.test(n)) return n.slice(0,-3)+"el";
+  if(/ais$/.test(n) && n.length>4) return n.slice(0,-3)+"al";
+  if(/eis$/.test(n) && n.length>4) return n.slice(0,-3)+"el";
+  if(/ises$/.test(n)) return n.slice(0,-1); /* crises -> crise */
   if(/ns$/.test(n) && n.length>4) return n.slice(0,-2)+"m";
   if(/res$/.test(n) && n.length>5) return n.slice(0,-2);
   if(/es$/.test(n) && n.length>5) return n.slice(0,-2);
@@ -1458,6 +1526,9 @@ function analyzeTerms(text){
     for(var L = Math.min(MAXPH, normWords.length - i); L >= 2; L--){
       var gram = normWords.slice(i, i+L).join(" ");
       if(PHRASE_MAP[gram]){ matched = PHRASE_MAP[gram]; mlen = L; break; }
+      /* Composto no plural = composto do singular (rodada 11). */
+      var gramSing = singularPhraseKey(gram);
+      if(gramSing !== gram && PHRASE_MAP_SING[gramSing]){ matched = PHRASE_MAP_SING[gramSing]; mlen = L; break; }
     }
     if(matched){ var composto = normWords.slice(i, i+mlen).join(" ")+" \u2192 "+matched; if(compounds.indexOf(composto)===-1) compounds.push(composto); pushChecked(matched); i += mlen; continue; }
     var w = normWords[i], orig = origWords[i] || w;
@@ -1470,11 +1541,20 @@ function analyzeTerms(text){
        continua outbreak pelo glossário. */
     if(w === "crise" || w === "crises" || w === "surto" || w === "surtos"){
       var contextoCronico = normWords.some(function(x){
-        return {doenca:1,inflamatoria:1,intestinal:1,dpoc:1,asma:1,artrite:1,lupus:1,esclerose:1,colite:1,crohn:1,psoriase:1,dermatite:1,enxaqueca:1,gota:1}.hasOwnProperty(x);
+        return {doenca:1,inflamatoria:1,intestinal:1,dpoc:1,asma:1,artrite:1,lupus:1,esclerose:1,colite:1,crohn:1,psoriase:1,dermatite:1,enxaqueca:1,gota:1}.hasOwnProperty(singularizePT(x));
       });
       if(contextoCronico){ pushChecked((w === "crises" || w === "surtos") ? "flares" : "flare"); i++; continue; }
     }
     var m = lookupWord(w);
+    if(m){
+      /* Rodada 12: plural cuja tradução é só o plural regular da
+         tradução do singular entra na consulta no singular
+         (doenças -> disease, como doença; tumores -> tumor) —
+         a consulta no plural sai igual à do singular. */
+      var singW = singularizePT(w);
+      if(singW !== w && WORD_EN[singW] &&
+         String(m).toLowerCase() === String(WORD_EN[singW]).toLowerCase()+"s") m = WORD_EN[singW];
+    }
     if(m && String(m).toLowerCase() === w && isMedicalEnglish(w)){
       if(keptEnglish.indexOf(orig)===-1) keptEnglish.push(orig);
       pushChecked(w); i++; continue;
@@ -2149,7 +2229,12 @@ function coreTerms(query){
       "hepatic disease":["liver disease","chronic liver disease"],
       "chronic kidney disease":["ckd","kidney disease","renal disease","chronic renal disease"],
       "kidney disease":["renal disease","chronic kidney disease","ckd"],
-      "urinary tract infection":["uti"],
+      "urinary tract infection":["uti","utis","urinary infection","urinary infections"],
+      "urinary infection":["urinary tract infection","uti","utis"],
+      /* Rodada 12: variantes do mesmo composto no título — bipolar
+         depression/I/II/spectrum contam; "bipolar" sozinho não
+         (bipolar fuzzy, bipolar hip ficam fora). */
+      "bipolar disorder":["bipolar disorders","bipolar depression","bipolar i","bipolar ii","bipolar spectrum"],
       "irritable bowel syndrome":["ibs"],
       "acute respiratory distress syndrome":["ards"],
       "traumatic brain injury":["tbi"],
@@ -2276,8 +2361,16 @@ function coreTerms(query){
       }
     });
     if(has["melanoma"] && !consumed["melanoma"] && !siteCancer) addConcept("melanoma", [anyOf("melanoma")], ["melanoma"]);
-    if(!siteCancer && !has["melanoma"])
-      addConcept("cancer", [anyOf("cancer","carcinoma","malignancy","neoplasm","adenocarcinoma")], ["cancer","carcinoma"]);
+    if(!siteCancer && !has["melanoma"]){
+      /* Rodada 11, item 3: "carcinoma" sozinho mantém carcinoma —
+         principal carcinoma, título casa carcinoma/
+         adenocarcinoma, não o genérico cancer (que alargava a
+         nota). Quem escreveu "cancer" mantém o grupo largo. */
+      if(has["carcinoma"] && !has["cancer"])
+        addConcept("carcinoma", [anyOf("carcinoma","adenocarcinoma")], ["carcinoma"]);
+      else
+        addConcept("cancer", [anyOf("cancer","carcinoma","malignancy","neoplasm","adenocarcinoma")], ["cancer","carcinoma"]);
+    }
   }
   if((has["nodule"]||has["nodules"]) && (has["pulmonary"]||has["lung"])){
     addConcept("pulmonary nodule", [anyOf("pulmonary","lung"), anyOf("nodule","nodules","lung rads")], ["pulmonary","lung","nodule","nodules"]);
@@ -2771,6 +2864,21 @@ function compoundAlternatives(concept){
 function compoundTokenIndices(tokens, concept){
   var alts = compoundAlternatives(concept);
   for(var ai=0; ai<alts.length; ai++){
+    /* Alternativa com token de uma letra (bipolar i/ii) exige a
+       frase colada, na ordem: um "i" solto em outro ponto do
+       título não forma o composto. */
+    if(alts[ai].some(function(tok){ return tok.length===1; })){
+      var achou = null;
+      for(var si=0; si+alts[ai].length<=tokens.length && !achou; si++){
+        var okSeq = true;
+        for(var sj=0; sj<alts[ai].length; sj++){
+          if(tokenForms(alts[ai][sj]).indexOf(tokens[si+sj])===-1){ okSeq = false; break; }
+        }
+        if(okSeq) achou = alts[ai].map(function(_, k){ return si+k; });
+      }
+      if(achou) return achou;
+      continue;
+    }
     var idxs = [], ok = true;
     for(var ti=0; ti<alts[ai].length; ti++){
       var forms = tokenForms(alts[ai][ti]);
@@ -3220,23 +3328,62 @@ function classifyEfficacyDetail(title, abstract, typeStr){
      retinopatia real, melanoma atenção primária prospectivo,
      internações/leitos, lesão renal aguda. */
   var AI_OBJECT_RE = /\b(ai|artificial intelligence|machine learning|deep learning|neural networks?|algorithms?|models?|chatbots?|software|systems?|tools?|platforms?|decision support|scribe|ambient|applications?|app|automated|automation|natural language processing|nlp|large language models?|llms?|predictive analytics|radiomics|computer aided|computer assisted)\b/;
-  var hasAIObject = AI_OBJECT_RE.test(all);
+  /* Rodadas 11+12: a IA tem de ser o objeto da frase de uso/
+     implantação. "System" do nome da instituição ("Example
+     Health System") não é objeto de IA, e uso de dados
+     ("used electronic health record data from ... units in the
+     ... Health System") não é uso da ferramenta. */
+  function semSistemaInstituicao(txt){
+    return String(txt || "").replace(/\b(health|healthcare) system\b/g, "health institution");
+  }
+  var hasAIObject = AI_OBJECT_RE.test(semSistemaInstituicao(all));
   var designDeployTitle = /\b(design|development|developing|designing)\b[^.]{0,80}\b(deploy|deployment|deploying)\b|\b(deploy|deployment)\b[^.]{0,40}\b(design|development)\b/.test(t) &&
     !/\b(early outcomes|outcomes|evaluation|experience|results|monitoring|surveillance)\b/.test(t);
-  var modelComparisonTitle = /\b(comparison|comparing|compared|comparative)\b[^.]{0,80}\b(models|algorithms)\b/.test(t) &&
+  var modelComparisonTitle = (/\b(comparison|comparing|compared|comparative)\b[^.]{0,80}\b(models|algorithms)\b/.test(t) ||
+    /\bcomparative\b[^.]{0,60}\b(machine learning|deep learning|artificial intelligence|ai)\b[^.]{0,40}\b(approach|study|analysis|evaluation|models?)\b/.test(t) ||
+    /\bcomparative (machine learning|deep learning|ai) (approach|study|analysis|evaluation)\b/.test(t)) &&
     !/\b(implementation|deployment|implemented|deployed|early outcomes)\b/.test(t);
   var postImplantEvalAll = /\b(after|following|since) (the )?(deployment|implementation|introduction)\b|\bpost (deployment|implementation)\b|\bmonitoring after\b|\boutcomes? after\b|\b[0-9]+ (months?|years?) of (use|deployment|implementation|operation)\b|\b(evaluated|assessed|measured) after (deployment|implementation)\b|\bearly outcomes\b/.test(a);
   var designOnlyStudy = !postImplantEvalAll &&
     (designDeployTitle || /\b(mlops|machine learning operations)\b/.test(all) ||
      /\b(aim|aimed|aims|objective|purpose|goal)\b[^.]{0,120}\b(develop and deploy|design and deploy|design develop and deploy|development and deployment)\b/.test(a));
+  /* Rodada 12 (armadilhas do desenho antes/depois): ensino
+     pré-pós SOBRE IA, vídeo/conteúdo educativo feito com IA e
+     antes/depois de cirurgia/tratamento medido com IA não são
+     implantação da IA no cuidado/serviço. Ferramenta interativa
+     no fluxo (escriba, chatbot, apoio à decisão, workflow/EHR)
+     não é armadilha de ensino. */
+  var designAntesDepois = /\b(before and after|before after|pre and post|pre post|pre intervention|post intervention|prepost)\b/.test(t+" "+a);
+  var ensinoSobreIA = /\b(ai|artificial intelligence|machine learning) (education|educational|literacy|teaching|training|course|curriculum|workshop|module|video)\b/.test(t) ||
+    /\b(education|educational|teaching|training|course|curriculum|workshop) (about|on|in) (ai|artificial intelligence|machine learning)\b/.test(t) ||
+    /\b(ai generated|ai created|artificial intelligence generated) [^.]{0,40}\b(video|educational|education|content|material|module|lesson)\b/.test(t+" "+a) ||
+    /\b(educational|education) (video|videos|content|material|module|modules)\b[^.]{0,60}\b(ai|artificial intelligence|machine learning)\b/.test(t);
+  var ferramentaNoFluxo = /\b(scribe|chatbot|decision support|workflow|electronic health record|ehr)\b/.test(t+" "+a);
+  var nivel7ArmadilhaEnsino = ensinoSobreIA && !ferramentaNoFluxo;
+  function implantacaoDaIA(txt){
+    var limpo = semSistemaInstituicao(txt);
+    return /\b(implementation|deployment|introduction|rollout|roll out|integration) of (the|our|this|an|a) [^.]{0,60}\b(ai|artificial intelligence|machine learning|algorithm|model|chatbot|software|system|tool|platform|scribe|decision support|workflow)\b/.test(limpo) ||
+      /\b(ai|artificial intelligence|machine learning|algorithm|model|chatbot|software|system|tool|platform|scribe|decision support)[^.]{0,40}\b(was|were|has been|have been) (implemented|deployed|integrated|introduced|adopted|rolled out)\b/.test(limpo) ||
+      /\b(implemented|deployed|integrated|introduced|adopted) (the|our|this|an|a) [^.]{0,40}\b(ai|artificial intelligence|machine learning|algorithm|model|chatbot|software|system|tool|platform|scribe|decision support)\b/.test(limpo);
+  }
   function sentenceIsLevel7(sentence, isTitle){
     if(!sentence || level7Excluded || !hasAIObject) return false;
     if(modelComparisonTitle || designOnlyStudy) return false;
+    if(nivel7ArmadilhaEnsino) return false;
     if(isTitle && designDeployTitle) return false;
+    var sentenceLimpa = semSistemaInstituicao(sentence);
     var postImplantEval = /\b(after|following|since) (the )?(deployment|implementation|introduction)\b|\bpost (deployment|implementation)\b|\bmonitoring after\b|\b[0-9]+ (months?|years?) of (use|deployment|implementation|operation)\b/.test(sentence);
-    if(/\b(aim|aimed|aims|objective|purpose|goal|intended to|designed to|develop and deploy|design and deploy|design develop and deploy|development and deployment|design and development|designed and developed|developing and deploying|designing and deploying)\b/.test(sentence) && !postImplantEval) return false;
+    /* Objetivo que avalia a implantação num desenho pre-post/
+       antes-e-depois é avaliação pós-implantação, não promessa
+       ("to evaluate whether implementation of an AI-supported
+       workflow improves...", pre-post no título). */
+    var objetivoPrePost = designAntesDepois && implantacaoDaIA(sentence) &&
+      /\b(aim|aimed|aims|objective|purpose|goal|evaluate|evaluated|assess|assessed)\b/.test(sentence) &&
+      (contextServiceOrPeriod || SERVICE_RE.test(sentence));
+    if(/\b(aim|aimed|aims|objective|purpose|goal|intended to|designed to|develop and deploy|design and deploy|design develop and deploy|development and deployment|design and development|designed and developed|developing and deploying|designing and deploying)\b/.test(sentence) && !postImplantEval && !objetivoPrePost) return false;
     if(/\b(mlops|machine learning operations)\b/.test(sentence) && !postImplantEval) return false;
-    if(/\b(comparison|comparing|compared) of\b[^.]{0,60}\b(models|algorithms)\b/.test(sentence) && !postImplantEval) return false;
+    if((/\b(comparison|comparing|compared) of\b[^.]{0,60}\b(models|algorithms)\b/.test(sentence) ||
+        /\bcomparative\b[^.]{0,60}\b(machine learning|deep learning|artificial intelligence|ai)\b[^.]{0,40}\b(approach|study|analysis|evaluation|models?)\b/.test(sentence)) && !postImplantEval) return false;
     if(isTitle && /^\s*implementation and early outcomes\b/.test(sentence)) return true;
     var hasService = SERVICE_RE.test(sentence);
     var hasPeriod = PERIOD_RE.test(sentence);
@@ -3249,33 +3396,53 @@ function classifyEfficacyDetail(title, abstract, typeStr){
       return true;
     }
     if(GENERIC_IMPLANT_RE.test(sentence) && !/\b(our|this) (hospital|clinic|department|service|unit|ward|practice|workflow|ehr|electronic health record)\b/.test(sentence)) return false;
-    if(!AI_SUBJECT_RE.test(sentence)) return false;
-    /* Antes/depois da implantação: só com serviço/local ou período. */
+    if(!AI_SUBJECT_RE.test(sentenceLimpa)) return false;
+    /* Antes/depois da implantação: só com implantação DA IA no
+       cuidado/serviço e serviço/local ou período. Antes/depois
+       de cirurgia/tratamento medido com IA não conta. */
     if(/\b(before and after|before after|pre and post|pre post|pre intervention|post intervention)\b/.test(sentence)){
-      return (/\b(implementation|deployment|implemented|deployed|introduction|introduced)\b/.test(sentence) ||
-        /\b(implementation|deployment|implemented|deployed|introduction|introduced)\b/.test(t)) &&
-        AI_SUBJECT_RE.test(sentence+" "+t) &&
+      var cirurgiaTratamento = /\b(before|after|pre|post) (the )?(surgery|operation|procedure|treatment|therapy|chemotherapy|transplant|intervention)\b/.test(sentence+" "+t) &&
+        !implantacaoDaIA(sentence+" "+t);
+      if(cirurgiaTratamento) return false;
+      return (implantacaoDaIA(sentence) || implantacaoDaIA(t) ||
+        (/\b(implementation|deployment|implemented|deployed|introduction|introduced|integrated|integration)\b/.test(sentence) &&
+         AI_SUBJECT_RE.test(sentenceLimpa))) &&
+        AI_SUBJECT_RE.test(sentenceLimpa+" "+semSistemaInstituicao(t)) &&
         (concretePlace || contextServiceOrPeriod) && !IMPLANT_GUARD_RE.test(sentence);
     }
+    if(objetivoPrePost) return true;
     /* Escriba/ferramenta em uso por período em serviço (12 meses no
        pronto-socorro) e uso em rotina com local/período. */
-    if(/\b(used|in use|in routine use|routine use|deployed|implemented|integrated|introduced|adopted)\b/.test(sentence) &&
-       /\b(scribe|ambient|tool|system|platform|software|application|app|chatbot|model|algorithm)\b/.test(sentence) &&
-       concretePlace && /\b(used|in use|routine)\b/.test(sentence) &&
-       !IMPLANT_GUARD_RE.test(sentence)){
+    /* Uso em rotina: a IA/ferramenta é o objeto do uso ("the
+       ambient AI scribe was used in...", "used the AI tool
+       in..."). Uso de dados ("used electronic health record
+       data from ... units in the ... Health System") e medir
+       com IA não são uso da ferramenta no serviço. */
+    var usoDaFerramenta =
+      /\b(scribe|chatbot|tool|application|app) (was|were|has been|have been) used\b/.test(sentenceLimpa) ||
+      /\b(ai|artificial intelligence|machine learning|automated|decision support|ambient)[^.]{0,30}\b(system|platform|software|tool|model|scribe|chatbot) (was|were|has been|have been) used\b/.test(sentenceLimpa) ||
+      /\bused (the|our|this) (ambient |ai |artificial intelligence |machine learning |automated )?(scribe|tool|chatbot|application|app|model|algorithm)\b/.test(sentenceLimpa) ||
+      /\bused (the|our|this) (ai|artificial intelligence|machine learning|automated|decision support) [^.]{0,30}\b(system|platform|software|tool)\b/.test(sentenceLimpa) ||
+      (/\b(in routine use|routine use of|used routinely|routinely used)\b/.test(sentenceLimpa) &&
+       /\b(scribe|chatbot|tool|system|platform|software|application|app|model|algorithm|decision support)\b/.test(sentenceLimpa));
+    if(usoDaFerramenta && concretePlace && !IMPLANT_GUARD_RE.test(sentence)){
       return true;
     }
     /* Verbo de implantação com objeto concreto + serviço/período na
        frase; "integrated into the EHR/workflow" conta quando é o
        EHR/workflow deste serviço (our/the + serviço/período). */
+    /* Implantado no pipeline de análise/pesquisa não é implantado
+       no cuidado/serviço (antes/depois de cirurgia medido com IA). */
+    if(/\b(implemented|deployed|integrated|introduced) (in|into) (the|our|a|an) [^.]{0,30}\b(pipeline|analysis|research)\b/.test(sentence) &&
+       !SERVICE_RE.test(sentence)) return false;
     var verbPlace = /\b(implemented|deployed|integrated|introduced|rolled out|adopted|launched) (in|at|across|within|into|throughout)\b/.test(sentence);
     var passiveConcrete = /\b(the|our|this) (tool|system|model|algorithm|platform|software|scribe|chatbot|application|app|ai system|ai tool|ai model) (was|were|has been|have been) (deployed|implemented|integrated|introduced|adopted|rolled out)\b/.test(sentence) ||
       /\b(tool|system|model|algorithm|platform|software|scribe|chatbot) (was|were) (deployed|implemented|integrated) (in|at|across|within|into)\b/.test(sentence);
     var ehrWorkflow = /\bintegrated into (the |our |this )?(clinical )?(workflow|electronic health record|ehr|medical record)\b/.test(sentence) &&
       (/\b(our|this)\b/.test(sentence) || concretePlace);
-    var implementationOf = /\b(implementation|deployment|introduction|rollout|roll out) of (the|our|this|an|a) [^.]{0,60}\b(ai|artificial intelligence|machine learning|algorithm|model|chatbot|software|system|tool|platform|scribe|decision support)\b/.test(sentence) &&
+    var implementationOf = /\b(implementation|deployment|introduction|rollout|roll out) of (the|our|this|an|a) [^.]{0,60}\b(ai|artificial intelligence|machine learning|algorithm|model|chatbot|software|system|tool|platform|scribe|decision support)\b/.test(sentenceLimpa) &&
       (/\b(in|at|across|within|into)\b/.test(sentence) || hasPeriod);
-    var afterDeployment = /\b(after|following) (the )?(deployment|implementation|introduction|rollout) of (the|our|this|an|a) [^.]{0,60}\b(ai|artificial intelligence|machine learning|algorithm|model|chatbot|software|system|tool|platform|scribe)\b/.test(sentence);
+    var afterDeployment = /\b(after|following) (the )?(deployment|implementation|introduction|rollout) of (the|our|this|an|a) [^.]{0,60}\b(ai|artificial intelligence|machine learning|algorithm|model|chatbot|software|system|tool|platform|scribe)\b/.test(sentenceLimpa);
     var deployedOnline = /\b(deploy|deployed|deploying)\b[^.]{0,50}\b(publicly accessible|in production)\b/.test(sentence);
     if(!(verbPlace || passiveConcrete || ehrWorkflow || implementationOf || afterDeployment || deployedOnline)) return false;
     if(IMPLANT_GUARD_RE.test(sentence) && !passiveConcrete && !verbPlace) return false;
@@ -4497,7 +4664,7 @@ $("form-analise").addEventListener("submit", function(ev){
     var regItens = [
       ["Data da ficha", new Date().toLocaleString("pt-BR")],
       ["Versão", APP_VERSION],
-      ["Núcleo compartilhado", CORE_VERSION+" (paridade pública/completa, rodada 9: fronteira do composto só com adjetivo ligado ao núcleo, casamento do composto por tokens em qualquer ordem com arterial=artery e siglas COPD/IBD, carcinoma de células renais como principal específico, adjetivo final sem perda silenciosa, curso/desfecho como qualificador com flare para doença crônica, achado+anatomia com kidney=renal e mass=tumor e carcinoma só com anatomia exata, mensagem honesta de filtro zerado com composto montado e saída de reescrita/candidato, nível 7 só com objeto concreto e serviço/período e sem qualitativa/documento/simulação/revisão-evolução; rodada 8 mantida, nível 5 sem reconstrução/leitores com tempo, evidência escassa nunca Promissor; níveis fora da nota, faixas 68/48)"],
+      ["Núcleo compartilhado", CORE_VERSION+" (paridade pública/completa, rodadas 11+12: nível 7 só com a IA como objeto da frase de uso/implantação — uso de dados e comparação de modelos fora, pre-post/antes-e-depois com implantação da IA no cuidado/serviço dentro, sem ensino sobre IA, antes/depois de cirurgia/tratamento, vídeo educativo feito com IA nem opinião; composto no plural = composto do singular, sem singularizar diabetes/vírus/herpes/lúpus/pâncreas/tórax; carcinoma sozinho mantém carcinoma, câncer segue largo; infecção do trato urinário (UTI/urinary infection no título, respiratory fora) e transtorno bipolar (bipolar depression/I/II/spectrum no título, bipolar sozinho fora) sem reescrita falsa; fórmula e faixas 68/48 inalteradas, níveis fora da nota, evidência escassa nunca Promissor)"],
       ["Consulta em inglês", termos],
       ["Conceitos obrigatórios", core.concepts.length ? core.concepts.join(" + ") : (core.strong.join(", ") || "—")],
       ["Qualificadores opcionais", (core.optionalQualifiers && core.optionalQualifiers.length) ? core.optionalQualifiers.join(", ")+" (podem entrar na consulta, mas não são exigidos pelo filtro quando já há conceito definidor)" : "nenhum"],
