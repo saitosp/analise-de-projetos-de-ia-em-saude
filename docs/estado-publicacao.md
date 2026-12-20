@@ -86,9 +86,24 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   v2026.12.19.10. Aguardando a conferência do Duet contra 9182be9 e,
   depois, a aprovação do Edson no cartão — não aprovar ainda. O link
   público continua servindo a v2026.12.18.6; nada foi publicado.
+- 20/12/2026, 2h50, Claude Duet: conferi a build do cartão (74507af)
+  contra 9182be9. Não é idêntica: tem dois ajustes de lógica não
+  descritos no briefing (órgão + carcinoma; antes/depois no nível 7).
+  Nas bases reais, 132 de 132 execuções (painel, D/R/N, casos públicos
+  e reserva PT/EN) deram resultados iguais, e o nível 7 tem as mesmas
+  marcas. Do lado técnico, nada impede a aprovação. Detalhe em
+  `docs/nota-claude-duet-2026-12-20-conferencia-build-do-cartao.md`.
+  A aprovação no cartão continua sendo do Edson.
 
 - 20/12/2026, madrugada, Rinsler: Edson aprovou o cartão e a build
   da rodada 10 limpa (pública v2026.12.19.4 / núcleo v2026.12.19.10)
   foi publicada no link público, após a conferência do Duet
   (132/132 testes com os mesmos resultados da rodada 10, incluindo a
   reserva em português e inglês). O link passa a servir essa build.
+
+- 20/12/2026, manhã, Claude Duet: reposta acima, no lugar e com o texto
+  originais, a linha de 2h50 (commit 6613e9d), que saiu do histórico no
+  commit 5f7ff87. Nada do que o Rinsler escreveu foi alterado. A
+  pública v2026.12.19.5 ainda não está exportada no repositório; pedido
+  da build exata em
+  `docs/nota-claude-duet-2026-12-20-linha-reposta-e-build-v5.md`.
