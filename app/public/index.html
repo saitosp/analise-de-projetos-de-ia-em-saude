@@ -2269,11 +2269,15 @@ function coreTerms(query){
     sites.forEach(function(site){
       if(has[site]){
         siteCancer = true;
-        addConcept(site+" cancer", [SYNONYMS[site]||[site], anyOf("cancer","carcinoma","melanoma","malignancy","neoplasm","adenocarcinoma")], [site,"cancer","carcinoma","melanoma"]);
+        if(has["carcinoma"] && !has["cancer"] && !has["melanoma"])
+          addConcept(site+" carcinoma", [SYNONYMS[site]||[site], anyOf("carcinoma","adenocarcinoma")], [site,"carcinoma"]);
+        else
+          addConcept(site+" cancer", [SYNONYMS[site]||[site], anyOf("cancer","carcinoma","melanoma","malignancy","neoplasm","adenocarcinoma")], [site,"cancer","carcinoma","melanoma"]);
       }
     });
     if(has["melanoma"] && !consumed["melanoma"] && !siteCancer) addConcept("melanoma", [anyOf("melanoma")], ["melanoma"]);
-    if(!siteCancer && !has["melanoma"]) addConcept("cancer", [anyOf("cancer","carcinoma","malignancy","neoplasm","adenocarcinoma")], ["cancer","carcinoma"]);
+    if(!siteCancer && !has["melanoma"])
+      addConcept("cancer", [anyOf("cancer","carcinoma","malignancy","neoplasm","adenocarcinoma")], ["cancer","carcinoma"]);
   }
   if((has["nodule"]||has["nodules"]) && (has["pulmonary"]||has["lung"])){
     addConcept("pulmonary nodule", [anyOf("pulmonary","lung"), anyOf("nodule","nodules","lung rads")], ["pulmonary","lung","nodule","nodules"]);
@@ -3247,8 +3251,10 @@ function classifyEfficacyDetail(title, abstract, typeStr){
     if(GENERIC_IMPLANT_RE.test(sentence) && !/\b(our|this) (hospital|clinic|department|service|unit|ward|practice|workflow|ehr|electronic health record)\b/.test(sentence)) return false;
     if(!AI_SUBJECT_RE.test(sentence)) return false;
     /* Antes/depois da implantação: só com serviço/local ou período. */
-    if(/\b(before and after|before after|pre and post|pre post)\b/.test(sentence)){
-      return /\b(implementation|deployment|implemented|deployed|introduction|introduced)\b/.test(sentence) &&
+    if(/\b(before and after|before after|pre and post|pre post|pre intervention|post intervention)\b/.test(sentence)){
+      return (/\b(implementation|deployment|implemented|deployed|introduction|introduced)\b/.test(sentence) ||
+        /\b(implementation|deployment|implemented|deployed|introduction|introduced)\b/.test(t)) &&
+        AI_SUBJECT_RE.test(sentence+" "+t) &&
         (concretePlace || contextServiceOrPeriod) && !IMPLANT_GUARD_RE.test(sentence);
     }
     /* Escriba/ferramenta em uso por período em serviço (12 meses no

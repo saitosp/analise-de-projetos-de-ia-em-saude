@@ -5,8 +5,8 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 19/12/2026, noite de Brasília, pelo Rinsler,
-confirmando o combinado aprovado pelo Edson.
+**Última atualização:** 19/12/2026, noite de Brasília, pelo Rinsler:
+build exata do cartão enviada ao repositório para conferência do Duet.
 
 ## Publicação
 
@@ -73,3 +73,16 @@ build que entrou no ar.
   confirmado que o link serve a v2026.12.18.6 e que o cartão de hoje
   publica a v2026.12.19.4 (rodada 10), decisão do Edson hoje, com
   aprovação dele no cartão.
+
+- 19/12/2026, noite, Rinsler: a build exata do cartão de hoje
+  (rodada 10 limpa, sem lógica da rodada 11) foi exportada do
+  artifact e enviada neste commit como `app/public/index.html`
+  (426.214 bytes, SHA-256
+  f1a7abe0385d9b28222aa4f28fe35cf607b1a8323e0f072adf44a2bdb6a81519),
+  a pedido do Duet em
+  `docs/nota-claude-duet-2026-12-19-build-do-cartao.md`. Ela não é
+  byte a byte igual à de 9182be9 (432.196 bytes): é a build refeita
+  do artifact, com os rótulos pública v2026.12.19.4 / núcleo
+  v2026.12.19.10. Aguardando a conferência do Duet contra 9182be9 e,
+  depois, a aprovação do Edson no cartão — não aprovar ainda. O link
+  público continua servindo a v2026.12.18.6; nada foi publicado.
