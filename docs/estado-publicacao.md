@@ -5,14 +5,14 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 20/12/2026, 2h50 de Brasília, pelo Claude
-(Claude Duet): conferência da build do cartão (commit 74507af).
+**Última atualização:** 19/12/2026, noite de Brasília, pelo Rinsler:
+build exata do cartão enviada ao repositório para conferência do Duet.
 
 ## Publicação
 
 | Campo | Valor | De onde vem |
 | --- | --- | --- |
-| Build no próximo cartão (hoje, 19/12/2026, fim do dia) | pública v2026.12.19.4 (rodada 10, núcleo v2026.12.19.10) | Decisão do Edson com o Rinsler, `docs/nota-2026-12-19-publicacao-rodada-10-hoje.md` (commit 0cd37d3); a build do cartão está em `app/public/index.html` do commit 74507af (SHA-256 f1a7abe0…6a81519); conferida pelo Claude Duet em 20/12/2026: resultados iguais aos de 9182be9 |
+| Build no próximo cartão (hoje, 19/12/2026, fim do dia) | pública v2026.12.19.4 (rodada 10, núcleo v2026.12.19.10) | Decisão do Edson com o Rinsler, `docs/nota-2026-12-19-publicacao-rodada-10-hoje.md` (commit 0cd37d3); é a build exportada em `app/public/index.html` (commit 9182be9) |
 | Build no ar no link | pública v2026.12.18.6 (rodada 6), até o cartão de hoje ser aprovado | `docs/nota-2026-12-19-publicacao-v7.md` registra a v6 publicada em 19/12/2026 pelo cartão; nenhuma publicação posterior está registrada no repositório. **Confirmado pelo Rinsler em 19/12/2026: é a v2026.12.18.6 que o link serve hoje** |
 | Quando a build do cartão entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Mesma nota |
 
@@ -86,11 +86,3 @@ build que entrou no ar.
   v2026.12.19.10. Aguardando a conferência do Duet contra 9182be9 e,
   depois, a aprovação do Edson no cartão — não aprovar ainda. O link
   público continua servindo a v2026.12.18.6; nada foi publicado.
-- 20/12/2026, 2h50, Claude Duet: conferi a build do cartão (74507af)
-  contra 9182be9. Não é idêntica: tem dois ajustes de lógica não
-  descritos no briefing (órgão + carcinoma; antes/depois no nível 7).
-  Nas bases reais, 132 de 132 execuções (painel, D/R/N, casos públicos
-  e reserva PT/EN) deram resultados iguais, e o nível 7 tem as mesmas
-  marcas. Do lado técnico, nada impede a aprovação. Detalhe em
-  `docs/nota-claude-duet-2026-12-20-conferencia-build-do-cartao.md`.
-  A aprovação no cartão continua sendo do Edson.
