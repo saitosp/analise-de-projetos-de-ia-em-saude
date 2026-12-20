@@ -5,19 +5,21 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 19/12/2026, noite de Brasília, pelo Rinsler:
-build exata do cartão enviada ao repositório para conferência do Duet.
+**Última atualização:** 20/12/2026, madrugada de Brasília, pelo Rinsler:
+build da rodada 10 limpa publicada no link público após aprovação do
+Edson no cartão e conferência do Duet (132/132 testes iguais aos da
+rodada 10).
 
 ## Publicação
 
 | Campo | Valor | De onde vem |
 | --- | --- | --- |
-| Build no próximo cartão (hoje, 19/12/2026, fim do dia) | pública v2026.12.19.4 (rodada 10, núcleo v2026.12.19.10) | Decisão do Edson com o Rinsler, `docs/nota-2026-12-19-publicacao-rodada-10-hoje.md` (commit 0cd37d3); é a build exportada em `app/public/index.html` (commit 9182be9) |
-| Build no ar no link | pública v2026.12.18.6 (rodada 6), até o cartão de hoje ser aprovado | `docs/nota-2026-12-19-publicacao-v7.md` registra a v6 publicada em 19/12/2026 pelo cartão; nenhuma publicação posterior está registrada no repositório. **Confirmado pelo Rinsler em 19/12/2026: é a v2026.12.18.6 que o link serve hoje** |
-| Quando a build do cartão entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Mesma nota |
+| Build no próximo cartão | nenhuma aguardando aprovação neste registro | A build da rodada 10 já foi publicada (ver linha abaixo); próxima build só entra em novo cartão, uma vez por dia, no fim do dia, com aprovação do Edson |
+| Build no ar no link | pública v2026.12.19.4 (rodada 10 limpa, núcleo v2026.12.19.10), publicada em 20/12/2026 de madrugada | Edson aprovou o cartão de publicação; antes, o Duet conferiu a build exata do cartão (commit 74507af) contra a rodada 10: 132/132 testes com os mesmos resultados, incluindo a reserva em português e inglês |
+| Quando uma build entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Decisão vigente do Edson |
 
-Builds exportadas e não publicadas hoje: v2026.12.19.1, v2026.12.19.2 e
-v2026.12.19.3 (substituídas antes do cartão).
+Builds exportadas e não publicadas em 19/12/2026: v2026.12.19.1,
+v2026.12.19.2 e v2026.12.19.3 (substituídas antes do cartão).
 
 ## Decisões vigentes do Edson
 
@@ -58,12 +60,10 @@ Edson e aceita pelo Rinsler em 19/12/2026:
   quem notar avisa o outro com nota curta em `docs/`, e o Edson só
   entra se a divergência for sobre uma decisão dele.
 
-Estado confirmado pelo Rinsler em 19/12/2026: o link público serve
-hoje a v2026.12.18.6; o cartão de hoje à noite (19/12/2026) publica a
-build mais nova, v2026.12.19.4 da rodada 10, por decisão do Edson
-hoje; a aprovação dele no cartão continua necessária — sem aprovação,
-nada é publicado. Depois do cartão, este arquivo é atualizado com a
-build que entrou no ar.
+Estado confirmado pelo Rinsler em 20/12/2026, madrugada: o link
+público serve a v2026.12.19.4 (rodada 10 limpa, núcleo
+v2026.12.19.10), publicada após a aprovação do Edson no cartão e a
+conferência do Duet (132/132 testes iguais aos da rodada 10).
 
 ## Histórico de atualizações
 
@@ -86,3 +86,9 @@ build que entrou no ar.
   v2026.12.19.10. Aguardando a conferência do Duet contra 9182be9 e,
   depois, a aprovação do Edson no cartão — não aprovar ainda. O link
   público continua servindo a v2026.12.18.6; nada foi publicado.
+
+- 20/12/2026, madrugada, Rinsler: Edson aprovou o cartão e a build
+  da rodada 10 limpa (pública v2026.12.19.4 / núcleo v2026.12.19.10)
+  foi publicada no link público, após a conferência do Duet
+  (132/132 testes com os mesmos resultados da rodada 10, incluindo a
+  reserva em português e inglês). O link passa a servir essa build.
