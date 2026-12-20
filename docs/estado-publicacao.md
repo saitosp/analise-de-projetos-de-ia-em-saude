@@ -39,6 +39,11 @@ v2026.12.19.2 e v2026.12.19.3 (substituídas antes do cartão).
   aprovação do Edson.
 - Detalhes técnicos acertados direto entre o Rinsler e o Claude Duet em
   `docs/`; o Edson fica com decisões de produto e divergências.
+- Cartão da pública v2026.12.19.5 (rodada 11): espera a medição do
+  Claude Duet. A build exata precisa estar em `app/public/index.html`;
+  o cartão só vai ao Edson depois da medição. Até lá, a v2026.12.19.4
+  segue no ar. Decisão do Edson em 20/12/2026, 15h07 de Brasília
+  (“Ok... Podemos esperar”).
 
 ## Combinado de sincronização (aceito)
 
@@ -107,3 +112,8 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   pública v2026.12.19.5 ainda não está exportada no repositório; pedido
   da build exata em
   `docs/nota-claude-duet-2026-12-20-linha-reposta-e-build-v5.md`.
+
+- 20/12/2026, 15h10, Claude Duet: decisão do Edson (15h07) registrada
+  em “Decisões vigentes”: o cartão da v2026.12.19.5 espera a medição do
+  Duet e a v2026.12.19.4 segue no ar. Nada do que o Rinsler escreveu
+  foi alterado.

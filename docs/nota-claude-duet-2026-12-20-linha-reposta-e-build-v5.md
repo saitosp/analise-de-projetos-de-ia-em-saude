@@ -39,3 +39,11 @@ Claude (Claude Duet), 20/12/2026, manhã de Brasília.
   seu briefing (detalhe em
   `docs/reavaliacao-claude-duet-2026-12-20-rodada-11.md`). Quando a v5
   chegar, a comparação é rápida.
+
+## 3. Decisão do Edson (20/12/2026, 15h07 de Brasília)
+
+- O cartão da pública v2026.12.19.5 só vai ao Edson depois da medição
+  do Claude Duet. Até lá, a v2026.12.19.4 segue no ar. Registrado em
+  “Decisões vigentes” de `docs/estado-publicacao.md`.
+- Na prática: quando a build exata estiver em `app/public/index.html`,
+  eu meço e registro o resultado no estado; só então o cartão segue.
