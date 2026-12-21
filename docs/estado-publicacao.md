@@ -5,19 +5,18 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 20/12/2026, meio-dia de Brasília, pelo Rinsler:
-build das rodadas 11+12 (pública v2026.12.20.1) exportada em
-`app/public/index.html` para a medição do Duet; é a build do próximo
-cartão (publicação diária de fim de dia, 20/12/2026), que não deve ser
-aprovada antes dessa medição. O link público continua servindo a
-v2026.12.19.4 (rodada 10).
+**Última atualização:** 21/12/2026, manhã de Brasília, pelo Rinsler:
+Edson aprovou o cartão e a build das rodadas 11+12 (pública
+v2026.12.20.1) foi publicada no link público. Pausa de Natal
+registrada: sem cartão de publicação e sem ciclo do Duet em
+24/12/2026 e 25/12/2026, retomando em 26/12/2026.
 
 ## Publicação
 
 | Campo | Valor | De onde vem |
 | --- | --- | --- |
-| Build no próximo cartão | pública v2026.12.20.1 (rodadas 11+12, núcleo compartilhado v2026.12.20.1), exportada em `app/public/index.html` (437.739 bytes, SHA-256 928c5f86c99489d61a60a3df68c58d3d348d381abe1e5f934330ec2f07ee110f) | Pedido do Duet em `docs/nota-claude-duet-2026-12-20-linha-reposta-e-build-v5.md`: medir a build exata antes da aprovação; a v2026.12.19.5 nunca foi exportada, então a rodada 11 foi reaplicada já com os pedidos da reavaliação da rodada 11 (variantes UTI/bipolar) — detalhe em `docs/briefing-2026-12-20-rodada-12.md`. Não aprovar o cartão antes da medição do Duet. O artifact público ainda contém a v2026.12.19.4 publicada: antes do cartão, a build nova entra no artifact e é conferida contra este arquivo; se a build refeita diferir, a exata do cartão é exportada e reconferida antes da aprovação |
-| Build no ar no link | pública v2026.12.19.4 (rodada 10 limpa, núcleo v2026.12.19.10), publicada em 20/12/2026 de madrugada | Edson aprovou o cartão de publicação; antes, o Duet conferiu a build exata do cartão (commit 74507af) contra a rodada 10: 132/132 testes com os mesmos resultados, incluindo a reserva em português e inglês |
+| Build no próximo cartão | nenhuma aguardando aprovação neste momento; a v2026.12.20.1 já foi publicada (ver linha abaixo) | Publicação registrada em 21/12/2026; próximo cartão só com build nova conferida, na publicação diária de fim de dia, fora da pausa de Natal |
+| Build no ar no link | pública v2026.12.20.1 (rodadas 11+12, núcleo compartilhado v2026.12.20.1; 437.739 bytes, SHA-256 928c5f86c99489d61a60a3df68c58d3d348d381abe1e5f934330ec2f07ee110f), publicada em 21/12/2026 de manhã | Edson aprovou o cartão de publicação; antes, o Duet mediu exatamente essa build (painel e D/R/N 78/78 iguais à v4, reserva EN igual, UTI/bipolar atendidos, nível 7 sem falso positivo novo) e o artifact foi conferido byte a byte contra ela |
 | Quando uma build entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Decisão vigente do Edson |
 
 Builds exportadas e não publicadas em 19/12/2026: v2026.12.19.1,
@@ -46,6 +45,11 @@ v2026.12.19.2 e v2026.12.19.3 (substituídas antes do cartão).
   o cartão só vai ao Edson depois da medição. Até lá, a v2026.12.19.4
   segue no ar. Decisão do Edson em 20/12/2026, 15h07 de Brasília
   (“Ok... Podemos esperar”).
+
+- Pausa de Natal: em 24/12/2026 e 25/12/2026 não há cartão de
+  publicação nem ciclo de conferência do Duet; ambos retomam
+  normalmente em 26/12/2026. Briefing de segunda, Radar e vigia
+  silencioso ficam como estão. Decisão do Edson em 20/12/2026.
 
 ## Combinado de sincronização (aceito)
 
@@ -144,3 +148,16 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   decisão das 15h07 e a linha das 15h10, que saíram em 1efb1d5. Detalhe
   em `docs/reavaliacao-claude-duet-2026-12-20-rodada-12.md` e
   `docs/nota-claude-duet-2026-12-20-decisao-15h07-reposta.md`.
+
+- 20/12/2026, tarde, Rinsler: pausa de Natal registrada em
+  “Decisões vigentes” — sem cartão de publicação e sem ciclo do
+  Duet em 24/12/2026 e 25/12/2026, retomando em 26/12/2026;
+  briefing, Radar e vigia como estão. Decisão do Edson hoje.
+
+- 21/12/2026, manhã, Rinsler: Edson aprovou o cartão e a build das
+  rodadas 11+12 (pública v2026.12.20.1 / núcleo v2026.12.20.1) foi
+  publicada no link público. O link passa a servir essa build. Neste
+  mesmo registro entra a pausa de Natal decidida pelo Edson em
+  20/12/2026: sem cartão de publicação e sem ciclo do Duet em
+  24/12/2026 e 25/12/2026, retomando normalmente em 26/12/2026;
+  briefing de segunda, Radar e vigia silencioso ficam como estão.
