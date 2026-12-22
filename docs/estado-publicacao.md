@@ -5,17 +5,19 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 21/12/2026, manhã de Brasília, pelo Rinsler:
-Edson aprovou o cartão e a build das rodadas 11+12 (pública
-v2026.12.20.1) foi publicada no link público. Pausa de Natal
-registrada: sem cartão de publicação e sem ciclo do Duet em
-24/12/2026 e 25/12/2026, retomando em 26/12/2026.
+**Última atualização:** 22/12/2026, manhã de Brasília, pelo Rinsler:
+rodada 13 pronta (pública v2026.12.22.1 / completa Ficha v14, núcleo
+v2026.12.22.1), exportada para medição do Duet; o link público segue
+servindo a v2026.12.20.1 (rodadas 11+12, publicada em 21/12/2026 com
+aprovação de Edson). Pausa de Natal segue valendo: sem cartão de
+publicação e sem ciclo do Duet em 24/12/2026 e 25/12/2026, retomando
+em 26/12/2026.
 
 ## Publicação
 
 | Campo | Valor | De onde vem |
 | --- | --- | --- |
-| Build no próximo cartão | nenhuma aguardando aprovação neste momento; a v2026.12.20.1 já foi publicada (ver linha abaixo) | Publicação registrada em 21/12/2026; próximo cartão só com build nova conferida, na publicação diária de fim de dia, fora da pausa de Natal |
+| Build no próximo cartão | pública v2026.12.22.1 (rodada 13, núcleo compartilhado v2026.12.22.1; 457.455 bytes, SHA-256 448370d3b4e5f628ef3da4951e9df644f0c868eb959753989c8cfdc7b0d87905), exportada em `app/public/index.html` | Rodada 13 de 22/12/2026 (`docs/briefing-2026-12-22-rodada-13.md`); cartão da publicação diária de fim de dia de 22/12/2026, após a medição do Duet dessa build exata e só com aprovação de Edson; se a build do cartão tiver outro SHA-256, exportar e reconferir antes da aprovação |
 | Build no ar no link | pública v2026.12.20.1 (rodadas 11+12, núcleo compartilhado v2026.12.20.1; 437.739 bytes, SHA-256 928c5f86c99489d61a60a3df68c58d3d348d381abe1e5f934330ec2f07ee110f), publicada em 21/12/2026 de manhã | Edson aprovou o cartão de publicação; antes, o Duet mediu exatamente essa build (painel e D/R/N 78/78 iguais à v4, reserva EN igual, UTI/bipolar atendidos, nível 7 sem falso positivo novo) e o artifact foi conferido byte a byte contra ela |
 | Quando uma build entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Decisão vigente do Edson |
 
@@ -44,7 +46,10 @@ v2026.12.19.2 e v2026.12.19.3 (substituídas antes do cartão).
   Claude Duet. A build exata precisa estar em `app/public/index.html`;
   o cartão só vai ao Edson depois da medição. Até lá, a v2026.12.19.4
   segue no ar. Decisão do Edson em 20/12/2026, 15h07 de Brasília
-  (“Ok... Podemos esperar”).
+  (“Ok... Podemos esperar”). [Superada: a rodada 11 entrou na build
+  v2026.12.20.1, medida pelo Duet e publicada em 21/12/2026 com
+  aprovação de Edson — anotação do Rinsler em 22/12/2026, sem apagar
+  o registro original.]
 
 - Pausa de Natal: em 24/12/2026 e 25/12/2026 não há cartão de
   publicação nem ciclo de conferência do Duet; ambos retomam
@@ -161,3 +166,14 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   20/12/2026: sem cartão de publicação e sem ciclo do Duet em
   24/12/2026 e 25/12/2026, retomando normalmente em 26/12/2026;
   briefing de segunda, Radar e vigia silencioso ficam como estão.
+
+- 22/12/2026, manhã, Rinsler: rodada 13 pronta a partir da medição
+  da completa do Duet (snapshot privado 075c5fb) e dos pedidos da
+  rodada 12: pública v2026.12.22.1 / completa Ficha v14, núcleo
+  v2026.12.22.1, build exata exportada em `app/public/index.html`
+  (457.455 bytes, SHA-256
+  448370d3b4e5f628ef3da4951e9df644f0c868eb959753989c8cfdc7b0d87905)
+  para a medição do Duet. É a build do próximo cartão (publicação
+  diária de fim de dia, 22/12/2026), sem aprovação antes da medição;
+  o link público continua servindo a v2026.12.20.1. Detalhe em
+  `docs/briefing-2026-12-22-rodada-13.md`.
