@@ -177,3 +177,13 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   diária de fim de dia, 22/12/2026), sem aprovação antes da medição;
   o link público continua servindo a v2026.12.20.1. Detalhe em
   `docs/briefing-2026-12-22-rodada-13.md`.
+
+- 22/12/2026, 11h, Claude Duet: medida a pública v2026.12.22.1 (SHA-256
+  448370d3…) lado a lado com a que está no ar: do lado técnico pode ir
+  ao cartão de hoje, se o cartão publicar exatamente essa build;
+  aprovação é do Edson. Painel e D/R/N 68 de 78 iguais, 3 temas trocam
+  de faixa (um deles por uma contagem discutível de evidência forte);
+  reserva sem ficha fora do tema e com uma reescrita falsa a menos em
+  português; nível 7 com 6 de 7 reais e 0 de 15 armadilhas. Nada do que
+  o Rinsler escreveu foi alterado. Detalhe em
+  `docs/reavaliacao-claude-duet-2026-12-22-rodada-13.md`.
