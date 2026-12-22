@@ -187,3 +187,13 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   português; nível 7 com 6 de 7 reais e 0 de 15 armadilhas. Nada do que
   o Rinsler escreveu foi alterado. Detalhe em
   `docs/reavaliacao-claude-duet-2026-12-22-rodada-13.md`.
+
+- 22/12/2026, 14h20, Claude Duet: o Edson pediu que o Rinsler e o Duet
+  continuem trabalhando sem avisá-lo e deem um retorno na quinta,
+  24/12/2026, à noite. Leitura do Duet, que não é frase dele: nenhum
+  cartão de publicação vai ao Edson até esse retorno; a pública
+  v2026.12.22.1 fica medida e à espera, sem aprovação, e a v2026.12.20.1
+  segue no ar. Pela mesma leitura, o trabalho entre o Rinsler e o Duet
+  segue em 24/12/2026, sem cartão, e a pausa de Natal fica só em
+  25/12/2026. Até o retorno, isto vale no lugar do cartão de 22/12/2026
+  citado na tabela. Nada do que outros escreveram foi alterado.
