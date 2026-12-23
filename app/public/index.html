@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
     <div class="badges">
       <span class="badge">Fontes: Europe PMC · PubMed · ClinicalTrials.gov + alternativas</span>
       <span class="badge">Busca ao vivo · Nenhum dado de paciente · Medicina e saúde em geral</span>
-      <span class="badge" id="version-badge">Versão pública v2026.12.22.1</span>
+      <span class="badge" id="version-badge">Versão pública v2026.12.22.2</span>
     </div>
   </div>
 
@@ -247,7 +247,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
       <button class="btn" type="submit" id="btn-analisar">Analisar com evidências atuais</button>
       <p class="status" id="status-analise" role="status" aria-live="polite"></p>
       <div class="confirm-box" id="confirm-analise" hidden></div>
-      <p class="hint">A análise consulta Europe PMC, PubMed e ClinicalTrials.gov em tempo real; se uma base falhar ou não retornar resultados, OpenAlex, Semantic Scholar e Crossref entram como fontes alternativas, e cada referência da ficha indica de qual fonte veio. Se nenhuma base responder ao vivo no seu navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha — e o mesmo filtro de pertinência é aplicado à captura. Como essas bases indexam a literatura em inglês, o texto do seu problema é traduzido para o inglês antes da busca por um glossário técnico embutido nesta página, sem nenhum serviço externo de tradução. Siglas, nomes próprios (ex.: Hodgkin) e termos já em inglês (chatbot, burnout, neonatal) são mantidos; palavra em português sem tradução no glossário nunca é enviada como se fosse inglês — se um termo aparentemente central se perder, nenhuma busca incompleta é feita nem ficha é gerada: você reescreve o problema em inglês num campo pré-preenchido com a consulta parcial, busca a partir da versão em inglês (qualificadores opcionais valem também em EN) e o episódio fica registrado na ficha. Depois da busca, um filtro de pertinência exige no título ou resumo toda palavra de conteúdo traduzida do problema (salvo palavras genéricas de ação/cenário, com sinônimos por conceito) e descarta resultados de outro tema — retinopatia sem prematuridade, por exemplo, não entra numa ficha de retinopatia da prematuridade. Qualificadores secundários de tarefa/modo/população — orientar (guide), previsão (forecasting/prediction), detecção, sérico (serum), domiciliar (home), idosos (older adults), automática, classificação e rastreamento como tarefa — podem entrar na consulta, mas não são exigidos pelo filtro quando já há um conceito definidor (doença/problema/modalidade essencial), para a versão em português não perder para a versão em inglês do mesmo problema. A nota usa só artigos com o conceito principal do problema (doença/problema, inclusive composto anatomia+achado específico como brain tumor, com plural normalizado) ou sinônimo dele no título; modalidade ampla (ressonância magnética, tomografia, ultrassom) ou termo genérico nunca é o principal sozinho — sem conceito específico, você reescreve o problema em inglês com a doença/problema antes de buscar. Anatomia, cenário, desfecho, campo, modalidade, população e conceito desconhecido são qualificadores e valem no título ou no resumo (exigidos no resumo quando fora do título), e os dois vão ao título só quando o tema é definido por duas doenças ou doença+fase/subtipo definidor — com a fase junto da doença no título (acute heart failure, AHF, decompensated heart failure, diabetic foot ulcer, diabetic macular edema, acute ischemic stroke — até duas palavras de conteúdo formando o termo, sem outra doença ou conectivo no meio), não fase solta em qualquer lugar. Doença de várias palavras é um principal composto único (chronic obstructive pulmonary disease/COPD, coronary artery disease, inflammatory bowel disease, chronic liver disease): o composto começa no primeiro adjetivo ligado ao núcleo e não absorve palavra de curso/tarefa anterior (crises/surtos da doença inflamatória intestinal = flares + inflammatory bowel disease; prediction idem), e no título casam todos os tokens do composto em qualquer ordem, com sinônimo de forma (arterial=artery: “arterial coronary disease” casa “coronary artery disease”), sigla conhecida (COPD, IBD) ou forma conhecida — nunca o primeiro adjetivo sozinho. Palavra de curso/desfecho (exacerbação, crise/surto de doença crônica como flare, recaída, progressão, recorrência) é qualificador, não termo central: “exacerbações da DPOC” busca COPD com exacerbação como qualificador. Carcinoma de células renais é principal específico (renal cell carcinoma) e adjetivo final de composto (periférica em doença arterial periférica) entra no composto, sem perda silenciosa. Ordem portuguesa achado+anatomia também é composto (tumors renal = renal tumor), com kidney=renal e mass=tumor no título (renal/kidney masses) e carcinoma/neoplasm só com a anatomia exata junto (renal cell carcinoma conta para renal tumor; carcinoma de outro órgão, não); fonte do dado (voice/speech) é qualificador, como a modalidade. Se as bases devolverem artigos mas o filtro descartar todos e o principal for um composto montado pelo app, a mensagem diz que esse conceito montado não foi achado nos títulos/resumos e oferece reescrita em inglês ou candidato, sem concluir que o tema não tem literatura. A ficha mostra, por qualificador, quantos títulos da nota têm cada modalidade/qualificador no título (sem contar anatomia já no nome do principal) — a ficha mostra a regra aplicada e X de Y mantidos na nota, e quem não traz o principal no título fica numa lista à parte do campo vizinho, fora da nota (abertura registrada). Ensaios seguem a mesma lógica para maturidade e selo clínico. Preposição, artigo e advérbio em português nunca disparam reescrita; palavra que já é inglês médico (ex.: transvaginal) é aceita e registrada; composto conhecido (quimioterapia neoadjuvante → neoadjuvant chemotherapy) é conceito central, adjetivo que forma composto (inclusive no plural: nódulos/lesões mamárias) e substantivo de população disparam reescrita se se perderem — população é central salvo exceções (internados, idosos, adultos, eletiva e pacientes seguem qualificador com aviso persistente, sem bloquear). Se o texto já está em inglês e nenhum conceito específico é reconhecido, não há beco sem saída: você escolhe qual termo é a doença/problema principal, com aviso registrado, ou acrescenta a doença específica. Nas fontes alternativas (OpenAlex, Semantic Scholar, Crossref e PubMed), artigo sem relação com IA ou anterior a 2015 também não entra, e o conjunto mantido nunca passa de 25 artigos — o mesmo tamanho do caminho normal — com a contribuição de cada fonte registrada. Com 1 ou 2 artigos da nota (limiar: menos de 3), a ficha é gerada com selo visível de “evidência escassa” e a faixa nunca é Promissor; com 0 artigos da nota, nenhuma ficha com faixa é gerada — só a mensagem de evidência específica insuficiente no título e a lista vizinha sem nota; com zero evidência específica, nenhuma ficha é gerada. Cada artigo traz o nível de eficácia estimado por título/resumo e pelo tipo de publicação da fonte (7 níveis: Fryback &amp; Thornbury + nível 7 local RADAR; revisão/opinião fica sem nível, com marca própria, protocolo sem resultado fica “sem sinal suficiente”, nível 5 exige efeito comparado da IA com desfecho medido — modelo que prevê mortalidade não é nível 5, reconstrução de imagem é nível 1 e estudo de leitores com tempo de interpretação é nível 3 —, protocolo (inclusive rationale and design / design and rationale e protocol no tipo da fonte) fica sem nível, e nível 7 exige implantação real com objeto concreto deste estudo e serviço/local ou período (the tool/system was implemented in, after deployment of, integrated into the EHR/workflow deste serviço, monitoramento pós-implantação, deriva; antes/depois só com período/serviço; frase genérica sobre IA em geral, safe adoption, bridge the gap, MLOps genérico, pesquisa qualitativa/de opinião/atitude, análise de documentos/normas, simulação, revisão/evolução e decision support system, platform, framework, optimization e real-world sozinhos não contam, nem “real world data”) e a ficha mostra a distribuição sobre os artigos da nota, sem que os níveis mudem a nota ou a fórmula. O veredito é uma faixa — Incubação, Potencial moderado ou Promissor — com motivo em texto, a partir só de força da evidência e maturidade técnica; os números ficam abaixo como detalhe auditável e não comparam temas diferentes entre si. Impacto e viabilidade de dados aparecem à parte, como premissas. Os escores são uma leitura transparente dessa literatura — não substituem revisão sistemática nem avaliação de comitê.</p>
+      <p class="hint">A análise consulta Europe PMC, PubMed e ClinicalTrials.gov em tempo real; se uma base falhar ou não retornar resultados, OpenAlex, Semantic Scholar e Crossref entram como fontes alternativas, e cada referência da ficha indica de qual fonte veio. Se nenhuma base responder ao vivo no seu navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha — e o mesmo filtro de pertinência é aplicado à captura. Como essas bases indexam a literatura em inglês, o texto do seu problema é traduzido para o inglês antes da busca por um glossário técnico embutido nesta página, sem nenhum serviço externo de tradução. Siglas brasileiras conhecidas entram pelo equivalente em inglês (IAM → myocardial infarction, DRC → chronic kidney disease), mesmo sozinhas; demais siglas, nomes próprios (ex.: Hodgkin) e termos já em inglês (chatbot, burnout, neonatal) são mantidos; palavra em português sem tradução no glossário nunca é enviada como se fosse inglês — se um termo aparentemente central se perder, nenhuma busca incompleta é feita nem ficha é gerada: você reescreve o problema em inglês num campo pré-preenchido com a consulta parcial, busca a partir da versão em inglês (qualificadores opcionais valem também em EN) e o episódio fica registrado na ficha. Depois da busca, um filtro de pertinência exige no título ou resumo toda palavra de conteúdo traduzida do problema (salvo palavras genéricas de ação/cenário, com sinônimos por conceito) e descarta resultados de outro tema — retinopatia sem prematuridade, por exemplo, não entra numa ficha de retinopatia da prematuridade. Qualificadores secundários de tarefa/modo/população — orientar (guide), previsão (forecasting/prediction), detecção, sérico (serum), domiciliar (home), idosos (older adults), automática, classificação e rastreamento como tarefa — podem entrar na consulta, mas não são exigidos pelo filtro quando já há um conceito definidor (doença/problema/modalidade essencial), para a versão em português não perder para a versão em inglês do mesmo problema. A nota usa só artigos com o conceito principal do problema (doença/problema, inclusive composto anatomia+achado específico como brain tumor, com plural normalizado) ou sinônimo dele no título; modalidade ampla (ressonância magnética, tomografia, ultrassom) ou termo genérico nunca é o principal sozinho — sem conceito específico, você reescreve o problema em inglês com a doença/problema antes de buscar. Anatomia, cenário, desfecho, campo, modalidade, população e conceito desconhecido são qualificadores e valem no título ou no resumo (exigidos no resumo quando fora do título), e os dois vão ao título só quando o tema é definido por duas doenças ou doença+fase/subtipo definidor — com a fase junto da doença no título (acute heart failure, AHF, decompensated heart failure, diabetic foot ulcer, diabetic macular edema, acute ischemic stroke — até duas palavras de conteúdo formando o termo, sem outra doença ou conectivo no meio), não fase solta em qualquer lugar. Doença de várias palavras é um principal composto único (chronic obstructive pulmonary disease/COPD, coronary artery disease, inflammatory bowel disease, chronic liver disease): o composto começa no primeiro adjetivo ligado ao núcleo e não absorve palavra de curso/tarefa anterior (crises/surtos da doença inflamatória intestinal = flares + inflammatory bowel disease; prediction idem), e no título casam todos os tokens do composto em qualquer ordem, com sinônimo de forma (arterial=artery: “arterial coronary disease” casa “coronary artery disease”), sigla conhecida (COPD, IBD) ou forma conhecida — nunca o primeiro adjetivo sozinho. Palavra de curso/desfecho (exacerbação, crise/surto de doença crônica como flare, recaída, progressão, recorrência) é qualificador, não termo central: “exacerbações da DPOC” busca COPD com exacerbação como qualificador. Carcinoma de células renais é principal específico (renal cell carcinoma) e adjetivo final de composto (periférica em doença arterial periférica) entra no composto, sem perda silenciosa. Ordem portuguesa achado+anatomia também é composto (tumors renal = renal tumor), com kidney=renal e mass=tumor no título (renal/kidney masses) e carcinoma/neoplasm só com a anatomia exata junto (renal cell carcinoma conta para renal tumor; carcinoma de outro órgão, não); fonte do dado (voice/speech) é qualificador, como a modalidade. Se as bases devolverem artigos mas o filtro descartar todos e o principal for um composto montado pelo app, a mensagem diz que esse conceito montado não foi achado nos títulos/resumos e oferece reescrita em inglês ou candidato, sem concluir que o tema não tem literatura. A ficha mostra, por qualificador, quantos títulos da nota têm cada modalidade/qualificador no título (sem contar anatomia já no nome do principal) — a ficha mostra a regra aplicada e X de Y mantidos na nota, e quem não traz o principal no título fica numa lista à parte do campo vizinho, fora da nota (abertura registrada). Ensaios seguem a mesma lógica para maturidade e selo clínico. Preposição, artigo e advérbio em português nunca disparam reescrita; palavra que já é inglês médico (ex.: transvaginal) é aceita e registrada; composto conhecido (quimioterapia neoadjuvante → neoadjuvant chemotherapy) é conceito central, adjetivo que forma composto (inclusive no plural: nódulos/lesões mamárias) e substantivo de população disparam reescrita se se perderem — população é central salvo exceções (internados, idosos, adultos, eletiva e pacientes seguem qualificador com aviso persistente, sem bloquear). Se o texto já está em inglês e nenhum conceito específico é reconhecido, não há beco sem saída: você escolhe qual termo é a doença/problema principal, com aviso registrado, ou acrescenta a doença específica. Nas fontes alternativas (OpenAlex, Semantic Scholar, Crossref e PubMed), artigo sem relação com IA ou anterior a 2015 também não entra, e o conjunto mantido nunca passa de 25 artigos — o mesmo tamanho do caminho normal — com a contribuição de cada fonte registrada. Com 1 ou 2 artigos da nota (limiar: menos de 3), a ficha é gerada com selo visível de “evidência escassa” e a faixa nunca é Promissor; com 0 artigos da nota, nenhuma ficha com faixa é gerada — só a mensagem de evidência específica insuficiente no título e a lista vizinha sem nota; com zero evidência específica, nenhuma ficha é gerada. Cada artigo traz o nível de eficácia estimado por título/resumo e pelo tipo de publicação da fonte (7 níveis: Fryback &amp; Thornbury + nível 7 local RADAR; revisão/opinião fica sem nível, com marca própria, protocolo sem resultado fica “sem sinal suficiente”, nível 5 exige efeito comparado da IA com desfecho medido — modelo que prevê mortalidade não é nível 5, reconstrução de imagem é nível 1 e estudo de leitores com tempo de interpretação é nível 3 —, protocolo (inclusive rationale and design / design and rationale e protocol no tipo da fonte) fica sem nível, e nível 7 exige implantação real com objeto concreto deste estudo e serviço/local ou período (the tool/system was implemented in, after deployment of, integrated into the EHR/workflow deste serviço, monitoramento pós-implantação, deriva; antes/depois só com período/serviço; frase genérica sobre IA em geral, safe adoption, bridge the gap, MLOps genérico, pesquisa qualitativa/de opinião/atitude, análise de documentos/normas, simulação, revisão/evolução e decision support system, platform, framework, optimization e real-world sozinhos não contam, nem “real world data”) e a ficha mostra a distribuição sobre os artigos da nota, sem que os níveis mudem a nota ou a fórmula. O veredito é uma faixa — Incubação, Potencial moderado ou Promissor — com motivo em texto, a partir só de força da evidência e maturidade técnica; os números ficam abaixo como detalhe auditável e não comparam temas diferentes entre si. Impacto e viabilidade de dados aparecem à parte, como premissas. Os escores são uma leitura transparente dessa literatura — não substituem revisão sistemática nem avaliação de comitê.</p>
     </form>
 
     <!-- RESULTADO -->
@@ -379,7 +379,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   <section id="evidencias">
     <div class="sec-head">
       <h2>Buscar evidências</h2>
-      <p>Busca livre e ao vivo em artigos (Europe PMC e PubMed, com OpenAlex, Semantic Scholar e Crossref como alternativas se a fonte principal falhar ou vier vazia) e ensaios clínicos (ClinicalTrials.gov). Cada resultado indica a fonte. Pode buscar em português: o texto é traduzido para o inglês técnico das bases pelo glossário embutido nesta página, sem nenhum serviço externo de tradução — siglas, nomes próprios e termos já em inglês são mantidos, e termo central sem tradução não gera busca incompleta: você reescreve o tema em inglês num campo pré-preenchido com a consulta parcial. Um filtro de pertinência exige no título ou resumo toda palavra de conteúdo traduzida do tema (salvo palavras genéricas, com sinônimos por conceito) e descarta resultados de outro tema; nas fontes alternativas, artigo sem relação com IA ou anterior a 2015 também não entra. A contagem principal é a dos artigos/ensaios da nota (conceito principal no título, demais conceitos no título ou resumo; regra aplicada e X de Y mantidos registrados), com o campo vizinho à parte, fora da nota; o total bruto retornado nunca é usado e o conjunto mantido é limitado ao mesmo tamanho do caminho normal, com a contribuição de cada fonte mostrada. Cada artigo traz o nível de eficácia estimado por título/resumo/tipo da fonte (7 níveis; revisão/opinião sem nível, com marca própria), sem mudar nota, selo ou fórmula.</p>
+      <p>Busca livre e ao vivo em artigos (Europe PMC e PubMed, com OpenAlex, Semantic Scholar e Crossref como alternativas se a fonte principal falhar ou vier vazia) e ensaios clínicos (ClinicalTrials.gov). Cada resultado indica a fonte. Pode buscar em português: o texto é traduzido para o inglês técnico das bases pelo glossário embutido nesta página, sem nenhum serviço externo de tradução — siglas brasileiras conhecidas entram pelo equivalente em inglês (IAM → myocardial infarction), demais siglas, nomes próprios e termos já em inglês são mantidos, e termo central sem tradução não gera busca incompleta: você reescreve o tema em inglês num campo pré-preenchido com a consulta parcial. Um filtro de pertinência exige no título ou resumo toda palavra de conteúdo traduzida do tema (salvo palavras genéricas, com sinônimos por conceito) e descarta resultados de outro tema; nas fontes alternativas, artigo sem relação com IA ou anterior a 2015 também não entra. A contagem principal é a dos artigos/ensaios da nota (conceito principal no título, demais conceitos no título ou resumo; regra aplicada e X de Y mantidos registrados), com o campo vizinho à parte, fora da nota; o total bruto retornado nunca é usado e o conjunto mantido é limitado ao mesmo tamanho do caminho normal, com a contribuição de cada fonte mostrada. Cada artigo traz o nível de eficácia estimado por título/resumo/tipo da fonte (7 níveis; revisão/opinião sem nível, com marca própria), sem mudar nota, selo ou fórmula.</p>
     </div>
     <div class="card pad">
       <form id="form-busca" class="search-row">
@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
       <p>Duas dimensões pontuadas a partir da literatura encontrada — força da evidência e maturidade técnica — formam a faixa do veredito (Incubação, Potencial moderado ou Promissor), sempre com motivo em texto e números como detalhe auditável abaixo. A nota resume esta busca neste tema e não compara temas diferentes entre si. Evidência, maturidade, faixa/média, selo e distribuição de níveis usam só artigos da nota (regra do título: principal no título, demais conceitos no título ou resumo). Com 1 ou 2 artigos da nota, a ficha traz selo de “evidência escassa” e a faixa nunca é Promissor; com 0 artigos da nota, nenhuma ficha com faixa é gerada (só mensagem e campo vizinho sem nota); com zero evidência específica, nenhuma ficha é gerada. Impacto e viabilidade de dados são premissas do projeto, mostradas à parte: contexto e dados afetam prontidão, riscos e próximos passos, não a força da evidência. Pesquisa e uso clínico são sempre lidos separadamente.</p>
     </div>
     <div class="grid2">
-      <div class="card pad crit"><span class="num">01</span><h3>Força da evidência</h3><p>Peso de revisões sistemáticas, meta-análises e ensaios randomizados sobre o tema (evidência forte lendo tipo de publicação e título em união — revisão sistemática marcada só como “Review” conta pelo título, “randomised” conta, editorial/comentário/carta/protocolo ficam fora; sem níveis de eficácia), em relação ao total de publicações. Muitos estudos observacionais pequenos valem menos que poucos estudos bem desenhados. Só artigos da nota (regra do título: principal no título, demais conceitos no título ou resumo) entram; campo vizinho fica fora.</p></div>
+      <div class="card pad crit"><span class="num">01</span><h3>Força da evidência</h3><p>Peso de revisões sistemáticas, meta-análises e ensaios randomizados sobre o tema (evidência forte lendo tipo de publicação e título em união — revisão sistemática marcada só como “Review” conta pelo título, “randomised” conta, editorial/comentário/carta/protocolo ficam fora, e ensaio randomizado exige que o próprio estudo seja o ensaio (não-randomizado, análise de ensaio alheio, recrutamento para ensaio e rationale and design não contam nem levam o rótulo); sem níveis de eficácia), em relação ao total de publicações. Muitos estudos observacionais pequenos valem menos que poucos estudos bem desenhados. Só artigos da nota (regra do título: principal no título, demais conceitos no título ou resumo) entram; campo vizinho fica fora.</p></div>
       <div class="card pad crit"><span class="num">02</span><h3>Maturidade técnica</h3><p>Recência e volume dos artigos da nota e ensaios da nota (regra do título: principal no título, demais conceitos no título ou resumo) — nunca o campo vizinho nem o total bruto retornado pela base, que inclui ensaios de outros temas.</p></div>
       <div class="card pad crit"><span class="num">03</span><h3>Impacto potencial (premissa)</h3><p>O problema muda uma decisão, um tempo de espera ou um desfecho? Isso depende do contexto e do fluxo local, não da literatura: aparece na ficha como premissa, fora da média do veredito — sem número fixo por contexto.</p></div>
       <div class="card pad crit"><span class="num">04</span><h3>Viabilidade de dados (premissa)</h3><p>Volume, qualidade e rotulagem dos dados disponíveis, interoperabilidade (DICOM, HL7/FHIR) e custo de montar o conjunto de validação. Os dados que você marca orientam prontidão e próximos passos; contar botões marcados não vira nota nem entra no veredito.</p></div>
@@ -434,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
   </section>
 
   <footer>
-    <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde” (versão pública v2026.12.22.1, rodada 13). Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
+    <p><strong>Sobre esta página:</strong> versão web pública e compartilhável do “Análise de Projetos de IA em Saúde” (versão pública v2026.12.22.2, rodada 14). Ela não salva projetos nem histórico — cada análise é feita na hora, a partir de buscas ao vivo no Europe PMC, no PubMed e no ClinicalTrials.gov, com OpenAlex, Semantic Scholar e Crossref como fontes alternativas quando uma base falha ou não retorna resultados; se nenhuma base responder ao vivo no navegador, temas frequentes usam evidências reais capturadas em 08/12/2026 e 10/12/2026, com a data da captura indicada na ficha. Nenhum dado de paciente deve ser inserido: descreva problemas, não casos individuais.</p>
     <p>Cada ficha é um rascunho para priorização, com faixa e motivo a partir só dos artigos da nota (conceito principal no título, demais conceitos no título ou resumo, regra aplicada e X de Y mantidos, campo vizinho à parte e abertura registrada), selo de evidência escassa com 1 ou 2 artigos da nota, distribuição dos 7 níveis de eficácia estimados por título/resumo/tipo da fonte sobre os artigos da nota (revisão/opinião sem nível; fora da nota/fórmula), modalidade/qualificador no título X de Y da nota, episódio de termo central perdido com reescrita em inglês quando houver, aviso persistente de qualificador perdido quando houver, e registro de data, versão, consulta em inglês, conceitos obrigatórios, qualificadores opcionais/perdidos, termos mantidos por já serem inglês, termos compostos aplicados, fontes que responderam/falharam/limitaram e sua contribuição ao conjunto mantido (limitado a 25) e resultados descartados pelo filtro de pertinência/IA/ano; antes de ir a um cliente, exige revisão humana nomeada. Conteúdo informativo e de apoio à pesquisa. Não é recomendação clínica, regulatória ou de investimento. Confira sempre as fontes primárias.</p>
   </footer>
 </div>
@@ -449,7 +449,7 @@ var CONTEXTO_LABEL = {
 };
 /* Versão registrada em cada ficha (governança): muda quando a lógica de
    tradução, filtro de pertinência ou escores muda. */
-var APP_VERSION = "pública v2026.12.22.1";
+var APP_VERSION = "pública v2026.12.22.2";
 /* Limiar do selo de evidência escassa (decisões de 18/12/2026, rodada
    4): ficha é gerada mesmo com poucos artigos DA NOTA (definidor no
    título); com 1 ou 2 artigos da nota (menos de 3) ela traz selo
@@ -773,10 +773,42 @@ function faixaFor(media, totalArtigosNota){
       níveis fora da nota e da evidência forte; evidência
       escassa nunca Promissor; zero evidência específica sem
       ficha.
+  31. rodada 14 (reavaliação da rodada 13): (1) evidência forte
+      pelo título com regra única de ensaio randomizado para
+      rótulo e contagem (rótulo forte se e somente se conta):
+      nonrandomized/non-randomized, análise de ensaio alheio
+      (secondary analysis of…, an analysis of the VITAL-AF
+      randomized trial), recrutamento para ensaio e rationale
+      and design/protocolo não contam nem aparecem como "Ensaio
+      randomizado", mesmo com tipo da fonte randomized
+      controlled trial; (2) com doença pulmonar, CT/radiografia
+      contam sem "chest" colado (low-dose CT, screening CT,
+      radiographs junto de nódulo pulmonar), mantendo CT≠OCT
+      nos dois sentidos e a frase exata do exame específico sem
+      doença (radiografia de tórax em crianças); (3) nível 7
+      antes/depois com uso comparado em serviço — enfermarias/
+      unidades usando o sistema de IA contra enfermarias/
+      unidades controle (sepse/learning health system, "wards
+      using the SLHS" × "control wards") — mantendo fora
+      ensino/oficina sobre IA, vídeo/material educativo, IA
+      medindo antes/depois de cirurgia/tratamento, opinião e
+      desenvolvimento/comparação de modelos; (4) sigla
+      brasileira sozinha entra na consulta pelo equivalente em
+      inglês da tabela (IAM → myocardial infarction, DRC →
+      chronic kidney disease e as demais), sem reescrita, e com
+      o termo por extenso ao lado não duplica a consulta;
+      (5) infecção respiratória aguda é o composto acute
+      respiratory infection nos dois idiomas (fase após o núcleo
+      na ordem traduzida faz parte do composto, sem roubar a
+      fase do composto seguinte) e low back pain é um principal
+      só, sem "back pain" ao lado. Fórmula e faixas 68/48
+      inalteradas; níveis fora da nota e da evidência forte;
+      evidência escassa (1–2 artigos, nunca Promissor) e zero
+      evidência específica sem ficha, como antes.
    Diferenças intencionais da pública: página estática, não salva
    projetos, não atualiza o Radar, sem NICE/Cochrane, capturas
    datadas só quando nenhuma base responde ao vivo. */
-var CORE_VERSION = "núcleo compartilhado v2026.12.22.1";
+var CORE_VERSION = "núcleo compartilhado v2026.12.22.2";
 var MAX_KEPT_PAPERS = 25;
 (function(){ var vb=$("version-badge"); if(vb) vb.textContent="Versão "+APP_VERSION; })();
 
@@ -1158,6 +1190,16 @@ var PHRASES_EN = [
  ["raio x de torax","chest x-ray"],
  ["radiografia toracica","chest radiograph"],
  ["radiografias toracicas","chest radiographs"]
+].forEach(function(pair){ PHRASES_EN.push(pair); });
+/* Frases da rodada 14, item 5: infecção respiratória aguda é o
+   composto acute respiratory infection nos dois idiomas — nunca
+   "respiratory infection" + "acute" solto como coprincipal, que
+   derrubava a nota em português frente ao mesmo tema em inglês. */
+[["infeccao respiratoria aguda","acute respiratory infection"],
+ ["infeccoes respiratorias agudas","acute respiratory infection"],
+ ["infeccao aguda respiratoria","acute respiratory infection"],
+ ["infeccao do trato respiratorio aguda","acute respiratory tract infection"],
+ ["infeccoes do trato respiratorio agudas","acute respiratory tract infection"]
 ].forEach(function(pair){ PHRASES_EN.push(pair); });
 var PHRASE_MAP = {}, MAXPH = 2;
 PHRASES_EN.forEach(function(pair){
@@ -1579,16 +1621,18 @@ function hasTranslatedDiseaseProblem(query){
     return c.role === "principal" || c.role === "coprincipal";
   });
 }
-/* Rodada 13, paridade (d): sigla brasileira protegida (IAM, ICC,
-   DRC, ITU, TEP, TVP, SDRA, DAC, UBS/APS/ESF/SUS, HAS, DM/DM1/DM2
-   e afins, em maiúsculas no texto) não vai à consulta como se
-   fosse inglês nem pede reescrita falsa quando a consulta já
-   traz a sigla inglesa equivalente (MI, CKD, UTI, ARDS…) ou a
-   forma expandida em inglês (myocardial infarction, heart
-   failure, primary care…). Se nenhum dos dois estiver presente
-   na consulta montada, a sigla continua faltando: termo central
-   perdido e reescrita em inglês, sem busca incompleta. Siglas
-   já traduzidas pelo glossário (DPOC→COPD, AVC→stroke,
+/* Rodada 13, paridade (d), ampliada na rodada 14 (item 4): sigla
+   brasileira protegida (IAM, ICC, DRC, ITU, TEP, TVP, SDRA, DAC,
+   UBS/APS/ESF/SUS, HAS, DM/DM1/DM2 e afins, em maiúsculas no
+   texto) não vai à consulta como se fosse inglês nem pede
+   reescrita: a tabela já tem o equivalente em inglês, e é esse
+   termo que entra na consulta (IAM → myocardial infarction,
+   DRC → chronic kidney disease), mesmo com a sigla sozinha, sem
+   o termo por extenso ao lado. Com o termo por extenso ao lado
+   ("Doença renal crônica (DRC)"), a forma expandida já está na
+   consulta e a deduplicação de pushChecked/pushTerm impede
+   duplicar — sem reescrita falsa e sem consulta duplicada.
+   Siglas já traduzidas pelo glossário (DPOC→COPD, AVC→stroke,
    TC→computed tomography, UTI→intensive care unit) seguem pelo
    glossário e já nascem satisfeitas. */
 var PT_PROTECTED_ACRONYMS = {
@@ -1614,14 +1658,32 @@ var PT_PROTECTED_ACRONYMS = {
   ist:["sti","sexually transmitted infection"],
   dst:["std","sti","sexually transmitted infection"]
 };
-function protectedAcronymSatisfied(acronym, outTokens){
-  var equivs = PT_PROTECTED_ACRONYMS[acronym] || [];
-  var have = {};
-  (outTokens || []).forEach(function(w){ have[String(w).toLowerCase()] = 1; });
-  return equivs.some(function(eq){
-    return String(eq).toLowerCase().split(/\s+/).every(function(w){ return have[w]; });
-  });
-}
+/* Rodada 14, item 4: termo em inglês que representa cada sigla
+   brasileira na consulta — a forma expandida consagrada, não a
+   sigla inglesa curta (IAM não vira "mi", DRC não vira "ckd"). */
+var PT_ACRONYM_QUERY_TERM = {
+  iam:"myocardial infarction",
+  icc:"heart failure",
+  drc:"chronic kidney disease",
+  irc:"chronic kidney disease",
+  ira:"acute kidney injury",
+  itu:"urinary tract infection",
+  tep:"pulmonary embolism",
+  tvp:"deep vein thrombosis",
+  sdra:"acute respiratory distress syndrome",
+  dac:"coronary artery disease",
+  ubs:"primary care",
+  aps:"primary care",
+  esf:"family health strategy",
+  sus:"unified health system",
+  has:"hypertension",
+  dm:"diabetes mellitus",
+  dm1:"type 1 diabetes",
+  dm2:"type 2 diabetes",
+  sida:"acquired immunodeficiency syndrome",
+  ist:"sexually transmitted infection",
+  dst:"sexually transmitted infection"
+};
 /* Traduz o texto em português SOMENTE pelo glossário embutido e devolve
    também o que se perdeu: termo central sem tradução nunca some em
    silêncio (gera reescrita em inglês, sem busca incompleta) e nunca
@@ -1640,7 +1702,7 @@ function analyzeTerms(text){
       origWords.push(part); normWords.push(normPT(part));
     });
   });
-  var out = [], lost = [], lostCentral = [], lostQualifiers = [], keptProper = [], keptEnglish = [], compounds = [], overflow = [], centralProtected = [], protectedFound = [];
+  var out = [], lost = [], lostCentral = [], lostQualifiers = [], keptProper = [], keptEnglish = [], compounds = [], overflow = [], centralProtected = [];
   function pushChecked(term){
     String(term).toLowerCase().split(/\s+/).forEach(function(w){
       if(!w || out.indexOf(w)>-1) return;
@@ -1690,10 +1752,14 @@ function analyzeTerms(text){
     if(m){ pushChecked(m); i++; continue; }
     if(isEnglishTerm(w)){ if(keptEnglish.indexOf(orig)===-1) keptEnglish.push(orig); pushChecked(w); i++; continue; }
     if(/^[A-Z0-9]{2,}$/.test(orig)){
-      if(PT_PROTECTED_ACRONYMS[w]){
-        /* Sigla protegida: não entra na consulta; a satisfação é
-           conferida no fim, contra a consulta montada. */
-        if(protectedFound.indexOf(orig)===-1) protectedFound.push(orig);
+      if(PT_ACRONYM_QUERY_TERM[w]){
+        /* Rodada 14, item 4: sigla brasileira entra na consulta
+           pelo equivalente em inglês da tabela, mesmo sozinha —
+           sem pedir reescrita. Com o termo por extenso ao lado,
+           pushChecked deduplica e a consulta não duplica. */
+        var termoSigla = orig+" \u2192 "+PT_ACRONYM_QUERY_TERM[w];
+        if(compounds.indexOf(termoSigla)===-1) compounds.push(termoSigla);
+        pushChecked(PT_ACRONYM_QUERY_TERM[w]);
       }
       else if(orig !== "IA" && orig !== "AI") pushChecked(w);
       i++; continue;
@@ -1714,13 +1780,6 @@ function analyzeTerms(text){
     else if(isCentralLost(w)) lostCentral.push(orig);
     i++;
   }
-  protectedFound.forEach(function(orig){
-    if(!protectedAcronymSatisfied(normPT(orig), out)){
-      if(lost.indexOf(orig)===-1) lost.push(orig);
-      if(lostCentral.indexOf(orig)===-1) lostCentral.push(orig);
-      if(centralProtected.indexOf(orig)===-1) centralProtected.push(orig);
-    }
-  });
   overflow.forEach(function(w){ if(isQualifierLost(w)) lostQualifiers.push(w); else lostCentral.push(w); });
   /* Rodada 6: com a doença/problema traduzida, adjetivo/população
      perdido vira qualificador com aviso, sem bloquear; palavra
@@ -1787,13 +1846,17 @@ var EN_STOP = {};
    inglês): remove palavras de ligação, mantém termos de conteúdo,
    siglas (PET/CT, TMTV) e compostos (no-show, follow-up). */
 function queryFromEnglish(enText, originalText){
-  var out = [], protectedFoundEn = [];
+  var out = [];
   var raw = (originalText || enText || "").replace(/\bno[-\s]shows?\b/gi, "no-show");
   var tokens = raw.match(/[A-Za-z0-9]+(?:[\/-][A-Za-z0-9]+)*/g) || [];
   tokens.forEach(function(tok){
     var low = tok.toLowerCase();
-    if(/^[A-Z0-9]{2,}$/.test(tok) && PT_PROTECTED_ACRONYMS[low]){
-      if(protectedFoundEn.indexOf(tok)===-1) protectedFoundEn.push(tok);
+    if(/^[A-Z0-9]{2,}$/.test(tok) && PT_ACRONYM_QUERY_TERM[low]){
+      /* Rodada 14, item 4: sigla brasileira sozinha (texto sem
+         marca de português, ex.: só "IAM") também entra pelo
+         equivalente em inglês; pushTerm deduplica quando o
+         termo por extenso já está ao lado. */
+      pushTerm(out, PT_ACRONYM_QUERY_TERM[low]);
       return;
     }
     if(EN_COMPOUND_VARIANTS[low]) low = EN_COMPOUND_VARIANTS[low];
@@ -1809,9 +1872,6 @@ function queryFromEnglish(enText, originalText){
       if(m && String(m).toLowerCase() !== w && !isEnglishTerm(w)) pushTerm(out, m);
       else pushTerm(out, w);
     });
-  });
-  protectedFoundEn.forEach(function(orig){
-    if(!protectedAcronymSatisfied(orig.toLowerCase(), out)) pushTerm(out, orig.toLowerCase());
   });
   return out.join(" ");
 }
@@ -2410,7 +2470,12 @@ function coreTerms(query){
       "interstitial pulmonary disease":["interstitial lung disease","ild"],
       "pulmonary interstitial disease":["interstitial lung disease","ild"],
       "squamous cell carcinoma":["squamous carcinoma"],
-      "respiratory tract infection":["respiratory infection"]
+      "respiratory tract infection":["respiratory infection"],
+      /* Rodada 14, item 5: o composto com fase vale igual nos
+         dois idiomas (acute respiratory infection). */
+      "acute respiratory infection":["respiratory tract infection","acute respiratory tract infection"],
+      "acute respiratory tract infection":["acute respiratory infection","respiratory infection"],
+      "respiratory infection":["respiratory tract infection"]
     };
     var SWAP = {hepatic:"liver",liver:"hepatic",pulmonary:"lung",lung:"pulmonary",intestinal:"bowel",bowel:"intestinal",renal:"kidney",kidney:"renal",cardiac:"heart",heart:"cardiac",cerebral:"brain",brain:"cerebral",cutaneous:"skin",skin:"cutaneous",arterial:"artery",artery:"arterial"};
     /* Rodada 9 (fronteira do composto): o composto começa no primeiro
@@ -2480,8 +2545,31 @@ function coreTerms(query){
           }
         }
       }
+      /* Rodada 14, item 5: fase logo DEPOIS do núcleo, na ordem
+         traduzida do português ("respiratory infection acute"),
+         faz parte do mesmo composto ("acute respiratory
+         infection"), como na ordem inglesa — nunca coprincipal
+         solto exigindo a fase junto no título. Só quando a fase
+         fecha o tema: se depois dela vem outra doença/conteúdo
+         ("respiratory infection acute kidney injury"), a fase é
+         do composto seguinte e não é roubada. */
+      if(mods.length && ni+1<all.length && PHASE_ONLY[all[ni+1]] &&
+         !consumed[all[ni+1]] && mods.indexOf(all[ni+1])===-1){
+        var restoAposFase = all.slice(ni+2);
+        var faseFechaTema = restoAposFase.every(function(w){
+          return GENERIC_EN[w] || QUALIFIER_EN[w] || STOP_MOD[w] ||
+            {children:1,child:1,pediatric:1,paediatric:1,adults:1,adult:1,elderly:1,women:1,men:1,pregnant:1,neonatal:1,newborn:1,newborns:1,infants:1,infant:1,hospital:1,hospitals:1,emergency:1,primary:1,care:1,home:1,ward:1,wards:1,unit:1,units:1,department:1,departments:1,clinic:1,clinics:1,outpatient:1,inpatient:1,inpatients:1}[w];
+        });
+        if(faseFechaTema) mods = [all[ni+1]].concat(mods);
+      }
       if(!mods.length) continue;
       if(!mods.some(function(w){ return !PHASE_ONLY[w]; })) continue;
+      /* Rodada 14, item 5: "low back pain" é UM principal só.
+         O composto genérico montava "back pain" (low é genérico
+         e quebrava a cadeia) e o conceito dedicado montava
+         "low back pain" ao lado — dois principais no título.
+         Com low presente, quem monta é só o conceito dedicado. */
+      if(nucleus === "pain" && mods.join(" ") === "back" && has["low"]) continue;
       var label = mods.join(" ")+" "+nucleus;
       var syns = [label];
       function addSyn(s){ if(s && syns.indexOf(s)===-1) syns.push(s); }
@@ -2730,12 +2818,30 @@ function coreTerms(query){
   } else if(has["mri"]||(has["magnetic"]&&has["resonance"])){
     addConcept("magnetic resonance", [anyOf("mri","magnetic resonance")], ["mri","magnetic","resonance"], {tech:true});
   }
+  /* Rodada 14, item 2: quando a doença já é do pulmão (nódulo
+     pulmonar, câncer de pulmão, pneumonia, DPOC…), a modalidade
+     não precisa trazer "chest" colado — "low-dose CT", "screening
+     CT" e "radiographs" contam, porque o pulmão já está no
+     conceito principal. Exigir a frase exata "chest ct"/"chest
+     radiograph" junto da doença pulmonar tirava artigos do tema
+     que dizem só CT/radiografia. Sem doença pulmonar, o exame
+     específico continua casando pela frase exata (radiografia
+     de tórax em crianças segue principal). CT≠OCT mantido:
+     "ct"/"computed tomography" não casa "optical coherence
+     tomography"/OCT (termHit exige fronteira de palavra) e
+     vice-versa. */
+  var doencaPulmonar = !!(has["pulmonary"] || has["lung"] || has["respiratory"] ||
+    has["pneumonia"] || has["tuberculosis"] || has["pneumothorax"] ||
+    has["asthma"] || has["copd"] || has["bronchitis"] || has["emphysema"] ||
+    has["pleural"] || has["bronchiectasis"]);
   /* Exame específico anatomia+modalidade (mesmo princípio do
      item 4): tomografia de tórax (chest CT) sem doença é o
      principal, não modalidade ampla sozinha pedindo reescrita. */
   if((has["chest"]||has["thoracic"]) && (has["ct"]||(has["computed"]&&has["tomography"])||has["tomography"]) && !labels["optical coherence tomography"]){
     addConcept("chest computed tomography",
-      [anyOf("chest computed tomography","chest ct","thoracic computed tomography","thoracic ct")],
+      [doencaPulmonar
+        ? anyOf("ct","computed tomography","chest ct","chest computed tomography","thoracic ct","thoracic computed tomography","computed tomographic")
+        : anyOf("chest computed tomography","chest ct","thoracic computed tomography","thoracic ct")],
       ["chest","thoracic","ct","computed","tomography"], {modality:true});
   }
   if(has["ultrasound"]||has["ultrasonography"]) addConcept("ultrasound", [anyOf("ultrasound","ultrasonography","sonography")], ["ultrasound","ultrasonography"], {tech:true});
@@ -2746,7 +2852,9 @@ function coreTerms(query){
      certa; com doença, fica qualificador título-ou-resumo. */
   if((has["chest"]||has["thoracic"]) && (has["radiograph"]||has["radiographs"]||has["radiography"]||has["x-ray"]||(has["x"]&&has["ray"]))){
     addConcept("chest radiograph",
-      [anyOf("chest radiograph","chest radiographs","chest radiography","chest x ray","chest x rays","thoracic radiograph","thoracic radiography")],
+      [doencaPulmonar
+        ? anyOf("radiograph","radiographs","radiography","x ray","chest radiograph","chest radiographs","chest x ray")
+        : anyOf("chest radiograph","chest radiographs","chest radiography","chest x ray","chest x rays","thoracic radiograph","thoracic radiography")],
       ["chest","thoracic","radiograph","radiographs","radiography","x-ray","x","ray"], {modality:true});
   } else if(has["radiograph"]||has["radiographs"]||has["radiography"]||has["x-ray"]){
     addConcept("radiograph", [anyOf("radiograph","radiographs","radiography","x ray","chest x ray")], ["radiograph","radiographs","radiography","x-ray"], {tech:true});
@@ -3571,7 +3679,18 @@ function classifyEfficacyDetail(title, abstract, typeStr){
   ensinoSobreIA = ensinoSobreIA ||
     /\b(workshop|course|curriculum|teaching|education|educational|training program|training programme)\b[^.]{0,80}\b(ai|artificial intelligence|machine learning)\b/.test(t);
   var ferramentaNoFluxo = /\b(scribe|chatbot|decision support|electronic health record|ehr)\b/.test(t+" "+a);
-  var nivel7ArmadilhaEnsino = ensinoSobreIA && !ferramentaNoFluxo;
+  /* Rodada 14, item 3: quando o ensino é o sujeito do título
+     (oficina/curso sobre IA ou sobre integrar IA à rotina), é
+     armadilha mesmo citando ferramenta no resumo — a exceção da
+     ferramenta no fluxo vale para implantação avaliada com
+     treinamento ao lado ("implementation and training of an AI
+     scribe…"), não para oficina como intervenção do estudo. */
+  var ensinoTituloForte =
+    (/^\s*(a |an |the )?(workshop|course|curriculum|teaching|education|educational|training program|training programme)\b/.test(t) ||
+     /\b(workshop|course|curriculum|seminar) (on|about|in) (ai|artificial intelligence|machine learning|integrating|integration)\b/.test(t) ||
+     /\b(ai|artificial intelligence|machine learning) (education|educational|literacy|teaching|training|course|curriculum|workshop)\b/.test(t)) &&
+    !/\b(implementation|deployment|early outcomes)\b/.test(t);
+  var nivel7ArmadilhaEnsino = ensinoSobreIA && (!ferramentaNoFluxo || ensinoTituloForte);
   /* Rodada 13 (armadilha): desenvolvimento de modelo/ferramenta
      "para integração" à rotina, sem implantação avaliada, não é
      nível 7 — desenvolvimento com implementação/integração
@@ -3635,6 +3754,22 @@ function classifyEfficacyDetail(title, abstract, typeStr){
          implantação, mesmo integrada à rotina como instrumento. */
       var cirurgiaTratamento = /\b(before and after|before after|pre and post|pre post) (the )?(surgery|operation|procedure|treatment|therapy|chemotherapy|transplant)\b/.test(sentence+" "+t);
       if(cirurgiaTratamento) return false;
+      /* Rodada 14, item 3: uso comparado em serviço também é
+         implantação avaliada, mesmo sem verbo de implantação —
+         "wards using the SLHS" contra "control wards" num estudo
+         before-and-after de sistema de IA (sepse/learning health
+         system) é nível 7. Exige os dois lados no resumo
+         (enfermarias/unidades usando o sistema E enfermarias/
+         unidades controle/comparação) e IA como sujeito no
+         título; as armadilhas já saíram acima (ensino/oficina
+         sobre IA, vídeo/material educativo, opinião,
+         desenvolvimento/comparação de modelos) e cirurgia/
+         tratamento medido com IA sai logo acima. */
+      var usoComparadoEmServico =
+        /\b(wards?|units?|departments?|hospitals?|clinics?)\s+(using|that used|which used)\s+(the|our|this)\b/.test(a) &&
+        /\b(control|comparison|comparator|intervention)\s+(wards?|units?|departments?|hospitals?|clinics?)\b/.test(a) &&
+        AI_SUBJECT_RE.test(semSistemaInstituicao(t));
+      if(usoComparadoEmServico && !ensinoSobreIA && !IMPLANT_GUARD_RE.test(sentence)) return true;
       return (implantacaoDaIA(sentence) || implantacaoDaIA(t) ||
         (/\b(implementation|deployment|implemented|deployed|introduction|introduced|integrated|integration|integrating|implementing|embedded|incorporated)\b/.test(sentence) &&
          AI_SUBJECT_RE.test(sentenceLimpa))) &&
@@ -3987,6 +4122,37 @@ function pubTypesString(v){
   }
   return String(v);
 }
+/* Rodada 14, item 1: UMA regra só de ensaio randomizado para o
+   rótulo da ficha e para a contagem de evidência forte — rótulo
+   "Ensaio randomizado" se e somente se conta como forte. O
+   próprio estudo tem de ser o ensaio: título/tipo com
+   "nonrandomized"/"non-randomized" (que contém "randomized"),
+   análise de um ensaio alheio ("secondary analysis of a
+   randomized clinical trial", "an analysis of the VITAL-AF
+   randomized trial"), recrutamento para ensaio ("AI for
+   randomized trial recruitment") e desenho/protocolo
+   ("rationale and design of a … randomized clinical trial")
+   NÃO contam, mesmo quando o tipo da fonte diz randomized
+   controlled trial — o veto do título vale sobre o tipo. */
+function isRandomizedTrialEvidence(rawType, title){
+  var typ = String(rawType || "").toLowerCase();
+  var t = String(title || "").toLowerCase();
+  var veto =
+    /non[-\s]?randomi[sz]|quasi[-\s]?randomi[sz]/.test(t) ||
+    /non[-\s]?randomi[sz]|quasi[-\s]?randomi[sz]/.test(typ) ||
+    /\banalys[ie]s (of|from)\b[^.]*\brandomi[sz]ed\b/.test(t) ||
+    /\b(secondary|post[-\s]?hoc|subgroup|ancillary|pooled) analysis\b/.test(t) ||
+    /\brecruitment\b|\brecruiting\b/.test(t) ||
+    /\b(rationale and design|design and rationale|study protocol|trial protocol|research protocol|clinical trial protocol|protocol for|protocol of)\b/.test(t) ||
+    /:\s*a protocol\b/.test(t) ||
+    /\bprotocol\s*$/.test(t.replace(/[.:;]+$/,"")) ||
+    /\bprotocol\b/.test(typ);
+  if(veto) return false;
+  var byType = /randomi[sz]ed/.test(typ) && /\b(trial|study)\b/.test(typ);
+  var byTitle = /\brandomi[sz]ed\b[^.]{0,40}\btrial\b/.test(t) ||
+    /\brandomi[sz]ed (controlled|clinical) study\b/.test(t);
+  return byType || byTitle;
+}
 /* Rótulo curto e em português para a etiqueta da referência; o typeStr
    usado nos escores continua com o tipo bruto da fonte. */
 function cleanType(raw, title){
@@ -3998,13 +4164,20 @@ function cleanType(raw, title){
      ou no título) ficam fora do rótulo forte. */
   if(/\b(editorial|comment|commentary|letter|perspective)\b/.test(r) ||
      /\b(editorial|commentary|letter to the editor)\b/.test(t) || /^\s*(comment|letter)\b/.test(t)) return "Opinião/comentário";
-  if(/protocol/.test(r) || /\b(study protocol|trial protocol|research protocol|protocol for|protocol of|systematic review protocol|meta-analysis protocol|meta analysis protocol)\b/.test(t) ||
+  if(/protocol/.test(r) || /\b(study protocol|trial protocol|research protocol|protocol for|protocol of|systematic review protocol|meta-analysis protocol|meta analysis protocol|rationale and design|design and rationale)\b/.test(t) ||
      /:\s*a protocol\b/.test(t) || /\bprotocol\s*$/.test(t.replace(/[.:;]+$/,""))) return "Protocolo";
   if(/systematic (literature )?review/.test(r) || /systematic (literature )?review/.test(t)) return "Revisão sistemática";
   if(/meta-analysis|meta analysis/.test(r) || /meta-analysis|meta analysis/.test(t)) return "Meta-análise";
-  if(/randomi[sz]ed/.test(r) && /trial|study/.test(r)) return "Ensaio randomizado";
-  if(/randomi[sz]ed[^.]{0,40}\btrial\b/.test(t) || /randomi[sz]ed controlled trial/.test(r)) return "Ensaio randomizado";
+  /* Rodada 14, item 1: mesma regra da contagem de evidência
+     forte (isRandomizedTrialEvidence) — sem rótulo forte para
+     não-randomizado, análise de ensaio alheio, recrutamento ou
+     rationale/design. */
+  if(isRandomizedTrialEvidence(r, t)) return "Ensaio randomizado";
   if(/review/.test(r)) return "Revisão";
+  /* Tipo bruto com "randomized" que não passou na regra única
+     (análise de ensaio alheio, recrutamento, não-randomizado)
+     não volta como rótulo: seria rótulo forte sem contar. */
+  if(/randomi[sz]ed/.test(r)) return "Artigo";
   if(r && !/journal article|research-article|research article|article|abstract/.test(r)){
     /* Tipo real não genérico da fonte: mostra como veio. */
     return cleanMarkup(raw).slice(0,60);
@@ -4012,7 +4185,7 @@ function cleanType(raw, title){
   var both = (r + " " + (title || "")).toLowerCase();
   if(/systematic review/.test(both)) return "Revisão sistemática";
   if(/meta-analysis|meta analysis/.test(both)) return "Meta-análise";
-  if(/randomi[sz]ed controlled trial/.test(both)) return "Ensaio randomizado";
+  if(isRandomizedTrialEvidence(r, t)) return "Ensaio randomizado";
   if(/\b(bibliometric|commentary|perspective|editorial|current applications|advances in|special report|state of the art)\b/.test(both)) return "Revisão/opinião";
   if(/review/.test(both)) return "Revisão";
   return "Artigo";
@@ -4039,12 +4212,14 @@ function isStrongEvidence(p){
     /\bprotocol\s*$/.test(title.replace(/[.:;]+$/,""));
   if(excluded) return false;
   var strongType =
-    /systematic (literature )?review|meta-analysis|meta analysis/.test(typ) ||
-    (/randomi[sz]ed/.test(typ) && /\b(trial|study)\b/.test(typ));
+    /systematic (literature )?review|meta-analysis|meta analysis/.test(typ);
   var strongTitle =
-    /systematic (literature )?review|meta-analysis|meta analysis/.test(title) ||
-    /randomi[sz]ed[^.]{0,40}\btrial\b/.test(title);
-  return strongType || strongTitle;
+    /systematic (literature )?review|meta-analysis|meta analysis/.test(title);
+  /* Rodada 14, item 1: ensaio randomizado pela regra única
+     (isRandomizedTrialEvidence), a mesma do rótulo — não-
+     randomizado, análise de ensaio alheio, recrutamento e
+     rationale/design não contam como evidência forte. */
+  return strongType || strongTitle || isRandomizedTrialEvidence(typ, title);
 }
 function paperLink(doi, pmid, fallback){
   var d = cleanMarkup(doi || "");
@@ -4379,7 +4554,9 @@ function renderRefs(container, papers, trials){
 function typeRank(p){
   var t = ((p.typeStr || "") + " " + (p.type || "")).toLowerCase();
   if(/systematic review|meta-analysis|meta analysis/.test(t)) return 5;
-  if(/randomi[sz]ed controlled trial/.test(t)) return 4;
+  /* Rodada 14, item 1: ordenação por tipo usa a mesma regra de
+     ensaio randomizado do rótulo e da evidência forte. */
+  if(isRandomizedTrialEvidence(p.pubTypes || "", p.title || "")) return 4;
   if(/review/.test(t)) return 3;
   if(/research|validation|multicenter|cohort|journal article/.test(t)) return 2;
   if(/abstract/.test(t)) return 0;
@@ -4929,7 +5106,7 @@ $("form-analise").addEventListener("submit", function(ev){
     var regItens = [
       ["Data da ficha", new Date().toLocaleString("pt-BR")],
       ["Versão", APP_VERSION],
-      ["Núcleo compartilhado", CORE_VERSION+" (paridade pública/completa, rodada 13: nível 7 antes/depois com IA integrada à rotina/fluxo clínico/learning health system também com integration/integrating/embedded/incorporated into routine care, alerta/escore de IA como objeto implantado e período em meses/anos, sem ensino sobre IA, medição antes/depois de cirurgia/tratamento, vídeo educativo, opinião, desenvolvimento/comparação de modelos nem MLOps genérico; computed tomography/CT não casa optical coherence tomography e optical coherence tomography/OCT não casa computed tomography, nunca por tomography sozinha; espinocelular = squamous cell e infecção do trato respiratório = respiratory tract infection como composto; radiografia de tórax em crianças = chest radiograph children sem reescrita; evidência forte por tipo e título em união, campo vizinho fora da nota/escores/evidência forte, principal nunca ordinal/população com doença presente, sigla brasileira protegida satisfeita pela equivalente/forma expandida em inglês na consulta; fórmula e faixas 68/48 inalteradas, níveis fora da nota e da evidência forte, evidência escassa nunca Promissor)"],
+      ["Núcleo compartilhado", CORE_VERSION+" (paridade pública/completa, rodada 14: evidência forte com regra única de ensaio randomizado para rótulo e contagem — nonrandomized, análise de ensaio alheio (secondary analysis of…, an analysis of the VITAL-AF randomized trial), recrutamento para ensaio e rationale and design/protocolo fora, mesmo com tipo randomized controlled trial na fonte; com doença pulmonar, CT/radiografia contam sem chest colado (low-dose CT, screening CT, radiographs com nódulo pulmonar), CT≠OCT nos dois sentidos e frase exata do exame específico sem doença; nível 7 antes/depois com uso comparado em serviço (enfermarias usando o sistema de IA × enfermarias controle, sepse/learning health system), sem ensino/oficina sobre IA, vídeo educativo, medição antes/depois de cirurgia/tratamento, opinião nem desenvolvimento/comparação de modelos; sigla brasileira sozinha pelo equivalente em inglês (IAM → myocardial infarction, DRC → chronic kidney disease), sem reescrita e sem duplicar com o termo por extenso ao lado; infecção respiratória aguda = acute respiratory infection nos dois idiomas e low back pain um principal só; fórmula e faixas 68/48 inalteradas, níveis fora da nota e da evidência forte, evidência escassa nunca Promissor)"],
       ["Consulta em inglês", termos],
       ["Conceitos obrigatórios", core.concepts.length ? core.concepts.join(" + ") : (core.strong.join(", ") || "—")],
       ["Qualificadores opcionais", (core.optionalQualifiers && core.optionalQualifiers.length) ? core.optionalQualifiers.join(", ")+" (podem entrar na consulta, mas não são exigidos pelo filtro quando já há conceito definidor)" : "nenhum"],
