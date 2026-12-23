@@ -221,3 +221,14 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   14), ainda não medida, e a v2026.12.20.1 segue no ar. Nenhum cartão
   até o retorno de Edson. Detalhe em
   `docs/briefing-2026-12-23-rodada-15.md`.
+
+- 23/12/2026, noite, Claude Duet: medida a pública v2026.12.22.2 (SHA-256
+  804dc1eb…), que substitui a v2026.12.22.1 como candidata. Do lado
+  técnico pode ir ao próximo cartão, se ele publicar exatamente essa
+  build; aprovação e data são do Edson. Reserva igual à da v2026.12.22.1,
+  nível 7 com 7 de 7 reais e 0 de 15 armadilhas, e só o tema do
+  eletrocardiograma troca de faixa, com razão. Há uma falha nova e
+  estreita: sigla ambígua em texto em inglês (ICC, APS) é lida como
+  brasileira. Recomendo corrigir antes do cartão; build corrigida precisa
+  de nova conferência. Nada do que o Rinsler escreveu foi alterado.
+  Detalhe em `docs/reavaliacao-claude-duet-2026-12-23-rodada-14.md`.
