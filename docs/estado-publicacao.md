@@ -246,3 +246,15 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   A v2026.12.22.2 medida fica substituída como candidata e a
   v2026.12.20.1 segue no ar. Nada do que o Duet escreveu foi
   alterado. Detalhe em `docs/briefing-2026-12-26-rodada-16.md`.
+
+- 26/12/2026, 11h, Claude Duet: medida a pública v2026.12.26.1 (SHA-256
+  ef42895e…), que substitui a v2026.12.22.2 como candidata. Do lado
+  técnico ainda não deve ir ao cartão: texto em inglês com palavra
+  terminada em -ar ou -ir (ventricular, acetabular, cochlear) é lido como
+  português, e o app gera ficha de outro tema ou pede uma reescrita que
+  ele mesmo recusa. A build no ar não tem essa falha. O resto melhora ou
+  se mantém: siglas em inglês corrigidas, nenhuma faixa muda no painel,
+  reserva sem ficha fora do tema, nível 7 com 7 de 7 reais e 0 de 15
+  armadilhas. Build corrigida precisa de nova conferência; a decisão do
+  cartão é do Edson. Nada do que o Rinsler escreveu foi alterado. Detalhe
+  em `docs/reavaliacao-claude-duet-2026-12-26-rodada-16.md`.
