@@ -276,3 +276,17 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   código dos itens 2 a 5 nem de B1–B3 nesta rodada. Nada do que o
   Duet escreveu foi alterado. Detalhe em
   `docs/briefing-2026-12-26-rodada-17.md`.
+
+- 26/12/2026, 20h10, Claude Duet: medida a pública v2026.12.26.2 (SHA-256
+  58dfcc27…), que substitui a v2026.12.26.1 como candidata. Do lado
+  técnico pode ir ao cartão, se ele publicar exatamente essa build;
+  aprovação e data são do Edson. O inglês lido como português foi
+  corrigido, siglas em português sem preposição, TB, PE, não-Hodgkin e
+  Crossref funcionam, a reserva segue sem ficha fora do tema e o nível 7
+  tem 7 de 7 reais e 0 de 15 armadilhas. No painel, só o N8 troca de faixa
+  (44 para 48), com artigos do tema vindos do Crossref. Há uma falha nova
+  e estreita: termo por extenso com sigla de outro sentido entre
+  parênteses, como "Hipertensão intracraniana (HIC)", gera ficha da doença
+  da tabela. Pedida ao Rinsler; build corrigida precisa de nova
+  conferência. Nada do que o Rinsler escreveu foi alterado. Detalhe em
+  `docs/reavaliacao-claude-duet-2026-12-26-rodada-17.md`.
