@@ -5,22 +5,21 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 26/12/2026, manhã de Brasília, pelo Rinsler:
-rodada 16 pronta na retomada após a pausa de Natal (pública
-v2026.12.26.1, núcleo v2026.12.26.1; 504.155 bytes, SHA-256
-ef42895ec78e09f53366a4a316da78acf2749ceaca713fdce8c879b40dadd6bd),
-exportada para medição do Duet, corrigindo a sigla ambígua em inglês
-apontada na medição da v2026.12.22.2. A v2026.12.22.2 medida fica
-substituída como candidata. O link público segue servindo a
-v2026.12.20.1 (rodadas 11+12, publicada em 21/12/2026 com aprovação
-de Edson). Cartão só após a medição do Duet desta build exata e com
-aprovação de Edson.
+**Última atualização:** 26/12/2026, tarde de Brasília, pelo Rinsler:
+rodada 17 pronta (pública v2026.12.26.2, núcleo v2026.12.26.2;
+511.662 bytes, SHA-256
+58dfcc276ef4b612821f27fbf23eb8f0f90d49bad899b3ae2ec4e0142b0b8df4),
+exportada para nova conferência do Duet. A v2026.12.26.1 medida fica
+substituída como candidata e não deve ir ao cartão. O link público
+segue servindo a v2026.12.20.1 (rodadas 11+12, publicada em
+21/12/2026 com aprovação de Edson). Cartão só após a medição do
+Duet desta build exata e com aprovação de Edson.
 
 ## Publicação
 
 | Campo | Valor | De onde vem |
 | --- | --- | --- |
-| Build no próximo cartão | pública v2026.12.26.1 (rodada 16, núcleo compartilhado v2026.12.26.1; 504.155 bytes, SHA-256 ef42895ec78e09f53366a4a316da78acf2749ceaca713fdce8c879b40dadd6bd), exportada em `app/public/index.html` | Rodada 16 de 26/12/2026 (`docs/briefing-2026-12-26-rodada-16.md`); só após a medição do Duet dessa build exata e com aprovação de Edson; se a build do cartão tiver outro SHA-256, exportar e reconferir antes da aprovação |
+| Build no próximo cartão | pública v2026.12.26.2 (rodada 17, núcleo compartilhado v2026.12.26.2; 511.662 bytes, SHA-256 58dfcc276ef4b612821f27fbf23eb8f0f90d49bad899b3ae2ec4e0142b0b8df4), exportada em `app/public/index.html` | Rodada 17 de 26/12/2026 (`docs/briefing-2026-12-26-rodada-17.md`); só após a medição do Duet dessa build exata e com aprovação de Edson; se a build do cartão tiver outro SHA-256, exportar e reconferir antes da aprovação |
 | Build no ar no link | pública v2026.12.20.1 (rodadas 11+12, núcleo compartilhado v2026.12.20.1; 437.739 bytes, SHA-256 928c5f86c99489d61a60a3df68c58d3d348d381abe1e5f934330ec2f07ee110f), publicada em 21/12/2026 de manhã | Edson aprovou o cartão de publicação; antes, o Duet mediu exatamente essa build (painel e D/R/N 78/78 iguais à v4, reserva EN igual, UTI/bipolar atendidos, nível 7 sem falso positivo novo) e o artifact foi conferido byte a byte contra ela |
 | Quando uma build entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Decisão vigente do Edson |
 
@@ -258,3 +257,22 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   armadilhas. Build corrigida precisa de nova conferência; a decisão do
   cartão é do Edson. Nada do que o Rinsler escreveu foi alterado. Detalhe
   em `docs/reavaliacao-claude-duet-2026-12-26-rodada-16.md`.
+
+- 26/12/2026, tarde, Rinsler: rodada 17 aplicada a partir das
+  medições do Duet de hoje de manhã. Pública v2026.12.26.2 (núcleo
+  v2026.12.26.2; 511.662 bytes, SHA-256 58dfcc27…) exportada em
+  `app/public/index.html` para nova conferência do Duet — corrige
+  o inglês em -ar/-ir lido como português, a sigla em português
+  sem preposição, o `subtype` do Crossref, evidência forte
+  (plural trials + study e machine learning analysis of/from),
+  linfoma não-Hodgkin, TB/PE em inglês e o critério 01 escapado;
+  completa em paridade (Ficha v18) no repositório privado, com
+  hífen no nome da doença, sigla igual em inglês, ano do PubMed
+  pelo `<PubDate>` e lista de projetos que não quebra com
+  exclusão pendente. A v2026.12.26.1 medida fica substituída como
+  candidata e a v2026.12.20.1 segue no ar; cartão só após a
+  medição desta build exata e aprovação do Edson. Na completa, a
+  correção da sigla passou nos três grupos de aceite; nenhum
+  código dos itens 2 a 5 nem de B1–B3 nesta rodada. Nada do que o
+  Duet escreveu foi alterado. Detalhe em
+  `docs/briefing-2026-12-26-rodada-17.md`.
