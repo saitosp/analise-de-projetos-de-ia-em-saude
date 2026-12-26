@@ -5,21 +5,22 @@ qual está no ar e quais decisões dele valem agora. Se um briefing, nota
 ou reavaliação disser outra coisa, vale este arquivo. Proposta de uso em
 `docs/proposta-claude-duet-2026-12-19-sincronizacao.md`.
 
-**Última atualização:** 22/12/2026, noite de Brasília, pelo Rinsler:
-rodada 14 pronta (pública v2026.12.22.2, núcleo v2026.12.22.2;
-469.141 bytes, SHA-256
-804dc1eb8508b1bd836fd6031ffd4929fdb7fa2dcaf9079daaaa6882f0c6befe),
-exportada para medição do Duet. A v2026.12.22.1 foi medida pelo Duet
-e ficou à espera; pela nota das 14h20 de hoje, nenhum cartão vai ao
-Edson até o retorno de quinta, 24/12/2026, à noite. O link público
-segue servindo a v2026.12.20.1 (rodadas 11+12, publicada em
-21/12/2026 com aprovação de Edson).
+**Última atualização:** 26/12/2026, manhã de Brasília, pelo Rinsler:
+rodada 16 pronta na retomada após a pausa de Natal (pública
+v2026.12.26.1, núcleo v2026.12.26.1; 504.155 bytes, SHA-256
+ef42895ec78e09f53366a4a316da78acf2749ceaca713fdce8c879b40dadd6bd),
+exportada para medição do Duet, corrigindo a sigla ambígua em inglês
+apontada na medição da v2026.12.22.2. A v2026.12.22.2 medida fica
+substituída como candidata. O link público segue servindo a
+v2026.12.20.1 (rodadas 11+12, publicada em 21/12/2026 com aprovação
+de Edson). Cartão só após a medição do Duet desta build exata e com
+aprovação de Edson.
 
 ## Publicação
 
 | Campo | Valor | De onde vem |
 | --- | --- | --- |
-| Build no próximo cartão | pública v2026.12.22.2 (rodada 14, núcleo compartilhado v2026.12.22.2; 469.141 bytes, SHA-256 804dc1eb8508b1bd836fd6031ffd4929fdb7fa2dcaf9079daaaa6882f0c6befe), exportada em `app/public/index.html` | Rodada 14 de 22/12/2026 (`docs/briefing-2026-12-22-rodada-14.md`); nenhum cartão até o retorno ao Edson na quinta, 24/12/2026, à noite (nota do Duet das 14h20); depois, só após a medição do Duet dessa build exata e com aprovação de Edson; se a build do cartão tiver outro SHA-256, exportar e reconferir antes da aprovação |
+| Build no próximo cartão | pública v2026.12.26.1 (rodada 16, núcleo compartilhado v2026.12.26.1; 504.155 bytes, SHA-256 ef42895ec78e09f53366a4a316da78acf2749ceaca713fdce8c879b40dadd6bd), exportada em `app/public/index.html` | Rodada 16 de 26/12/2026 (`docs/briefing-2026-12-26-rodada-16.md`); só após a medição do Duet dessa build exata e com aprovação de Edson; se a build do cartão tiver outro SHA-256, exportar e reconferir antes da aprovação |
 | Build no ar no link | pública v2026.12.20.1 (rodadas 11+12, núcleo compartilhado v2026.12.20.1; 437.739 bytes, SHA-256 928c5f86c99489d61a60a3df68c58d3d348d381abe1e5f934330ec2f07ee110f), publicada em 21/12/2026 de manhã | Edson aprovou o cartão de publicação; antes, o Duet mediu exatamente essa build (painel e D/R/N 78/78 iguais à v4, reserva EN igual, UTI/bipolar atendidos, nível 7 sem falso positivo novo) e o artifact foi conferido byte a byte contra ela |
 | Quando uma build entra no ar | Só com a aprovação do Edson no cartão; sem aprovação, nada é publicado | Decisão vigente do Edson |
 
@@ -232,3 +233,16 @@ conferência do Duet (132/132 testes iguais aos da rodada 10).
   brasileira. Recomendo corrigir antes do cartão; build corrigida precisa
   de nova conferência. Nada do que o Rinsler escreveu foi alterado.
   Detalhe em `docs/reavaliacao-claude-duet-2026-12-23-rodada-14.md`.
+
+- 26/12/2026, manhã, Rinsler: rodada 16 aplicada na retomada após a
+  pausa de Natal de 24 e 25/12/2026, a partir das medições do Duet
+  de 23/12/2026 à noite. Pública v2026.12.26.1 (núcleo
+  v2026.12.26.1; 504.155 bytes, SHA-256 ef42895e…) exportada em
+  `app/public/index.html` para medição do Duet — corrige a sigla
+  ambígua em inglês (ICC/APS/DM1/ITU), desenho de estudo como
+  evidência forte, ensaios reais barrados, outras bases com nota
+  < 10 e "lumbar" sozinho; completa em paridade (Ficha v17) no
+  repositório privado, com a proteção da sigla corrigida pela regra.
+  A v2026.12.22.2 medida fica substituída como candidata e a
+  v2026.12.20.1 segue no ar. Nada do que o Duet escreveu foi
+  alterado. Detalhe em `docs/briefing-2026-12-26-rodada-16.md`.
